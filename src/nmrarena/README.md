@@ -137,6 +137,10 @@ is that call made by the notebook's own code (`nmrarena.original`), and the Harb
 agent above, which makes the same call. Proposed plan: one model, all 105 molecules, three runs per side,
 Top-1 as the metric.
 
+One run is one sweep on both sides: one call per molecule, scored as the Top-1 of that single call. The
+paper's table averages three sweeps per molecule, so the three runs per side here are three single-sweep
+estimates, and their mean is what compares to the paper.
+
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
 | nmrarena-original@47e6431 | pending | Top-1 (%) | 3 | 105 (100%) | pending | pending |

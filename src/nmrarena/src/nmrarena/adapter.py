@@ -9,6 +9,7 @@ from nmrarena.prompt import RESPONSE_PATH, render_instruction
 TEMPLATE_DIR = Path(__file__).parent / "task-template"
 ORACLE_DELIMITER = "END_OF_REFERENCE_RESPONSE"
 DIFFICULTIES = ("easy", "medium", "hard")
+EXPECTED_TASK_COUNT = 105
 
 
 @dataclass(frozen=True)
@@ -170,6 +171,14 @@ class NMRArenaAdapter:
     def run(self) -> list[str]:
         self.output_dir.mkdir(parents=True, exist_ok=True)
         molecules = self._selected()
+        task_ids = [molecule.task_id for molecule in molecules]
+        duplicates = sorted({task_id for task_id in task_ids if task_ids.count(task_id) > 1})
+        if duplicates:
+            raise ValueError(f"Duplicate task ids would overwrite each other: {', '.join(duplicates)}")
+        # The self-match check depends on the RDKit build, so a full run must not quietly publish fewer tasks.
+        if self.task_ids is None and self.limit is None and len(molecules) != EXPECTED_TASK_COUNT:
+            reasons = "; ".join(f"{exclusion.task_id}: {exclusion.reason}" for exclusion in self.exclusions)
+            raise ValueError(f"Expected {EXPECTED_TASK_COUNT} tasks, got {len(molecules)}. Excluded: {reasons}")
         for molecule in molecules:
             self._write_task(molecule)
-        return [molecule.task_id for molecule in molecules]
+        return task_ids

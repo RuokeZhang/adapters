@@ -33,6 +33,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--response", type=Path, required=True)
     parser.add_argument("--reward-file", type=Path, required=True)
+    parser.add_argument("--reward-json-file", type=Path, required=True)
     parser.add_argument("--report-file", type=Path, required=True)
     args = parser.parse_args()
 
@@ -54,6 +55,10 @@ def main() -> None:
     report["reward"] = reward
     args.report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     args.reward_file.write_text(f"{reward}\n", encoding="utf-8")
+    # Harbor reads reward.json before reward.txt; it keeps Top-10, which the paper also reports, in job results.
+    args.reward_json_file.write_text(
+        json.dumps({"reward": reward, "top10": float(report["top10"])}) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

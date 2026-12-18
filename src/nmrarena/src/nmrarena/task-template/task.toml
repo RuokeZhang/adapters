@@ -31,6 +31,7 @@ network_mode = "no-network"
 
 [verifier]
 environment_mode = "separate"
+network_mode = "no-network"
 timeout_sec = 300.0
 
 # Built from tests/Dockerfile: RDKit, the original parsing and matching code, and this molecule's reference.

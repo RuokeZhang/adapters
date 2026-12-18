@@ -116,12 +116,16 @@ def test_oracle_scores_one_and_empty_scores_zero(generated):
         assert scorer.evaluate("", truth)["top1"] == 0
 
 
+def score_argv(tmp_path: Path) -> list[str]:
+    return ["score.py", "--response", str(tmp_path / "response.md"),
+            "--reward-file", str(tmp_path / "reward.txt"), "--reward-json-file", str(tmp_path / "reward.json"),
+            "--report-file", str(tmp_path / "report.json")]
+
+
 def test_scorer_exception_is_a_verifier_error_not_a_zero(generated, tmp_path, monkeypatch):
     output, task_ids, _ = generated
     scorer = load_scorer(output / task_ids[0])
-    reward_file, report_file = tmp_path / "reward.txt", tmp_path / "report.json"
-    monkeypatch.setattr(sys, "argv", ["score.py", "--response", str(tmp_path / "response.md"),
-                                      "--reward-file", str(reward_file), "--report-file", str(report_file)])
+    monkeypatch.setattr(sys, "argv", score_argv(tmp_path))
 
     def broken_evaluate(response, truth):
         raise RuntimeError("scorer bug")
@@ -130,8 +134,27 @@ def test_scorer_exception_is_a_verifier_error_not_a_zero(generated, tmp_path, mo
     with pytest.raises(SystemExit) as exit_info:
         scorer.main()
     assert exit_info.value.code == 1
-    assert not reward_file.exists()
-    assert "scorer bug" in json.loads(report_file.read_text(encoding="utf-8"))["scorer_exception"]
+    assert not (tmp_path / "reward.txt").exists() and not (tmp_path / "reward.json").exists()
+    assert "scorer bug" in json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))["scorer_exception"]
+
+
+def test_reward_json_keeps_top1_as_reward_and_top10(generated, tmp_path, monkeypatch):
+    output, task_ids, _ = generated
+    scorer = load_scorer(output / task_ids[0])
+    truth = json.loads((output / task_ids[0] / "tests" / "reference.json").read_text(encoding="utf-8"))["smiles"]
+    (tmp_path / "response.md").write_text(reference_response(truth), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", score_argv(tmp_path))
+    scorer.main()
+    assert json.loads((tmp_path / "reward.json").read_text(encoding="utf-8")) == {"reward": 1.0, "top10": 1.0}
+    assert float((tmp_path / "reward.txt").read_text(encoding="utf-8")) == 1.0
+
+
+def test_full_run_refuses_to_drop_a_task(tmp_path, monkeypatch):
+    adapter = NMRArenaAdapter(output_dir=tmp_path / "datasets")
+    monkeypatch.setattr(adapter, "_exclusion_reason", lambda molecule: "forced" if molecule.task_id == "amines-q5" else None)
+    with pytest.raises(ValueError, match="Expected 105 tasks, got 104.*amines-q5: forced"):
+        adapter.run()
+    assert list((tmp_path / "datasets").iterdir()) == []
 
 
 def test_scorer_reproduces_the_published_llm_results(generated, original):
