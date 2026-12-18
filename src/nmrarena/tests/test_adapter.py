@@ -116,6 +116,24 @@ def test_oracle_scores_one_and_empty_scores_zero(generated):
         assert scorer.evaluate("", truth)["top1"] == 0
 
 
+def test_scorer_exception_is_a_verifier_error_not_a_zero(generated, tmp_path, monkeypatch):
+    output, task_ids, _ = generated
+    scorer = load_scorer(output / task_ids[0])
+    reward_file, report_file = tmp_path / "reward.txt", tmp_path / "report.json"
+    monkeypatch.setattr(sys, "argv", ["score.py", "--response", str(tmp_path / "response.md"),
+                                      "--reward-file", str(reward_file), "--report-file", str(report_file)])
+
+    def broken_evaluate(response, truth):
+        raise RuntimeError("scorer bug")
+
+    monkeypatch.setattr(scorer, "evaluate", broken_evaluate)
+    with pytest.raises(SystemExit) as exit_info:
+        scorer.main()
+    assert exit_info.value.code == 1
+    assert not reward_file.exists()
+    assert "scorer bug" in json.loads(report_file.read_text(encoding="utf-8"))["scorer_exception"]
+
+
 def test_scorer_reproduces_the_published_llm_results(generated, original):
     """Rescoring the original's raw LLM logs gives the README Top-1 table, within one molecule."""
     output, task_ids, _ = generated

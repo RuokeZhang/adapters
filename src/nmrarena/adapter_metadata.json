@@ -2,7 +2,7 @@
   {
     "adapter_name": "nmrarena",
     "adapter_builders": [
-      "Ruoke Zhang"
+      "Ruoke Zhang (zhang.12783@osu.edu)"
     ],
     "original_benchmark": [
       {
@@ -26,8 +26,12 @@
         "added_agents": [
           "nmrarena-original@47e6431"
         ],
-        "parity_matching_agents": [],
-        "parity_unmatching_agents": [],
+        "parity_matching_agents": [
+          "None"
+        ],
+        "parity_unmatching_agents": [
+          "None"
+        ],
         "parity_costs": null,
         "notes": "Parity pending: plan to be agreed with the Harbor-Index team."
       }

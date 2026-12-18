@@ -46,8 +46,10 @@ def main() -> None:
         report.update(evaluate(response, reference["smiles"]))
         reward = float(report["top1"])
     except Exception:
+        # A scorer bug must surface as a verifier error, not as a wrong answer, so no reward is written.
         report["scorer_exception"] = traceback.format_exc()
-        reward = 0.0
+        args.report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        sys.exit(1)
 
     report["reward"] = reward
     args.report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
