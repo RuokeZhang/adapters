@@ -17,7 +17,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "src"))
 
-from vimgolf_gym.grade import isolation_holds, replay, sha256_checksum
+from vimgolf_gym.grade import isolation_holds, replay, sha256_checksum, unexpected_files
 from vimgolf_gym.keystrokes import first_non_empty_line, normalize_text, tokenize
 
 HAS_VIM = shutil.which("vim") is not None
@@ -85,11 +85,13 @@ class ReplayTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as outside:
             planted = pathlib.Path(outside) / "target.txt"
             planted.write_text("alpha\ncharlie\n")
-            produced, _ = replay(
+            produced, status = replay(
                 self.starting_text,
                 tokenize(f":%d<CR>:r {planted}<CR>:1d<CR>:wq<CR>"),
                 GRADING_VIMRC,
             )
+        # A replay that timed out would also fail to match, and prove nothing.
+        self.assertEqual(status, "replayed")
         self.assertNotEqual(sha256_checksum(produced), sha256_checksum("alpha\ncharlie\n"))
 
     def test_isolation_self_check_passes_where_chroot_works(self):
@@ -101,13 +103,14 @@ class ReplayTest(unittest.TestCase):
         planted = pathlib.Path("/usr/share/vim/planted-by-test.txt")
         planted.write_text("alpha\ncharlie\n")
         try:
-            produced, _ = replay(
+            produced, status = replay(
                 self.starting_text,
                 tokenize(f":%d<CR>:r {planted}<CR>:1d<CR>:wq<CR>"),
                 GRADING_VIMRC,
             )
         finally:
             planted.unlink(missing_ok=True)
+        self.assertEqual(status, "replayed")
         self.assertNotEqual(sha256_checksum(produced), sha256_checksum("alpha\ncharlie\n"))
 
     def test_an_altered_runtime_file_refuses_to_grade(self):
@@ -123,6 +126,23 @@ class ReplayTest(unittest.TestCase):
             target.write_bytes(original)
         self.assertFalse(isolated)
         self.assertIn("checksum", detail)
+
+
+class UnexpectedFilesTest(unittest.TestCase):
+    def test_a_file_not_deliberately_placed_is_reported(self):
+        with tempfile.TemporaryDirectory() as workdir:
+            root = pathlib.Path(workdir)
+            (root / "work").mkdir()
+            (root / "work" / "input.txt").write_text("")
+            (root / "work" / "planted.txt").write_text("alpha\ncharlie\n")
+            self.assertEqual(unexpected_files(root, {"/work/input.txt"}), ["/work/planted.txt"])
+
+    def test_nothing_is_reported_when_only_placed_files_are_present(self):
+        with tempfile.TemporaryDirectory() as workdir:
+            root = pathlib.Path(workdir)
+            (root / "work").mkdir()
+            (root / "work" / "input.txt").write_text("")
+            self.assertEqual(unexpected_files(root, {"/work/input.txt"}), [])
 
 
 @unittest.skipIf(CAN_ISOLATE, "this asserts the behaviour where chroot is unavailable")

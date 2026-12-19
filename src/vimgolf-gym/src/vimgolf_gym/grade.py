@@ -203,6 +203,10 @@ def isolation_holds(vimrc_path=None):
         if extras:
             return False, f"{len(extras)} unexpected file(s) in the replay root, first {extras[0]}"
 
+        # The probe also reads a file that IS inside the root. Without that positive control, an
+        # editor that did nothing at all would leave the outside token absent and look isolated.
+        inside_token = "inside-control-2b7d05e8"
+        (root / "work" / "inside.txt").write_text(inside_token + "\n")
         probe = root / "work" / "probe.txt"
         probe.write_text("")
         command = [
@@ -210,7 +214,9 @@ def isolation_holds(vimrc_path=None):
             "-Z", "-n", "--noplugin", "-i", "NONE", "+0",
             "-u", "/work/grading.vimrc", "-U", "NONE",
             '+call feedkeys("{}", "t")'.format(
-                escape_for_feedkeys(tokenize(f":r {sentinel}<CR>:wq<CR>"))
+                escape_for_feedkeys(
+                    tokenize(f":r /work/inside.txt<CR>:r {sentinel}<CR>:wq<CR>")
+                )
             ),
             "--nofork", "/work/probe.txt",
         ]
@@ -220,7 +226,10 @@ def isolation_holds(vimrc_path=None):
             return False, "probe timed out"
         if completed.returncode != 0:
             return False, f"chroot unavailable (exit {completed.returncode})"
-        if token in probe.read_text(errors="replace"):
+        probe_text = probe.read_text(errors="replace")
+        if inside_token not in probe_text:
+            return False, "the probe editor did not read a file inside the root, so it proved nothing"
+        if token in probe_text:
             return False, "a file outside the replay root was readable from inside it"
 
         # The isolation must not change how the editor behaves. Encoding is the setting that
@@ -228,6 +237,8 @@ def isolation_holds(vimrc_path=None):
         # multibyte results silently mismatch.
         inside = editor_encoding(["chroot", str(root), os.path.realpath(editor)])
         outside = editor_encoding([os.path.realpath(editor)])
+        if inside == "unknown" or outside == "unknown":
+            return False, f"could not read the editor's encoding ({inside} vs {outside})"
         if inside != outside:
             return False, f"encoding differs inside the replay root ({inside} vs {outside})"
     return True, "verified"

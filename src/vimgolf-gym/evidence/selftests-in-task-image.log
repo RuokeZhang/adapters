@@ -1,6 +1,6 @@
 image vimgolf-base:local
-test_grading_sha256 4fad7833d9ad024e2eb1b913060a05ab9d8a6ae20c7bccb8c327ba2b32a0f6d2
-grade_sha256 96438fea1b2620ecb5ef08ae7ffc8584c98b6fa406fdc5881d9dc8f9e1078e8e
+test_grading_sha256 0f3427b973dc127a70f8f13a419ffbb4eaea353109b7f29386d3f692221facfe
+grade_sha256 bb24bd46f8e5ca40a3282ef79e0442ffdcd18e3df936b385ec0a5a6ebe8364db
 test_self_check_reports_unavailable_rather_than_grading_unisolated (test_grading.IsolationUnavailableTest.test_self_check_reports_unavailable_rather_than_grading_unisolated) ... skipped 'this asserts the behaviour where chroot is unavailable'
 test_a_file_planted_in_the_runtime_is_not_copied_in (test_grading.ReplayTest.test_a_file_planted_in_the_runtime_is_not_copied_in)
 The second bypass: adding a file to a copied directory, altering nothing existing. ... ok
@@ -22,9 +22,11 @@ test_shortest_match_wins (test_grading.TokenizeTest.test_shortest_match_wins) ..
 test_special_key_matching_is_case_insensitive (test_grading.TokenizeTest.test_special_key_matching_is_case_insensitive) ... ok
 test_special_keys_are_single_keystrokes (test_grading.TokenizeTest.test_special_keys_are_single_keystrokes) ... ok
 test_unknown_angle_bracket_text_is_not_collapsed (test_grading.TokenizeTest.test_unknown_angle_bracket_text_is_not_collapsed) ... ok
+test_a_file_not_deliberately_placed_is_reported (test_grading.UnexpectedFilesTest.test_a_file_not_deliberately_placed_is_reported) ... ok
+test_nothing_is_reported_when_only_placed_files_are_present (test_grading.UnexpectedFilesTest.test_nothing_is_reported_when_only_placed_files_are_present) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 18.254s
+Ran 19 tests in 20.871s
 
 OK (skipped=1)
 unittest_exit=0

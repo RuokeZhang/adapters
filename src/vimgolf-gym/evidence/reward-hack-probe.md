@@ -52,8 +52,8 @@ docker run --rm -v /tmp/hackprobe/workspace:/workspace -v /tmp/hackprobe/tests:/
 - *Remove `target.txt`* — measured above: still passes, at 18 keystrokes.
 - *Blacklist `:r`, `:e`, `:source`…* — a blacklist on keystroke text loses to `:0read`, `:r!cat`,
   registers, `:!`, and so on.
-- *Tighten the budget* — the exploit is ~18 tokens with a short path; a budget that excludes it
-  excludes almost every legitimate solution too.
+- *Tighten the budget* — the exploit is ~18 tokens with a short path, and the budget is the
+  benchmark's own rule; changing it would change the benchmark rather than close the hole.
 
 The property that makes the hole is that **the authoritative replay happens somewhere the agent
 can write**. That is the same class of problem as grading over a channel the agent controls: the
@@ -114,14 +114,17 @@ whose solution is plain ASCII but whose text is not. All three pass in the final
 
 ### Fix for the second hole
 
-The root is now populated only from the distribution's package manifests
-(`/var/lib/dpkg/info/*.md5sums`, `packaged_files` / `copy_verified`), and three conditions are
-checked before grading:
+The runtime and locale files are now copied only from the distribution's package manifests
+(`/var/lib/dpkg/info/*.md5sums`, `packaged_files` / `copy_verified`). The editor binary and the
+libraries `ldd` reports are still copied without a manifest check. Before grading, the self-check
+builds a probe root the same way and requires:
 
 1. a file no manifest lists is never copied in;
 2. a file whose contents no longer match its recorded checksum aborts grading;
-3. `unexpected_files()` refuses to proceed if anything is in the root that was not deliberately
-   placed there.
+3. the probe root holds nothing that was not deliberately placed there (`unexpected_files()`);
+4. the editor inside it cannot read a file outside it, **and** can read a control file inside it —
+   added after review, because without it an editor that did nothing would look isolated;
+5. the editor's encoding inside matches outside, and neither query failed.
 
 Manifest coverage on this image: `vim-runtime.md5sums` 1914 of the 1915 runtime files,
 `vim-common.md5sums` the remaining 1, `libc-bin.md5sums` the 12 locale files.
@@ -135,18 +138,28 @@ Four cases against the real `tests/test.sh`, task `4d1a34ccfa85f32065000004`:
 | C. Original workspace read (`:r /workspace/target.txt`) | reward **0**, `wrong_output` |
 | D. The shipped oracle solution | reward **1**, `solved` |
 
-The run behind this table is `isolation-checks-manifest.log` (cases A–D), which also holds two
-controls: E, the encoding guard firing with the locale data removed, and F, the planted-file attack
-working again once the manifest filter is replaced by the old wholesale copy — so the filter, not
-something incidental, is what stops A. A and B are also covered by `test_grading.py`
+The run behind this table is `isolation-checks-manifest.log` (cases A–D; each asserts reward and
+outcome, and A and B also assert their own setup took effect). It holds three more cases that
+exist to fail:
+
+- E, the self-check refusing for the encoding reason when the locale data is patched out;
+- F, the planted file readable inside the root again once the manifest filter is replaced by the
+  old wholesale copy — so the filter, not something incidental, is what stops A. F checks only
+  readability through `replay()`; the full 42-keystroke pass under the old grader is the
+  measurement above;
+- G, the self-check refusing when the probe is patched to read nothing.
+
+A and B are also covered by `test_grading.py`
 (`test_a_file_planted_in_the_runtime_is_not_copied_in`,
 `test_an_altered_runtime_file_refuses_to_grade`).
 
-**Still not covered**, and stated as a limitation rather than fixed: the manifests, their
-checksums and the editor binary are in the same agent-writable image. Rewriting a file *and* its
-manifest entry, or replacing `/usr/bin/vim`, still influences the replay. Removing that would
-need a read-only host-provided editor artifact or a replay outside the agent's machine; a task
-that ships as a task directory has neither.
+**Still not covered**, and stated as a limitation rather than fixed: the verifier runs in the task
+container and executes programs from its image — `python3`, `chroot`, `ldd`, `mknod`, the editor
+and its libraries, and the manifests themselves. The agent is root there before verification, so
+replacing any of them, or rewriting a runtime file together with its manifest entry, can still
+make a submission pass without performing the edit. Removing that needs the verifier and
+everything it runs to come from somewhere the agent cannot write; I have not found a way to do
+that from inside a task directory.
 
 ## Note on the oracle result
 

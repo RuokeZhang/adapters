@@ -129,13 +129,13 @@ harbor run -c src/vimgolf-gym/vimgolf-gym.yaml   # oracle agent is the default
 ```
 
 Adapter self-tests. They include a wrong-keystroke negative control, so a replay that silently
-does nothing cannot look like a pass, and three cases for the grading isolation:
+does nothing cannot look like a pass, and cases for the grading isolation:
 
 ```bash
 cd src/vimgolf-gym && python3 -m unittest test_grading -v
 ```
 
-Seven of the 17 need `vim` and the privileges `chroot` requires, and **skip** elsewhere rather
+Seven of the 19 need `vim` and the privileges `chroot` requires, and **skip** elsewhere rather
 than passing vacuously — on a developer machine the run reports `OK (skipped=7)`, which is not
 evidence that the isolation works. Run them the way grading runs, inside a generated task's
 image, to exercise them; `evidence/selftests-in-task-image.log` is such a run.
@@ -242,10 +242,11 @@ this dataset later, and is the main reason to revisit it.
 the target is the benchmark's own task statement, not a leak, and the keystroke budget stops the
 degenerate answer of *retyping* it. It does not stop *reading* it: a first cut of this adapter
 replayed the submission in the agent's own container, where
-`:%d<CR>:r /workspace/target.txt<CR>:1d<CR>:wq<CR>` scored a pass in 37 keystrokes on 308 of the
-313 tasks. Deleting `target.txt` from the workspace does not fix that — the agent rewrites the
-file with a shell command, which costs no keystrokes, and reads it back in 18. Reading a file is
-short, so no budget excludes it without excluding real solutions too.
+`:%d<CR>:r /workspace/target.txt<CR>:1d<CR>:wq<CR>` scored a pass in 37 keystrokes on the probe
+task, and 37 keystrokes fits the budget of 308 of the 313 tasks. Deleting `target.txt` from the
+workspace does not fix that — the agent rewrites the file with a shell command, which costs no
+keystrokes, and reads it back in 18, which fits 310. Reading a file is short, and the budget is
+fixed by the benchmark, so tightening it is not the fix.
 
 The fix is isolation rather than a stricter rule: the replay runs inside a chroot holding only
 the editor, its shared libraries and its runtime, so the sequence has to perform the edit.
@@ -259,24 +260,29 @@ out of the same image the agent can write to. The agent then does not need to *m
 adding one file to that directory is enough, and `:r /usr/share/vim/planted.txt` reads it back
 from inside the root, which scored a pass at 42 keystrokes while the report still said
 `isolation: verified`, because the self-check only asked whether files *outside* the root were
-readable. So the root is now populated from the distribution's own package manifests
-(`/var/lib/dpkg/info/*.md5sums`): a file no manifest lists is never copied, a file whose contents
-no longer match its recorded checksum aborts grading, and the self-check additionally refuses to
-proceed if anything is in the root that was not deliberately placed there. Both exploits, the
-measurements and the repros are in `evidence/reward-hack-probe.md`.
+readable. So the runtime and locale files are now copied only from the distribution's own package
+manifests (`/var/lib/dpkg/info/*.md5sums`): a file no manifest lists is never copied, and a file
+whose contents no longer match its recorded checksum aborts grading. The editor binary and the
+shared libraries `ldd` reports are copied as they are, without a manifest check. Before grading,
+the self-check builds a probe root the same way and refuses to proceed if it holds anything that
+was not deliberately placed there, if the editor inside it can read a file outside it, or if the
+editor fails to read a control file inside it — without that last check, an editor that did
+nothing would look isolated. Both exploits, the measurements and the repros are in
+`evidence/reward-hack-probe.md`.
 
 **This requires the privileges `chroot` needs** — the task image runs as root and Docker grants
 `CAP_SYS_CHROOT` by default, but a harness that drops it will see every task report
 `grading_isolation_unavailable`.
 
-**What this isolation does not cover.** The manifests, their checksums and the editor binary all
-live in the same image. An agent that rewrites a runtime file *and* its manifest entry, or
-replaces `/usr/bin/vim`, can still influence the replay; the manifest check raises the cost but
-does not remove the hole, because the verifier executes files from a filesystem the agent can
-write to. Closing it properly needs either a read-only artifact the agent cannot modify (a
-separately mounted, host-provided editor image) or the authoritative replay running outside the
-agent's machine. Neither is available to a task that ships as nothing but a task directory, so
-this is stated as a limitation rather than claimed as solved.
+**What this isolation does not cover.** The verifier runs inside the task container and executes
+programs from its image: `python3` and its libraries, `chroot`, `ldd`, `mknod`, the editor and its
+shared libraries, plus the package manifests it checks against. The agent runs as root in that
+image before verification, so replacing any of them — or rewriting a runtime file together with
+its manifest entry — can still make a submission pass without performing the edit. The manifest
+check closes the two exploits that were measured; it does not make the verifier trustworthy
+against an agent willing to replace the verifier's own tools. Closing that needs the verifier and
+everything it runs to come from somewhere the agent cannot write. I have not found a way to do
+that from inside a task directory, and would welcome a pointer if Harbor offers one.
 `verify_oracle_solutions.py` is not exposed to it: it runs at dataset-build time over the pinned
 corpus, which no agent has touched.
 
@@ -352,7 +358,9 @@ text. Check `keystroke_count` against `max_keystrokes` in
 as root. A message naming a file and a checksum means that file differs from what its package
 recorded — the usual cause is `apt-get upgrade` in a derived image, not an attack, but the grader
 cannot tell the two apart and refuses either way. `unexpected file(s) in the replay root` means
-something was added under `/usr/share/vim` or `/usr/lib/locale`.
+something was added under `/usr/share/vim` or `/usr/lib/locale`. `the probe editor did not read a
+file inside the root` and `could not read the editor's encoding` mean the editor inside the root
+is not behaving like an editor, so the boundary check would prove nothing.
 
 **A task fails with `wrong_output` but the keystrokes look right.** Replay it directly:
 `python3 -m unittest test_grading -v` exercises the same `replay()` function, and
