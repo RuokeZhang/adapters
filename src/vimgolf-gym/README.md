@@ -1,0 +1,299 @@
+# VimGolf-Gym Adapter
+
+## Overview
+
+Converts the VimGolf-Gym challenge corpus into Harbor tasks. Each task hands the agent a
+starting text file and the target version of that file; the agent must answer with a single
+line of Vim keystrokes that transforms one into the other. Grading replays those keystrokes in
+a fresh `vim` session and compares the saved buffer against the target by sha256.
+
+- Adapter name: `vimgolf-gym`
+- Dataset / task namespace: `vimgolf-gym/<challenge-id>`
+- Tasks generated: **313** (of 612 challenges in the pinned corpus; see
+  [Notes & Caveats](#notes--caveats) for the 299 exclusions)
+- Metric: `pass_rate` — binary reward per task, matching upstream's `calculate_stats`
+- Parity: **not yet run.** `parity_experiment.json` is deliberately absent; see
+  [Comparison with Original Benchmark (Parity)](#comparison-with-original-benchmark-parity).
+
+## What is VimGolf-Gym?
+
+[VimGolf-Gym](https://github.com/james4ever0/vimgolf-gym) is a gym-style environment and
+benchmark built on the VimGolf challenge archive. A challenge is a pair of text files — an
+input and a desired output — and a solution is a keystroke sequence that turns the first into
+the second inside Vim. The sport's scoring is the number of keystrokes, the fewer the better;
+the benchmark's reported figure is the pass rate over challenges, where a challenge counts as
+passed when the replayed keystrokes reproduce the target exactly and the sequence stays within
+the keystroke budget.
+
+Pinned sources used by this adapter:
+
+| Source | Revision |
+|--------|----------|
+| Benchmark repo | [`james4ever0/vimgolf-gym`](https://github.com/james4ever0/vimgolf-gym) @ `5c29ac25e75e7bdeac60cfe629188135a9b0c10f` |
+| Challenge corpus | [`James4Ever0/vimgolf_challenges_and_solutions`](https://huggingface.co/datasets/James4Ever0/vimgolf_challenges_and_solutions) @ `5263d1e9df48f0da07c142818dd27363de232823` |
+| Corpus archive sha256 | `dfbb51debdf2e21750969b7a71306e30f0ba411a5ee2499f467e5950e93431c2` |
+
+The corpus revision and the archive digest are both asserted in `main.py`, so a generation run
+against drifted data fails instead of silently producing different tasks.
+
+## Adapter Features
+
+- **Grading is upstream's grading.** The verifier invokes the editor with the same flags,
+  the same vimrc and the same delivery mechanism as the upstream single-shot verifier
+  (`vimgolf-verifier.py` at the pinned revision): `vim -Z -n --noplugin -i NONE +0 -u <vimgolf.vimrc>
+  -U NONE '+call feedkeys("<keys>", "t")' --nofork input.txt`, followed by a sha256 comparison
+  of the saved file against the normalized target. Keystrokes are delivered through `feedkeys`,
+  not a scripted key file, because the two are not equivalent in a headless session.
+- **Keystroke budget enforced, as upstream does for parity.** A submission is rejected when its
+  keystroke count exceeds the character length of the target. This is upstream's
+  `--solution-not-longer-than-output` filter, which upstream's own parity command enables
+  (`README.md:410` at the pinned revision), and upstream's agent prompt states the same rule to
+  the model. It matters here because the target text is part of the task statement, so without
+  the budget any task is passable by retyping the target.
+- **Keystroke counting is cross-checked against upstream.** The adapter ships its own tokenizer
+  (`src/vimgolf_gym/keystrokes.py`) rather than depending on the upstream package inside the
+  task image, which would make the benchmark identifiable to the agent. It is verified to agree
+  with upstream's `tokenize_keycode_reprs` on all 612 shipped solutions, and its text
+  normalization with upstream's `format_` on all 1224 input/target texts.
+- **Ground truth is outside every agent-writable path.** The task image copies only
+  `environment/workspace/`. The grader, the grading vimrc and the two ground-truth files live in
+  `tests/`, which the harness mounts for verification only. `tests/test.sh` rewrites the reward
+  file on every path, so a reward file left behind by the agent cannot survive grading.
+- **Final-state grading.** The only thing read from the agent is the first non-empty line of
+  `/workspace/solution.keys`. Retries, scratch files and abandoned attempts are invisible to the
+  verifier; an agent that writes a wrong sequence and then overwrites it with a correct one passes.
+- **No custom agent.** Tasks are ordinary terminal tasks, so Harbor's stock agents work unchanged.
+
+## Generated Task Structure
+
+```
+vimgolf-gym/<challenge-id>/
+├── task.toml                  # name = "vimgolf-gym/<challenge-id>"
+├── instruction.md             # starting text, target text, budget, answer format
+├── environment/
+│   ├── Dockerfile             # python:3.13-slim-bookworm + vim; COPY workspace/ only
+│   └── workspace/
+│       ├── input.txt          # starting text (agent-visible)
+│       └── target.txt         # target text (agent-visible)
+├── solution/
+│   └── solve.sh               # writes the verified reference keystrokes
+└── tests/
+    ├── test.sh                # always rewrites /logs/verifier/reward.txt
+    ├── grade.py               # replay + sha256 comparison
+    ├── keystrokes.py          # tokenizer shared with the adapter
+    ├── grading.vimrc          # the benchmark's vimrc, used for the replay
+    ├── starting_input.txt     # ground truth, never in the image
+    └── expected_output.txt    # ground truth, never in the image
+```
+
+`grade.py` also writes `/logs/verifier/grading_report.json` with the keystroke count, the
+budget, the replay status and the outcome (`solved`, `wrong_output`, `over_keystroke_limit`,
+`empty_submission`, `no_submission`), which makes a failed trial diagnosable without a rerun.
+
+## Run Evaluation / Harness
+
+**Option 1 — registry (primary, available after the dataset is published):**
+
+```bash
+harbor run -d vimgolf-gym/vimgolf-gym
+harbor run -t vimgolf-gym/<challenge-id> -a oracle
+```
+
+**Option 2 — reference config:**
+
+```bash
+harbor run -c src/vimgolf-gym/vimgolf-gym.yaml
+```
+
+**Option 3 — local path:**
+
+```bash
+harbor run -p datasets/vimgolf-gym -a oracle
+harbor trial start -p datasets/vimgolf-gym/<challenge-id> -a oracle
+```
+
+Oracle verification, run on the full generated dataset:
+
+```bash
+harbor run -c src/vimgolf-gym/vimgolf-gym.yaml   # oracle agent is the default
+```
+
+Adapter self-tests (need `vim` on PATH; they include a wrong-keystroke negative control, so a
+replay that silently does nothing cannot look like a pass):
+
+```bash
+cd src/vimgolf-gym && python3 -m unittest test_grading -v
+```
+
+## Usage: Create Task Directories
+
+```bash
+cd src/vimgolf-gym
+uv sync
+uv run vimgolf-gym --output-dir /path/to/harbor-datasets/datasets/vimgolf-gym   # all 313 tasks
+uv run vimgolf-gym --output-dir /path/to/output --split parity                  # 27-task parity subset
+uv run vimgolf-gym --output-dir /path/to/output --limit 8                       # first 8 tasks
+uv run vimgolf-gym --output-dir /path/to/output --task-ids 4d1b1b97c58eaa2a8a0002fc --overwrite
+```
+
+The corpus is downloaded from the pinned revision on each run. Pass `--challenges-dir` to point
+at an already unpacked copy instead.
+
+To rebuild the task list from scratch — this is what decides which challenges become tasks, and
+it must run in the task image because the result depends on the editor build:
+
+```bash
+docker run --rm \
+  -v "$PWD/src/vimgolf-gym:/adapter:ro" \
+  -v "/path/to/challenges:/corpus:ro" \
+  -v "$PWD/out:/out" \
+  python:3.13-slim-bookworm \
+  bash -c "sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update -qq && apt-get install -y -qq --no-install-recommends vim \
+    && python3 /adapter/verify_oracle_solutions.py /corpus /out/oracle_solutions.json"
+```
+
+## Comparison with Original Benchmark (Parity)
+
+**Parity has not been run.** `parity_experiment.json` is intentionally absent rather than filled
+with placeholder numbers, which is the single remaining `scripts/validate_adapter.py` error for
+this adapter. Agents, models and run counts still need to be agreed with the Harbor team per
+step 4 of the adapter guide, and the API budget comes from them.
+
+| Agent | Model | Metric | Number of Runs | Dataset Size | Original Performance | Harbor Performance |
+|-------|-------|--------|----------------|--------------|----------------------|--------------------|
+| pending | pending | pass_rate | 0 | 27 of 313 (8.6%) planned | not run | not run |
+
+Planned parity subset: `--split parity` emits every 12th task of the verified set sorted by
+challenge id — 27 of 313 tasks (8.6%), spread across the whole corpus rather than clustered by
+difficulty or file type. Request the `parity` tag at publish time so it is runnable as
+`-d vimgolf-gym/vimgolf-gym@parity`.
+
+Reproduction, once agents and models are agreed — the Harbor side is:
+
+```bash
+# Harbor side, parity subset
+cd src/vimgolf-gym
+uv run vimgolf-gym --split parity --output-dir /tmp/vimgolf-parity
+harbor run -p /tmp/vimgolf-parity -a <agent> -m <model>
+```
+
+```bash
+# Original side: upstream's own single-shot runner, then its evaluator with the same
+# keystroke-budget filter this adapter enforces.
+git clone https://github.com/james4ever0/vimgolf-gym
+cd vimgolf-gym && git checkout 5c29ac25e75e7bdeac60cfe629188135a9b0c10f
+pip3 install litellm==1.76.2 vimgolf_gym==0.1.1
+python3 vimgolf-benchmark.py --output-jsonl out.jsonl --model <model> \
+  --dataset-name vimgolf_challenges_and_solutions --dataset-dir "$(realpath <corpus>)" \
+  --dataset-format vimgolf_public --runner single_shot
+python3 -u vimgolf-evaluate.py --solution-format vimgolf-benchmark --jsonl-file out.jsonl \
+  --validator vimgolf-local --solution-not-longer-than-output \
+  --result-savepath eval.json
+```
+
+Upstream's single-shot runner is an LLM-completion loop, not a Harbor-compatible agent, so
+parity will need scenario 2 of the adapter guide: a fork of the upstream repo with a
+Harbor-compatible agent added. No fork exists yet.
+
+## Notes & Caveats
+
+**299 of 612 challenges are excluded.** `src/vimgolf_gym/oracle_solutions.json` records every
+challenge with the reason it was kept or dropped, so the split is auditable without rerunning
+anything. Most exclusions are missing or unusable oracles; the last two are identity exclusions,
+dropped because the text being edited would tell the agent where the task comes from.
+
+| Group | Count | Reason |
+|-------|-------|--------|
+| Kept | 313 | The shipped human solution fits the keystroke budget and reproduces the target on replay |
+| Over budget | 218 | The corpus ships only each challenge's *worst* accepted human solution, and for these it exceeds the target's character length — so there is no reference solution that satisfies the budget the benchmark imposes |
+| Replay mismatch | 52 | The shipped solution did not reproduce the target when replayed (recorded against a different editor version and, in some cases, against command-line history this adapter does not restore) |
+| Replay timeout | 5 | The shipped solution left the editor waiting for more input within the 10 s replay limit |
+| Names the benchmark | 23 | The text being edited contains the benchmark's name, which cannot be reworded without changing the task |
+| Carries upstream identifiers | 1 | The text being edited is the benchmark's own leaderboard, listing other challenges' identifiers, titles and player scores |
+
+The over-budget group is a limitation of the published corpus, not of these challenges: a
+shorter correct solution exists for every one of them (that is the sport), it is simply not
+distributed. Building those 218 oracles by hand or with model help is the obvious way to grow
+this dataset later, and is the main reason to revisit it.
+
+**The agent sees the target text.** That is the benchmark's own task statement, not a leak. What
+stops the degenerate "retype the target" answer is the keystroke budget described under
+[Adapter Features](#adapter-features). An agent that ignores the budget scores 0.
+
+**Harbor agents get an affordance upstream's agent does not have.** Upstream's runner is a
+single LLM completion with no tools, while a Harbor terminal agent can open `vim` in the
+container and try a sequence before answering. Both sides are told the same rules and graded the
+same way, but this is a genuine asymmetry and the most likely source of a parity gap. If scores
+diverge, test it first by comparing against a Harbor run with tool use restricted, rather than
+re-examining the adaptation.
+
+**The upstream package is kept out of the task image on purpose.** Installing it would put the
+benchmark's name in `pip list` and give the agent a client that can fetch published solutions.
+The tokenizer and vimrc the grader needs are shipped in `tests/` instead, and the tokenizer is
+cross-checked against upstream's on the whole corpus.
+
+**Apt indexes are fetched over HTTPS in the Dockerfile.** Plain HTTP to `deb.debian.org` is
+blocked on some networks; rewriting the sources to HTTPS makes the image build in those
+environments and changes nothing elsewhere.
+
+**No upstream bugs were found or fixed.** Nothing was reported to the upstream repository: the
+excluded challenges are a property of what the corpus publishes, not defects.
+
+**Known limitations.** The replay has a 10 s limit per submission, so a legitimate but extremely
+slow keystroke sequence would be scored 0. Keystroke counts are not reported as a Harbor metric;
+only the binary pass is, which matches upstream's reported figure but discards the golf score.
+
+## Installation / Prerequisites
+
+- Python 3.11+ and [uv](https://docs.astral.sh/uv/)
+- Harbor CLI: `uv tool install harbor`
+- Docker with the `compose` plugin (`docker compose version` must work; Harbor shells out to it)
+- Network access to Hugging Face for the corpus download, unless `--challenges-dir` is used
+- No API keys: the oracle agent and the verifier make no model calls
+
+## Troubleshooting
+
+**`harbor run` reports `RuntimeError` for every trial and prints Docker's usage text.** The
+`docker compose` plugin is missing. Check with `docker compose version`; install the plugin into
+`~/.docker/cli-plugins/docker-compose` if it is absent.
+
+**The image build stalls on `apt-get install vim`.** Container egress is being throttled or
+proxied. Check the throughput from inside a container before blaming the Dockerfile; the vim
+packages are roughly 45 MB.
+
+**A task fails with `over_keystroke_limit`.** The submitted sequence is longer than the target
+text. Check `keystroke_count` against `max_keystrokes` in
+`/logs/verifier/grading_report.json`.
+
+**A task fails with `wrong_output` but the keystrokes look right.** Replay it directly:
+`python3 -m unittest test_grading -v` exercises the same `replay()` function, and
+`grading_report.json` records whether the editor exited cleanly or hit the replay timeout.
+
+**Generation aborts with a digest or keystroke-count mismatch.** The pinned corpus revision has
+changed under you, or `oracle_solutions.json` was rebuilt against a different revision.
+Regenerate the task list with `verify_oracle_solutions.py` before generating tasks.
+
+## Citation
+
+The benchmark has no accompanying paper. Cite the repository:
+
+```bibtex
+@misc{vimgolfgym,
+  title        = {VimGolf-Gym: OpenAI gym like, customizable environment and benchmark for Vimgolf},
+  author       = {James Brown},
+  year         = {2025},
+  howpublished = {\url{https://github.com/james4ever0/vimgolf-gym}},
+  note         = {Revision 5c29ac25e75e7bdeac60cfe629188135a9b0c10f}
+}
+```
+
+The challenge corpus originates from the VimGolf archive and the grading vimrc is taken
+verbatim from the MIT-licensed [`vimgolf`](https://github.com/dstein64/vimgolf) client. The
+upstream repository is released under The Unlicense.
+
+## Authors & Contributions
+
+- Adapter: Ruoke Zhang
+- Benchmark: James Brown (`james4ever0`), VimGolf-Gym
+- Challenge corpus and grading vimrc: the VimGolf archive and the `vimgolf` client
