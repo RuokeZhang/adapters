@@ -1,0 +1,2506 @@
+[
+  {
+    "task_id": "4d1a34ccfa85f32065000004",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 331,
+    "max_keystrokes": 449
+  },
+  {
+    "task_id": "4d1a5275a860b74472000110",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 80,
+    "max_keystrokes": 2624
+  },
+  {
+    "task_id": "4d1a6bafb8cb34093200008e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 213,
+    "max_keystrokes": 1120
+  },
+  {
+    "task_id": "4d1a6ed2b8cb3409320000c9",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 126,
+    "max_keystrokes": 745
+  },
+  {
+    "task_id": "4d1b1b97c58eaa2a8a0002fc",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 87,
+    "max_keystrokes": 105
+  },
+  {
+    "task_id": "4d1b4ac3c58eaa2a8a0005c2",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 71,
+    "max_keystrokes": 243
+  },
+  {
+    "task_id": "4d1b76d9c58eaa2a8a000866",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 21,
+    "max_keystrokes": 4474
+  },
+  {
+    "task_id": "4d1b795a81502541ad00000f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 78,
+    "max_keystrokes": 180
+  },
+  {
+    "task_id": "4d1b9703c8bb5704eb000081",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 36,
+    "max_keystrokes": 57
+  },
+  {
+    "task_id": "4d1ba304c8bb5704eb00012d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 140,
+    "max_keystrokes": 217
+  },
+  {
+    "task_id": "4d1bdde3b2c3e0646800007f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 84,
+    "max_keystrokes": 392
+  },
+  {
+    "task_id": "4d1cdb0635b40650b8000527",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 75,
+    "max_keystrokes": 228
+  },
+  {
+    "task_id": "4d1d0d5e35b40650b8000711",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 392,
+    "max_keystrokes": 9728
+  },
+  {
+    "task_id": "4d1df910de2f897c2a0003c0",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 397,
+    "max_keystrokes": 755
+  },
+  {
+    "task_id": "4d1eaf7225ba287b2a00018b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 75,
+    "max_keystrokes": 201
+  },
+  {
+    "task_id": "4d2061daf1a3f252f4000087",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 53,
+    "max_keystrokes": 176
+  },
+  {
+    "task_id": "4d22038df74d0b11490000fb",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 181,
+    "max_keystrokes": 425
+  },
+  {
+    "task_id": "4d2478e20947c63e2600009c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 85,
+    "max_keystrokes": 221
+  },
+  {
+    "task_id": "4d28637c4bcd032f1c00003d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 50,
+    "max_keystrokes": 194
+  },
+  {
+    "task_id": "4d34af20e747f561b3000081",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 170,
+    "max_keystrokes": 220
+  },
+  {
+    "task_id": "4d4ab047795d626036000034",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 91,
+    "max_keystrokes": 150
+  },
+  {
+    "task_id": "4dcd7b572c8e510001000005",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 47,
+    "max_keystrokes": 70
+  },
+  {
+    "task_id": "4ddbd92898957e0001000016",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 142,
+    "max_keystrokes": 438
+  },
+  {
+    "task_id": "4e379f2fdfb67a000100002e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 227,
+    "max_keystrokes": 325
+  },
+  {
+    "task_id": "4e5ec5851836e0000100003e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 1030,
+    "max_keystrokes": 1032
+  },
+  {
+    "task_id": "4e7dedb4f447090001000002",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 855,
+    "max_keystrokes": 861
+  },
+  {
+    "task_id": "4e9edef5cef4c50001000007",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 246,
+    "max_keystrokes": 305
+  },
+  {
+    "task_id": "4ea9bc988b36f70001000008",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 80,
+    "max_keystrokes": 257
+  },
+  {
+    "task_id": "4ef209ef78702b0001000019",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 93,
+    "max_keystrokes": 590
+  },
+  {
+    "task_id": "4f026d9b50582b000100002e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 55,
+    "max_keystrokes": 1072
+  },
+  {
+    "task_id": "4f081a4ef037090001000074",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 392,
+    "max_keystrokes": 951
+  },
+  {
+    "task_id": "4f438739f5a8d70001000019",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 75,
+    "max_keystrokes": 746
+  },
+  {
+    "task_id": "4fa085222037000001000045",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 77,
+    "max_keystrokes": 271
+  },
+  {
+    "task_id": "4fa0d2fa2037000001000057",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 87,
+    "max_keystrokes": 149
+  },
+  {
+    "task_id": "4fbf8e303be58b0001000024",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 128,
+    "max_keystrokes": 1023
+  },
+  {
+    "task_id": "4fc9d767d3a0d4000100000e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 38,
+    "max_keystrokes": 73
+  },
+  {
+    "task_id": "4fca29ddd3a0d40001000038",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 15,
+    "max_keystrokes": 69
+  },
+  {
+    "task_id": "4fca76aad3a0d4000100007e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 200,
+    "max_keystrokes": 1081
+  },
+  {
+    "task_id": "4fcd8dc2ff37f20001000020",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 84,
+    "max_keystrokes": 256
+  },
+  {
+    "task_id": "4fdb12a383de630001000005",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 89,
+    "max_keystrokes": 378
+  },
+  {
+    "task_id": "4fe62f8a8b2f800001000043",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 88,
+    "max_keystrokes": 257
+  },
+  {
+    "task_id": "50127eba201f450002000024",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 89,
+    "max_keystrokes": 283
+  },
+  {
+    "task_id": "50128129201f450002000027",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 117,
+    "max_keystrokes": 1195
+  },
+  {
+    "task_id": "502f2e628f37220002000031",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 568,
+    "max_keystrokes": 2106
+  },
+  {
+    "task_id": "5035e5b3838d9e000200006d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 99,
+    "max_keystrokes": 158
+  },
+  {
+    "task_id": "50406e76badccf000200003b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 133,
+    "max_keystrokes": 4453
+  },
+  {
+    "task_id": "504e43017890650002000019",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 65,
+    "max_keystrokes": 810
+  },
+  {
+    "task_id": "50502d985cfbf50002000022",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 62,
+    "max_keystrokes": 267
+  },
+  {
+    "task_id": "5052dd5c2a8bfe000200001c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 47,
+    "max_keystrokes": 63
+  },
+  {
+    "task_id": "5054b935fa0b390002000020",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 91,
+    "max_keystrokes": 328
+  },
+  {
+    "task_id": "5054ba0cfa0b390002000023",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 34,
+    "max_keystrokes": 2409
+  },
+  {
+    "task_id": "5054bb26fa0b39000200002b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 34,
+    "max_keystrokes": 380
+  },
+  {
+    "task_id": "505cb13a52512d000200002b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 96,
+    "max_keystrokes": 325
+  },
+  {
+    "task_id": "5078889ceedfc90002000047",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 67,
+    "max_keystrokes": 67
+  },
+  {
+    "task_id": "508fe9f57acca60002000037",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 69,
+    "max_keystrokes": 76
+  },
+  {
+    "task_id": "50a1b172c654360002000033",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 104,
+    "max_keystrokes": 977
+  },
+  {
+    "task_id": "50a2bdd4f0ea8a0002000055",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 111,
+    "max_keystrokes": 2838
+  },
+  {
+    "task_id": "50a9cedcf54bf60002000028",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 19,
+    "max_keystrokes": 752
+  },
+  {
+    "task_id": "50ab5251aeb26e0002000033",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 59,
+    "max_keystrokes": 599
+  },
+  {
+    "task_id": "50ad2cb165b8db0002000029",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 37,
+    "max_keystrokes": 1108
+  },
+  {
+    "task_id": "50b1517e9aad890002000004",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 50,
+    "max_keystrokes": 190
+  },
+  {
+    "task_id": "50b375efd028d90002000050",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 71,
+    "max_keystrokes": 162
+  },
+  {
+    "task_id": "50b746da523acc0002000018",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 51,
+    "max_keystrokes": 73
+  },
+  {
+    "task_id": "50bda7a73645b3000200004b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 121,
+    "max_keystrokes": 471
+  },
+  {
+    "task_id": "50be61aea748a30002000047",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 27,
+    "max_keystrokes": 3302
+  },
+  {
+    "task_id": "50c2c246b0544c000200003f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 484,
+    "max_keystrokes": 891
+  },
+  {
+    "task_id": "50d0c33daa503f000200000f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 21,
+    "max_keystrokes": 27
+  },
+  {
+    "task_id": "50d42c56dffb94000200000c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 47,
+    "max_keystrokes": 244
+  },
+  {
+    "task_id": "50d62c51162fd30002000052",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 43,
+    "max_keystrokes": 123
+  },
+  {
+    "task_id": "50d76e775539af000200006f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 97,
+    "max_keystrokes": 521
+  },
+  {
+    "task_id": "50e32889d5e627000200000d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 105,
+    "max_keystrokes": 137
+  },
+  {
+    "task_id": "50ea3ca82bf6290002000040",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 288,
+    "max_keystrokes": 3475
+  },
+  {
+    "task_id": "50ef5caf767623000200004b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 92,
+    "max_keystrokes": 302
+  },
+  {
+    "task_id": "50f1b2e316e0bb0002000051",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 101,
+    "max_keystrokes": 552
+  },
+  {
+    "task_id": "50f3c2d55c891f0002000002",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 158,
+    "max_keystrokes": 167
+  },
+  {
+    "task_id": "5107179a44d65e0002000048",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 152,
+    "max_keystrokes": 160
+  },
+  {
+    "task_id": "510a052c6db41b0002000028",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 144,
+    "max_keystrokes": 1457
+  },
+  {
+    "task_id": "51103ad8041832000200003f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 402,
+    "max_keystrokes": 1393
+  },
+  {
+    "task_id": "5123331bb2bc340002000003",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 66,
+    "max_keystrokes": 8010
+  },
+  {
+    "task_id": "513b1dcd2d1ae10002000010",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 73,
+    "max_keystrokes": 443
+  },
+  {
+    "task_id": "518360f3fa5db2000200001a",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 27,
+    "max_keystrokes": 717
+  },
+  {
+    "task_id": "51a115429bada1000200001b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 88,
+    "max_keystrokes": 633
+  },
+  {
+    "task_id": "51b4e3b920faf70002000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 130,
+    "max_keystrokes": 364
+  },
+  {
+    "task_id": "51bd468414b59a0002000012",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 68,
+    "max_keystrokes": 240
+  },
+  {
+    "task_id": "51cd1be19f3290000200000e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 73,
+    "max_keystrokes": 114
+  },
+  {
+    "task_id": "51cf1fae5e439e0002000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 88,
+    "max_keystrokes": 98
+  },
+  {
+    "task_id": "51dfe1d12b2f6d0002000046",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 57,
+    "max_keystrokes": 102
+  },
+  {
+    "task_id": "51e023f92b2f6d0002000066",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 43,
+    "max_keystrokes": 156
+  },
+  {
+    "task_id": "51e3f82a0754780002000078",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 29,
+    "max_keystrokes": 670
+  },
+  {
+    "task_id": "521df209452feb000200012d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 80,
+    "max_keystrokes": 618
+  },
+  {
+    "task_id": "52232097e52582000200002c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 21,
+    "max_keystrokes": 296
+  },
+  {
+    "task_id": "5223a618e52582000200005c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 144,
+    "max_keystrokes": 223
+  },
+  {
+    "task_id": "52552abfb089a00002000007",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 127,
+    "max_keystrokes": 281
+  },
+  {
+    "task_id": "525ee6a5de92470002000039",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 91,
+    "max_keystrokes": 95
+  },
+  {
+    "task_id": "5287aac7bba8eb0002000002",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 82,
+    "max_keystrokes": 120
+  },
+  {
+    "task_id": "5293b3574f09ff0002000033",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 73,
+    "max_keystrokes": 667
+  },
+  {
+    "task_id": "52bc9404cbab90000200001c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 59,
+    "max_keystrokes": 95
+  },
+  {
+    "task_id": "5301e83c0cb38c0002000008",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 79,
+    "max_keystrokes": 323
+  },
+  {
+    "task_id": "530d2148f78def0002660c96",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 262,
+    "max_keystrokes": 555
+  },
+  {
+    "task_id": "5314fc4e6e902e00027b74d1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 88,
+    "max_keystrokes": 488
+  },
+  {
+    "task_id": "53159f5d33b3f800023aa880",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 258,
+    "max_keystrokes": 530
+  },
+  {
+    "task_id": "5325695c6092800002072d06",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 95,
+    "max_keystrokes": 212
+  },
+  {
+    "task_id": "53369b712a09c1000223fb57",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 123,
+    "max_keystrokes": 594
+  },
+  {
+    "task_id": "536cfa23fcccd100025678bd",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 30,
+    "max_keystrokes": 37
+  },
+  {
+    "task_id": "537a553282aa3e000222048a",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 227,
+    "max_keystrokes": 363
+  },
+  {
+    "task_id": "539c50b188b4e20002053e38",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 15,
+    "max_keystrokes": 44
+  },
+  {
+    "task_id": "53d93fc3768e280002124f23",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 23,
+    "max_keystrokes": 101
+  },
+  {
+    "task_id": "53f388dfb2a65900028494ae",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 63,
+    "max_keystrokes": 139
+  },
+  {
+    "task_id": "53fdb108658ede0002599a8f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 73,
+    "max_keystrokes": 150
+  },
+  {
+    "task_id": "54180e031079d30002383ee5",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 67,
+    "max_keystrokes": 80
+  },
+  {
+    "task_id": "5447b459380e8b0002000db3",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 40,
+    "max_keystrokes": 44
+  },
+  {
+    "task_id": "54514fd7238fe900021e7c42",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 67,
+    "max_keystrokes": 92
+  },
+  {
+    "task_id": "54595b13128576000257a3c1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 72,
+    "max_keystrokes": 136
+  },
+  {
+    "task_id": "54698da795f6da00020d85ed",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 46,
+    "max_keystrokes": 65
+  },
+  {
+    "task_id": "546a627195f6da000265742d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 31,
+    "max_keystrokes": 146
+  },
+  {
+    "task_id": "5474ef0bcf59b600024c64de",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 103,
+    "max_keystrokes": 375
+  },
+  {
+    "task_id": "5486c522908f4600023c53fa",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 83,
+    "max_keystrokes": 2701
+  },
+  {
+    "task_id": "548879e3844403000250b6aa",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 42,
+    "max_keystrokes": 259
+  },
+  {
+    "task_id": "548c6254c3fe990002bb28f7",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 75,
+    "max_keystrokes": 522
+  },
+  {
+    "task_id": "5491377167afde00024ba4cf",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 113,
+    "max_keystrokes": 470
+  },
+  {
+    "task_id": "549fc5c05874e9000220eb54",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 71,
+    "max_keystrokes": 216
+  },
+  {
+    "task_id": "54a480bb5db1600002939b54",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 49,
+    "max_keystrokes": 281
+  },
+  {
+    "task_id": "54a5b367b5be62000263f9ef",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 24,
+    "max_keystrokes": 200
+  },
+  {
+    "task_id": "54a94976f4048c00026d8ed6",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 51,
+    "max_keystrokes": 182
+  },
+  {
+    "task_id": "54aa4898e87aa400023e3a19",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 38,
+    "max_keystrokes": 398
+  },
+  {
+    "task_id": "54cb9296b2df9e000307809a",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 42,
+    "max_keystrokes": 80
+  },
+  {
+    "task_id": "54e2169fb89efb2ab10012e6",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 36,
+    "max_keystrokes": 90
+  },
+  {
+    "task_id": "54f6e85d8dca0315e1010de1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 89,
+    "max_keystrokes": 132
+  },
+  {
+    "task_id": "54f8cc2718a13f0a630041e5",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 64,
+    "max_keystrokes": 334
+  },
+  {
+    "task_id": "54fb143d91984a0e75007579",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 118,
+    "max_keystrokes": 136
+  },
+  {
+    "task_id": "5501297312685a3ca601d3d8",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 85,
+    "max_keystrokes": 161
+  },
+  {
+    "task_id": "55054f0ac64edd79b00265ac",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 104,
+    "max_keystrokes": 120
+  },
+  {
+    "task_id": "5508d1ded05c5e2a710d7e93",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 45,
+    "max_keystrokes": 55
+  },
+  {
+    "task_id": "5518cd2bfb03aa1d9402a6a3",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 125,
+    "max_keystrokes": 161
+  },
+  {
+    "task_id": "55213dc25709ea0851015904",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 28,
+    "max_keystrokes": 381
+  },
+  {
+    "task_id": "5521ef575709ea270a00ce69",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 51,
+    "max_keystrokes": 2895
+  },
+  {
+    "task_id": "5526aef5814f89118e00f23c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 55,
+    "max_keystrokes": 139
+  },
+  {
+    "task_id": "55358965015b7c2d46000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 184,
+    "max_keystrokes": 279
+  },
+  {
+    "task_id": "55389fb1d6367c11201571d1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 36,
+    "max_keystrokes": 326
+  },
+  {
+    "task_id": "553b97364ba96c319d0296eb",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 53,
+    "max_keystrokes": 76
+  },
+  {
+    "task_id": "556d7209f6d1a10ee6000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 32,
+    "max_keystrokes": 210
+  },
+  {
+    "task_id": "55771cc4750ef86573003b83",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 85,
+    "max_keystrokes": 205
+  },
+  {
+    "task_id": "5598ef76c0132f45c9005238",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 26,
+    "max_keystrokes": 694
+  },
+  {
+    "task_id": "55b35f751b16ea1bc100a0e2",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 271,
+    "max_keystrokes": 3541
+  },
+  {
+    "task_id": "55d7692d134b34420f05ac0b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 21,
+    "max_keystrokes": 193
+  },
+  {
+    "task_id": "55e814a35f5608403d000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 154,
+    "max_keystrokes": 268
+  },
+  {
+    "task_id": "55f9720b4a665c2acf0008c8",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 107,
+    "max_keystrokes": 172
+  },
+  {
+    "task_id": "55faae943e9b67549b000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 92,
+    "max_keystrokes": 345
+  },
+  {
+    "task_id": "55ff7ea45a2b52043e06dee2",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 49,
+    "max_keystrokes": 1750
+  },
+  {
+    "task_id": "563368fc3a2bb61edd0128f5",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 191,
+    "max_keystrokes": 237
+  },
+  {
+    "task_id": "56421fb1603ec626ec000003",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 41,
+    "max_keystrokes": 73
+  },
+  {
+    "task_id": "56462467f20fe74c93000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 68,
+    "max_keystrokes": 281
+  },
+  {
+    "task_id": "5666943bac55c907fd02066f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 68,
+    "max_keystrokes": 144
+  },
+  {
+    "task_id": "56680033ac11043d6306aa07",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 74,
+    "max_keystrokes": 201
+  },
+  {
+    "task_id": "56704157109fb85a6d017d08",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 53,
+    "max_keystrokes": 419
+  },
+  {
+    "task_id": "5675405ac5936f0ba3000002",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 125,
+    "max_keystrokes": 1376
+  },
+  {
+    "task_id": "56add9a16518ef02c001af3d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 82,
+    "max_keystrokes": 275
+  },
+  {
+    "task_id": "56d30b70a365ed316105641b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 10,
+    "max_keystrokes": 96
+  },
+  {
+    "task_id": "56e4fe988cf590220106e9bb",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 14,
+    "max_keystrokes": 50
+  },
+  {
+    "task_id": "56e59ff88cf5905fe501ce5b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 18,
+    "max_keystrokes": 3160
+  },
+  {
+    "task_id": "56eb0843251cf25ae40963de",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 35,
+    "max_keystrokes": 662
+  },
+  {
+    "task_id": "56ef78d9f604b51ec4007b8d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 61,
+    "max_keystrokes": 64
+  },
+  {
+    "task_id": "56f8745e27bf6e0006010ec1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 116,
+    "max_keystrokes": 1511
+  },
+  {
+    "task_id": "56fcc3204a7725120c00c91c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 143,
+    "max_keystrokes": 489
+  },
+  {
+    "task_id": "571808767dd9d30009000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 77,
+    "max_keystrokes": 85
+  },
+  {
+    "task_id": "576c778ea4896a561b01b4f2",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 114,
+    "max_keystrokes": 344
+  },
+  {
+    "task_id": "57786c012ec4a10d2e000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 49,
+    "max_keystrokes": 1600
+  },
+  {
+    "task_id": "57959f8a083a7e0c45000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 78,
+    "max_keystrokes": 88
+  },
+  {
+    "task_id": "5796493277f1fc12b1002044",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 89,
+    "max_keystrokes": 101
+  },
+  {
+    "task_id": "57a021b0d938573add00bcd0",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 63,
+    "max_keystrokes": 1944
+  },
+  {
+    "task_id": "57a87f444f1a8e3c4000ff8c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 130,
+    "max_keystrokes": 443
+  },
+  {
+    "task_id": "57ab8b6f621d160fcd000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 156,
+    "max_keystrokes": 365
+  },
+  {
+    "task_id": "57fbb753ab6108077204f440",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 41,
+    "max_keystrokes": 134
+  },
+  {
+    "task_id": "584dd156842bd00769000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 62,
+    "max_keystrokes": 910
+  },
+  {
+    "task_id": "5853f052854f48716101cc70",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 26,
+    "max_keystrokes": 111
+  },
+  {
+    "task_id": "58753af0f5ef5c0006000006",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 75,
+    "max_keystrokes": 235
+  },
+  {
+    "task_id": "587cab5a0740c90006000006",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 18,
+    "max_keystrokes": 35
+  },
+  {
+    "task_id": "587e0a9d5944680006000007",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 20,
+    "max_keystrokes": 37
+  },
+  {
+    "task_id": "58860440c57fb30006000004",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 52,
+    "max_keystrokes": 197
+  },
+  {
+    "task_id": "58c88ae7229d3b000600001f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 73,
+    "max_keystrokes": 91
+  },
+  {
+    "task_id": "58e30bf5a570cf043d000002",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 57,
+    "max_keystrokes": 148
+  },
+  {
+    "task_id": "591074530b52f5000c000005",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 26,
+    "max_keystrokes": 91
+  },
+  {
+    "task_id": "591903ff3060ed0b32000007",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 55,
+    "max_keystrokes": 334
+  },
+  {
+    "task_id": "59265921e633730ce0000016",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 35,
+    "max_keystrokes": 167
+  },
+  {
+    "task_id": "59381bd3652ee10dec000005",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 67,
+    "max_keystrokes": 105
+  },
+  {
+    "task_id": "59384eb3652ee111a0000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 81,
+    "max_keystrokes": 98
+  },
+  {
+    "task_id": "594ae5d6776ef706ab000009",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 25,
+    "max_keystrokes": 114
+  },
+  {
+    "task_id": "594db7f41ba5d60135000005",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 86,
+    "max_keystrokes": 263
+  },
+  {
+    "task_id": "59553bd164628d0009000038",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 115,
+    "max_keystrokes": 1232
+  },
+  {
+    "task_id": "5957c3356f7e17045b00002c",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 106,
+    "max_keystrokes": 164
+  },
+  {
+    "task_id": "595a5dd1b9304b000c000011",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 66,
+    "max_keystrokes": 727
+  },
+  {
+    "task_id": "595cf3b0e9c7a8083500001b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 64,
+    "max_keystrokes": 432
+  },
+  {
+    "task_id": "59a2167bd6550c0006000005",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 85,
+    "max_keystrokes": 418
+  },
+  {
+    "task_id": "59e19a18396b000053000013",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 87,
+    "max_keystrokes": 157
+  },
+  {
+    "task_id": "5a0f4f6591974a039c000007",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 201,
+    "max_keystrokes": 287
+  },
+  {
+    "task_id": "5a19a46019128f000900001e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 38,
+    "max_keystrokes": 538
+  },
+  {
+    "task_id": "5a218cccc0ed6d04af000004",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 31,
+    "max_keystrokes": 81
+  },
+  {
+    "task_id": "5a2808ee8e67cc0006000002",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 26,
+    "max_keystrokes": 817
+  },
+  {
+    "task_id": "5a33022f2de3f1021300000d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 100,
+    "max_keystrokes": 160
+  },
+  {
+    "task_id": "5a390183530db00e38000001",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 91,
+    "max_keystrokes": 298
+  },
+  {
+    "task_id": "5a4c89ccf061980006000003",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 36,
+    "max_keystrokes": 2468
+  },
+  {
+    "task_id": "5aa68c3b81f0830009000005",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 169,
+    "max_keystrokes": 488
+  },
+  {
+    "task_id": "5b07e46e497a8a000c00000f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 58,
+    "max_keystrokes": 963
+  },
+  {
+    "task_id": "5b0ba8a4dd701305aeb59201",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 100,
+    "max_keystrokes": 1941
+  },
+  {
+    "task_id": "5b6e21c9a893790006232531",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 63,
+    "max_keystrokes": 256
+  },
+  {
+    "task_id": "5b6f0fcba89379000c2328a4",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 154,
+    "max_keystrokes": 298
+  },
+  {
+    "task_id": "5b71fa9105b5ca000ce4a7a1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 90,
+    "max_keystrokes": 121
+  },
+  {
+    "task_id": "5b7d2a7a55b986000cd6e00f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 90,
+    "max_keystrokes": 637
+  },
+  {
+    "task_id": "5ba4962fbbac05000bc2ddec",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 63,
+    "max_keystrokes": 110
+  },
+  {
+    "task_id": "5bf26adb9a198b0009ce0a87",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 53,
+    "max_keystrokes": 146
+  },
+  {
+    "task_id": "5bff6e560d5dc0000ca3485b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 74,
+    "max_keystrokes": 180
+  },
+  {
+    "task_id": "5c1db460c5949f000990a2f1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 189,
+    "max_keystrokes": 312
+  },
+  {
+    "task_id": "5c221a61dd9c0e0006c8e15f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 93,
+    "max_keystrokes": 398
+  },
+  {
+    "task_id": "5c26181de8c649000cfcac17",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 26,
+    "max_keystrokes": 87
+  },
+  {
+    "task_id": "5c2fdc20327666000cd05aac",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 84,
+    "max_keystrokes": 86
+  },
+  {
+    "task_id": "5c52df3ff6983b0006c69e80",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 78,
+    "max_keystrokes": 321
+  },
+  {
+    "task_id": "5c6eaefc69134b000675f4eb",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 11,
+    "max_keystrokes": 1320
+  },
+  {
+    "task_id": "5c75b4246c2f8300092b8d97",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 68,
+    "max_keystrokes": 376
+  },
+  {
+    "task_id": "5c82a157c82f3900064c82d7",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 52,
+    "max_keystrokes": 240
+  },
+  {
+    "task_id": "5c95672f291e16000684a2d8",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 44,
+    "max_keystrokes": 52
+  },
+  {
+    "task_id": "5c9f68afe73f870006154904",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 55,
+    "max_keystrokes": 348
+  },
+  {
+    "task_id": "5c9f6f52e73f87000c1548f8",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 72,
+    "max_keystrokes": 187
+  },
+  {
+    "task_id": "5ca2bc786b547e000c77fd52",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 45,
+    "max_keystrokes": 503
+  },
+  {
+    "task_id": "5cace3ba888961000986ec8d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 479,
+    "max_keystrokes": 518
+  },
+  {
+    "task_id": "5caf08f4a1c3e10009f19429",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 183,
+    "max_keystrokes": 1985
+  },
+  {
+    "task_id": "5cf62aa56c09760009d6b2f3",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 183,
+    "max_keystrokes": 225
+  },
+  {
+    "task_id": "5cf8aa1281437e000c4df724",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 137,
+    "max_keystrokes": 151
+  },
+  {
+    "task_id": "5cf9c4c46db575000607ed25",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 20,
+    "max_keystrokes": 85
+  },
+  {
+    "task_id": "5cfd02e3837727000c3ebe53",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 40,
+    "max_keystrokes": 63
+  },
+  {
+    "task_id": "5d00ed30cb4b5c000627f371",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 19,
+    "max_keystrokes": 124
+  },
+  {
+    "task_id": "5d01c60354ee2200067df987",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 37,
+    "max_keystrokes": 194
+  },
+  {
+    "task_id": "5d1a0c57da55f00009f75842",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 23,
+    "max_keystrokes": 2018
+  },
+  {
+    "task_id": "5d2eb22d2fdc4f0009d79444",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 44,
+    "max_keystrokes": 86
+  },
+  {
+    "task_id": "5d4384d8654b7b00065af0de",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 36,
+    "max_keystrokes": 63
+  },
+  {
+    "task_id": "5d4cb5ed5f97770009e52f52",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 52,
+    "max_keystrokes": 136
+  },
+  {
+    "task_id": "5d59205be4bef300096bc66b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 109,
+    "max_keystrokes": 331
+  },
+  {
+    "task_id": "5d5c4f742eb5c3000624f668",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 157,
+    "max_keystrokes": 274
+  },
+  {
+    "task_id": "5d6aa7f288ff50000c123d49",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 63,
+    "max_keystrokes": 108
+  },
+  {
+    "task_id": "5d6b72521c6d070006bded72",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 66,
+    "max_keystrokes": 151
+  },
+  {
+    "task_id": "5d74185598328b0009ba471e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 9,
+    "max_keystrokes": 14
+  },
+  {
+    "task_id": "5d7418b198328b0006ba4750",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 5,
+    "max_keystrokes": 6
+  },
+  {
+    "task_id": "5d7418d098328b000bba4741",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 22,
+    "max_keystrokes": 42
+  },
+  {
+    "task_id": "5d7418f898328b0009ba4721",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 10,
+    "max_keystrokes": 41
+  },
+  {
+    "task_id": "5d74192998328b000bba4743",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 6,
+    "max_keystrokes": 14
+  },
+  {
+    "task_id": "5d745e0e9a72d6000c5eb78d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 123,
+    "max_keystrokes": 619
+  },
+  {
+    "task_id": "5d745e309a72d6000c5eb78e",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 46,
+    "max_keystrokes": 516
+  },
+  {
+    "task_id": "5d745e539a72d600095eb7ad",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 78,
+    "max_keystrokes": 921
+  },
+  {
+    "task_id": "5d745e799a72d600095eb7af",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 77,
+    "max_keystrokes": 647
+  },
+  {
+    "task_id": "5d745ea09a72d600095eb7b0",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 66,
+    "max_keystrokes": 645
+  },
+  {
+    "task_id": "5d745ebe9a72d6000c5eb793",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 73,
+    "max_keystrokes": 1184
+  },
+  {
+    "task_id": "5d745f6f9a72d600065eb79f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 59,
+    "max_keystrokes": 449
+  },
+  {
+    "task_id": "5d78aa6071f751000cfc0bfc",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 183,
+    "max_keystrokes": 239
+  },
+  {
+    "task_id": "5da1fae264d6990006137c21",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 53,
+    "max_keystrokes": 2423
+  },
+  {
+    "task_id": "5dd7ed687a0c210006a6820f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 42,
+    "max_keystrokes": 162
+  },
+  {
+    "task_id": "5e342153e78957000c248a55",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 76,
+    "max_keystrokes": 219
+  },
+  {
+    "task_id": "5e3c99466ea90a00096b2efb",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 47,
+    "max_keystrokes": 215
+  },
+  {
+    "task_id": "5e3ca51e6ea90a00096b3007",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 115,
+    "max_keystrokes": 135
+  },
+  {
+    "task_id": "5e61b4796c11b6000c1b4069",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 81,
+    "max_keystrokes": 179
+  },
+  {
+    "task_id": "5e8c9b281f927300062d9802",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 55,
+    "max_keystrokes": 55
+  },
+  {
+    "task_id": "5e9c7dbf3ed8dd00067708e3",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 64,
+    "max_keystrokes": 700
+  },
+  {
+    "task_id": "5ea82da50a8bcc00091923e4",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 56,
+    "max_keystrokes": 646
+  },
+  {
+    "task_id": "5ebe8a63d8085e000c2f5bd5",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 90,
+    "max_keystrokes": 702
+  },
+  {
+    "task_id": "5ed1805d1e2d61000670078f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 119,
+    "max_keystrokes": 200
+  },
+  {
+    "task_id": "5ed25358070f0e0006193c04",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 160,
+    "max_keystrokes": 357
+  },
+  {
+    "task_id": "5ed621c31a86b700094a80ec",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 156,
+    "max_keystrokes": 587
+  },
+  {
+    "task_id": "5ed8b30ea3ee880009111013",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 80,
+    "max_keystrokes": 161
+  },
+  {
+    "task_id": "5ee9ae243a035f000c6141d7",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 56,
+    "max_keystrokes": 335
+  },
+  {
+    "task_id": "5f0f5fbe280fbf000c233304",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 47,
+    "max_keystrokes": 151
+  },
+  {
+    "task_id": "5f1e93e8becb80000992ba98",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 80,
+    "max_keystrokes": 3914
+  },
+  {
+    "task_id": "5f2479f81e886100063106fe",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 75,
+    "max_keystrokes": 203
+  },
+  {
+    "task_id": "5f4d8ba936f38a000c89afa6",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 58,
+    "max_keystrokes": 480
+  },
+  {
+    "task_id": "5f8fd2f33dc797000ce6d784",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 91,
+    "max_keystrokes": 267
+  },
+  {
+    "task_id": "5f98332996f92c000c0095e1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 253,
+    "max_keystrokes": 303
+  },
+  {
+    "task_id": "5fad35a736518b000960caef",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 52,
+    "max_keystrokes": 72
+  },
+  {
+    "task_id": "5fbfabbbfdf6c50009749916",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 119,
+    "max_keystrokes": 270
+  },
+  {
+    "task_id": "5fc320b30575c20009ac2527",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 331,
+    "max_keystrokes": 4038
+  },
+  {
+    "task_id": "5fcaaf0e2529cd000c9304ce",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 49,
+    "max_keystrokes": 702
+  },
+  {
+    "task_id": "6010dc493e0f8d0009eddcf9",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 245,
+    "max_keystrokes": 1037
+  },
+  {
+    "task_id": "60340000c06738000924d803",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 73,
+    "max_keystrokes": 180
+  },
+  {
+    "task_id": "603ba26a01b4d00009c10a49",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 303,
+    "max_keystrokes": 635
+  },
+  {
+    "task_id": "9v0060b0a374000000000206",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 79,
+    "max_keystrokes": 214
+  },
+  {
+    "task_id": "9v0060fb2aa900000000020b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 177,
+    "max_keystrokes": 453
+  },
+  {
+    "task_id": "9v00612c165c000000000211",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 37,
+    "max_keystrokes": 159
+  },
+  {
+    "task_id": "9v006289c03700000000021f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 506,
+    "max_keystrokes": 924
+  },
+  {
+    "task_id": "9v00628a9b2f000000000220",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 199,
+    "max_keystrokes": 481
+  },
+  {
+    "task_id": "9v0062b2cb5d000000000222",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 332,
+    "max_keystrokes": 484
+  },
+  {
+    "task_id": "9v0064a68333000000000254",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 240,
+    "max_keystrokes": 357
+  },
+  {
+    "task_id": "9v0064f9f6ea000000000257",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 108,
+    "max_keystrokes": 1574
+  },
+  {
+    "task_id": "9v006519507c00000000025a",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 123,
+    "max_keystrokes": 251
+  },
+  {
+    "task_id": "9v006596bb0c00000000025f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 197,
+    "max_keystrokes": 347
+  },
+  {
+    "task_id": "9v0065c7bf44000000000261",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 213,
+    "max_keystrokes": 232
+  },
+  {
+    "task_id": "9v0065ca53dd000000000264",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 102,
+    "max_keystrokes": 532
+  },
+  {
+    "task_id": "9v006637d03a00000000026f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 418,
+    "max_keystrokes": 713
+  },
+  {
+    "task_id": "9v00663ab20e000000000270",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 122,
+    "max_keystrokes": 4966
+  },
+  {
+    "task_id": "9v006652ccab000000000276",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 64,
+    "max_keystrokes": 3224
+  },
+  {
+    "task_id": "9v00665943dc000000000278",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 98,
+    "max_keystrokes": 639
+  },
+  {
+    "task_id": "9v00665bf61b000000000279",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 124,
+    "max_keystrokes": 309
+  },
+  {
+    "task_id": "9v00668c77cf0000000002a0",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 142,
+    "max_keystrokes": 429
+  },
+  {
+    "task_id": "9v0066c85bd8000000000324",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 74,
+    "max_keystrokes": 140
+  },
+  {
+    "task_id": "9v0066d8266e000000000367",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 68,
+    "max_keystrokes": 87
+  },
+  {
+    "task_id": "9v0066d89856000000000388",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 30,
+    "max_keystrokes": 1284
+  },
+  {
+    "task_id": "9v0066f44ec20000000003ea",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 96,
+    "max_keystrokes": 478
+  },
+  {
+    "task_id": "9v0066f4e39400000000040b",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 64,
+    "max_keystrokes": 571
+  },
+  {
+    "task_id": "9v0066fd18cf00000000044d",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 89,
+    "max_keystrokes": 1454
+  },
+  {
+    "task_id": "9v0066fde7b000000000046f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 91,
+    "max_keystrokes": 1101
+  },
+  {
+    "task_id": "9v00670015fe0000000004b1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 467,
+    "max_keystrokes": 1080
+  },
+  {
+    "task_id": "9v0067006cf50000000004d1",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 122,
+    "max_keystrokes": 1432
+  },
+  {
+    "task_id": "9v0067056336000000000514",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 395,
+    "max_keystrokes": 467
+  },
+  {
+    "task_id": "9v006715b7d2000000000535",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 52,
+    "max_keystrokes": 222
+  },
+  {
+    "task_id": "9v006722bece000000000576",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 301,
+    "max_keystrokes": 313
+  },
+  {
+    "task_id": "9v006733c56b0000000005d9",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 415,
+    "max_keystrokes": 2016
+  },
+  {
+    "task_id": "9v0067a47b9200000000069f",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 242,
+    "max_keystrokes": 423
+  },
+  {
+    "task_id": "9v00686695ea000000000723",
+    "reward": 1.0,
+    "outcome": "solved",
+    "isolation": "verified",
+    "keystrokes": 104,
+    "max_keystrokes": 273
+  }
+]

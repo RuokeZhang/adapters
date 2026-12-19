@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
 """Self-tests for the keystroke helpers and the replay step of the grader.
 
-Needs `vim` on PATH for the replay tests. Run from this directory:
+The replay tests need `vim` on PATH and the privileges `chroot` requires, because the grader
+replays inside a chroot; they are skipped elsewhere rather than silently passing. Run the whole
+suite the way grading runs, inside the task image, to exercise them. From this directory:
 
     python3 -m unittest test_grading -v
 """
 
+import os
 import pathlib
 import shutil
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "src"))
 
-from vimgolf_gym.grade import replay, sha256_checksum
+from vimgolf_gym.grade import isolation_holds, replay, sha256_checksum
 from vimgolf_gym.keystrokes import first_non_empty_line, normalize_text, tokenize
 
 HAS_VIM = shutil.which("vim") is not None
+CAN_ISOLATE = HAS_VIM and shutil.which("chroot") is not None and os.geteuid() == 0
 GRADING_VIMRC = (
     pathlib.Path(__file__).resolve().parent
     / "src" / "vimgolf_gym" / "task-template" / "tests" / "grading.vimrc"
@@ -55,7 +60,7 @@ class TextHelperTest(unittest.TestCase):
         self.assertEqual(first_non_empty_line("\n  \n"), "")
 
 
-@unittest.skipUnless(HAS_VIM, "vim is not installed")
+@unittest.skipUnless(CAN_ISOLATE, "needs vim and the privileges chroot requires")
 class ReplayTest(unittest.TestCase):
     starting_text = "alpha\nbravo\ncharlie\n"
 
@@ -74,6 +79,30 @@ class ReplayTest(unittest.TestCase):
     def test_keystrokes_that_never_save_leave_the_file_untouched(self):
         produced, _ = replay(self.starting_text, tokenize("jdd:q!<CR>"), GRADING_VIMRC)
         self.assertEqual(produced, self.starting_text)
+
+    def test_replay_cannot_read_a_file_outside_it(self):
+        """The exploit this isolation exists to stop: answer the task by reading a file in."""
+        with tempfile.TemporaryDirectory() as outside:
+            planted = pathlib.Path(outside) / "target.txt"
+            planted.write_text("alpha\ncharlie\n")
+            produced, _ = replay(
+                self.starting_text,
+                tokenize(f":%d<CR>:r {planted}<CR>:1d<CR>:wq<CR>"),
+                GRADING_VIMRC,
+            )
+        self.assertNotEqual(sha256_checksum(produced), sha256_checksum("alpha\ncharlie\n"))
+
+    def test_isolation_self_check_passes_where_chroot_works(self):
+        isolated, detail = isolation_holds(GRADING_VIMRC)
+        self.assertTrue(isolated, detail)
+
+
+@unittest.skipIf(CAN_ISOLATE, "this asserts the behaviour where chroot is unavailable")
+class IsolationUnavailableTest(unittest.TestCase):
+    def test_self_check_reports_unavailable_rather_than_grading_unisolated(self):
+        isolated, detail = isolation_holds(GRADING_VIMRC)
+        self.assertFalse(isolated)
+        self.assertTrue(detail)
 
 
 if __name__ == "__main__":

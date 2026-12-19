@@ -49,16 +49,25 @@ against drifted data fails instead of silently producing different tasks.
   `--solution-not-longer-than-output` filter, which upstream's own parity command enables
   (`README.md:410` at the pinned revision), and upstream's agent prompt states the same rule to
   the model. It matters here because the target text is part of the task statement, so without
-  the budget any task is passable by retyping the target.
+  the budget any task is passable by retyping the target. The denominator differs slightly from
+  upstream's — see difference 3 under [Notes & Caveats](#notes--caveats).
 - **Keystroke counting is cross-checked against upstream.** The adapter ships its own tokenizer
   (`src/vimgolf_gym/keystrokes.py`) rather than depending on the upstream package inside the
   task image, which would make the benchmark identifiable to the agent. It is verified to agree
   with upstream's `tokenize_keycode_reprs` on all 612 shipped solutions, and its text
   normalization with upstream's `format_` on all 1224 input/target texts.
-- **Ground truth is outside every agent-writable path.** The task image copies only
-  `environment/workspace/`. The grader, the grading vimrc and the two ground-truth files live in
-  `tests/`, which the harness mounts for verification only. `tests/test.sh` rewrites the reward
-  file on every path, so a reward file left behind by the agent cannot survive grading.
+- **The grader reads its own reference copies, not the agent's.** The agent is given
+  `input.txt` and `target.txt` in `/workspace` and may edit them freely; grading ignores those and
+  uses separate copies under `tests/`, together with the grader and the grading vimrc. The task
+  image copies only `environment/workspace/`, and the harness mounts `tests/` for verification
+  only. `tests/test.sh` writes `0` to the reward file before invoking the grader, so a reward
+  file left behind by the agent is overwritten rather than read. This is a property of the task
+  layout only; it assumes the harness itself is trusted.
+- **The replay is isolated from everything the agent wrote.** It runs in a chroot containing only
+  the editor, its libraries and its runtime, which is what stops a submission from reading the
+  target in instead of producing it. The grader proves the boundary holds before each grading run
+  and refuses to grade without it. See [Notes & Caveats](#notes--caveats) for the exploit this
+  closes, what it does not cover, and the privilege it needs.
 - **Final-state grading.** The only thing read from the agent is the first non-empty line of
   `/workspace/solution.keys`. Retries, scratch files and abandoned attempts are invisible to the
   verifier; an agent that writes a wrong sequence and then overwrites it with a correct one passes.
@@ -151,7 +160,12 @@ docker run --rm \
   bash -c "sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
     && apt-get update -qq && apt-get install -y -qq --no-install-recommends vim \
     && python3 /adapter/verify_oracle_solutions.py /corpus /out/oracle_solutions.json"
+
+cp out/oracle_solutions.json src/vimgolf-gym/src/vimgolf_gym/oracle_solutions.json
 ```
+
+The copy is the step that takes effect: task generation reads the list packaged inside
+`src/vimgolf_gym/`, not the container's output directory.
 
 ## Comparison with Original Benchmark (Parity)
 
@@ -165,8 +179,9 @@ step 4 of the adapter guide, and the API budget comes from them.
 | pending | pending | pass_rate | 0 | 27 of 313 (8.6%) planned | not run | not run |
 
 Planned parity subset: `--split parity` emits every 12th task of the verified set sorted by
-challenge id — 27 of 313 tasks (8.6%), spread across the whole corpus rather than clustered by
-difficulty or file type. Request the `parity` tag at publish time so it is runnable as
+challenge id — 27 of 313 tasks (8.6%). The stride makes the subset deterministic and spreads it
+over the id order; it is not a stratified sample, and nothing here establishes that it is
+representative of the full set. Request the `parity` tag at publish time so it is runnable as
 `-d vimgolf-gym/vimgolf-gym@parity`.
 
 Reproduction, once agents and models are agreed — the Harbor side is:
@@ -207,8 +222,8 @@ dropped because the text being edited would tell the agent where the task comes 
 |-------|-------|--------|
 | Kept | 313 | The shipped human solution fits the keystroke budget and reproduces the target on replay |
 | Over budget | 218 | The corpus ships only each challenge's *worst* accepted human solution, and for these it exceeds the target's character length — so there is no reference solution that satisfies the budget the benchmark imposes |
-| Replay mismatch | 52 | The shipped solution did not reproduce the target when replayed (recorded against a different editor version and, in some cases, against command-line history this adapter does not restore) |
-| Replay timeout | 5 | The shipped solution left the editor waiting for more input within the 10 s replay limit |
+| Replay mismatch | 52 | The shipped solution did not reproduce the target when replayed in the task image. The cause was not investigated per challenge; the editor build differs from the one the solution was recorded against |
+| Replay timeout | 5 | Replay did not terminate within the 10 s limit |
 | Names the benchmark | 23 | The text being edited contains the benchmark's name, which cannot be reworded without changing the task |
 | Carries upstream identifiers | 1 | The text being edited is the benchmark's own leaderboard, listing other challenges' identifiers, titles and player scores |
 
@@ -217,9 +232,53 @@ shorter correct solution exists for every one of them (that is the sport), it is
 distributed. Building those 218 oracles by hand or with model help is the obvious way to grow
 this dataset later, and is the main reason to revisit it.
 
-**The agent sees the target text.** That is the benchmark's own task statement, not a leak. What
-stops the degenerate "retype the target" answer is the keystroke budget described under
-[Adapter Features](#adapter-features). An agent that ignores the budget scores 0.
+**The agent sees the target text, and the budget alone does not make the task honest.** Showing
+the target is the benchmark's own task statement, not a leak, and the keystroke budget stops the
+degenerate answer of *retyping* it. It does not stop *reading* it: a first cut of this adapter
+replayed the submission in the agent's own container, where
+`:%d<CR>:r /workspace/target.txt<CR>:1d<CR>:wq<CR>` scored a pass in 37 keystrokes on 308 of the
+313 tasks. Deleting `target.txt` from the workspace does not fix that — the agent rewrites the
+file with a shell command, which costs no keystrokes, and reads it back in 18. Reading a file is
+short, so no budget excludes it without excluding real solutions too.
+
+The fix is isolation rather than a stricter rule: the replay runs inside a chroot holding only
+the editor, its shared libraries and its runtime, so no file the agent wrote is visible and the
+sequence has to perform the edit. `grade.py` verifies this before grading each task by planting a
+file outside the replay root and checking that the editor cannot read it in; if that check fails,
+grading reports `grading_isolation_unavailable` and scores 0 rather than falling back to an
+unisolated replay. The measurements and the repro are in `evidence/reward-hack-probe.md`.
+
+**This requires the privileges `chroot` needs** — the task image runs as root and Docker grants
+`CAP_SYS_CHROOT` by default, but a harness that drops it will see every task report
+`grading_isolation_unavailable`. Mount namespaces would be a lighter mechanism and are not used
+because `unshare -m` is not permitted in an unprivileged container.
+
+**What this isolation does not cover.** The editor binary and its runtime are copied out of the
+task image, which the agent can write to during its run. An agent that edits
+`/usr/share/vim` — or replaces `/usr/bin/vim` outright — can still influence the replay, and no
+in-container verifier can prevent that, since every verifier must execute something from that
+filesystem. Closing it would need the authoritative replay to happen outside the agent's machine.
+`verify_oracle_solutions.py` does not use the chroot: it runs at dataset-build time over the
+pinned corpus, which no agent has touched.
+
+**Three differences from upstream that a parity fork has to mirror.** All three are in the
+adaptation, not in the grading, so they are the first places to look if scores diverge.
+
+1. *The prompt drops upstream's `detail` field.* Upstream includes each challenge's title and
+   description; this adapter includes neither, because for 13 of the 313 kept challenges they
+   name the benchmark and for 5 they link to its site. Dropping the field wholesale is simpler
+   than rewording 13 descriptions, but it does remove context upstream's agent receives.
+2. *The answer is read from the first non-empty line of a file.* Upstream takes the **last**
+   non-empty line of the model's response (`vimgolf-benchmark.py`, `lines[-1]`). A fork must pick
+   one convention and apply it to both sides.
+3. *The keystroke budget is computed on the normalized target.* Upstream compares the tokenized
+   keystroke count against `len(challenge.output.data)`, the raw text; this adapter compares it
+   against the normalized target the agent is actually asked to produce. The two lengths differ
+   for 65 of 612 challenges (dos2unix plus a trailing newline), and the difference changes the
+   keep/drop decision for exactly one: `5ba020f91abf2d000951055c`, at 208 keystrokes against a
+   raw budget of 210 and a normalized budget of 200, is excluded here and would be kept upstream.
+   The normalized denominator is the stricter of the two, so the task set is a subset of what
+   upstream's rule admits.
 
 **Harbor agents get an affordance upstream's agent does not have.** Upstream's runner is a
 single LLM completion with no tools, while a Harbor terminal agent can open `vim` in the
