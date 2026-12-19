@@ -63,7 +63,7 @@ against drifted data fails instead of silently producing different tasks.
   only. `tests/test.sh` writes `0` to the reward file before invoking the grader, so a reward
   file left behind by the agent is overwritten rather than read. This is a property of the task
   layout only; it assumes the harness itself is trusted.
-- **The replay is isolated from the agent's files.** It runs in a chroot holding only the editor,
+- **The replay is isolated from the agent's files.** It runs in a chroot containing the editor,
   its libraries and its runtime, populated from package manifests and checked against the
   checksums recorded there — which is what stops a submission from reading the target in instead
   of producing it. The grader proves the boundary holds before each grading run and refuses to
@@ -248,8 +248,9 @@ workspace does not fix that — the agent rewrites the file with a shell command
 keystrokes, and reads it back in 18, which fits 310. Reading a file is short, and the budget is
 fixed by the benchmark, so tightening it is not the fix.
 
-The fix is isolation rather than a stricter rule: the replay runs inside a chroot holding only
-the editor, its shared libraries and its runtime, so the sequence has to perform the edit.
+The fix is isolation rather than a stricter rule: the replay runs inside a chroot containing
+the editor, its shared libraries, its runtime and locale data, the grading vimrc and a fresh copy
+of the starting file, so the sequence has to perform the edit.
 `grade.py` verifies the boundary before grading each task; if the check fails, grading reports
 `grading_isolation_unavailable` and scores 0 rather than falling back to an unisolated replay.
 
@@ -264,8 +265,8 @@ readable. So the runtime and locale files are now copied only from the distribut
 manifests (`/var/lib/dpkg/info/*.md5sums`): a file no manifest lists is never copied, and a file
 whose contents no longer match its recorded checksum aborts grading. The editor binary and the
 shared libraries `ldd` reports are copied as they are, without a manifest check. Before grading,
-the self-check builds a probe root the same way and refuses to proceed if it holds anything that
-was not deliberately placed there, if the editor inside it can read a file outside it, or if the
+the self-check builds a probe root the same way and refuses to proceed if it holds a file or
+symlink that was not deliberately placed there, if the editor inside it can read a file outside it, or if the
 editor fails to read a control file inside it — without that last check, an editor that did
 nothing would look isolated. Both exploits, the measurements and the repros are in
 `evidence/reward-hack-probe.md`.
@@ -278,9 +279,12 @@ nothing would look isolated. Both exploits, the measurements and the repros are 
 programs from its image: `python3` and its libraries, `chroot`, `ldd`, `mknod`, the editor and its
 shared libraries, plus the package manifests it checks against. The agent runs as root in that
 image before verification, so replacing any of them — or rewriting a runtime file together with
-its manifest entry — can still make a submission pass without performing the edit. The manifest
-check closes the two exploits that were measured; it does not make the verifier trustworthy
-against an agent willing to replace the verifier's own tools. Closing that needs the verifier and
+its manifest entry — can still make a submission pass without performing the edit. So can a
+process the agent leaves running into verification: the replay root's runtime files are hard
+links into the image, and the unexpected-file check looks at files and symlinks only, so a process
+still running can change or add things the check does not see. The manifest check closes the two
+exploits that were measured; it does not make the verifier trustworthy against an agent willing
+to replace the verifier's tools or keep code running alongside it. Closing that needs the verifier and
 everything it runs to come from somewhere the agent cannot write. I have not found a way to do
 that from inside a task directory, and would welcome a pointer if Harbor offers one.
 `verify_oracle_solutions.py` is not exposed to it: it runs at dataset-build time over the pinned

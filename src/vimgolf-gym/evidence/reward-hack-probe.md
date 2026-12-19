@@ -157,7 +157,9 @@ A and B are also covered by `test_grading.py`
 container and executes programs from its image — `python3`, `chroot`, `ldd`, `mknod`, the editor
 and its libraries, and the manifests themselves. The agent is root there before verification, so
 replacing any of them, or rewriting a runtime file together with its manifest entry, can still
-make a submission pass without performing the edit. Removing that needs the verifier and
+make a submission pass without performing the edit. So can a process the agent leaves running
+into verification: runtime files in the replay root are hard links into the image, and
+`unexpected_files()` looks at files and symlinks only, not FIFOs or directories. Removing that needs the verifier and
 everything it runs to come from somewhere the agent cannot write; I have not found a way to do
 that from inside a task directory.
 
