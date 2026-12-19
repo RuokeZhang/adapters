@@ -96,6 +96,34 @@ class ReplayTest(unittest.TestCase):
         isolated, detail = isolation_holds(GRADING_VIMRC)
         self.assertTrue(isolated, detail)
 
+    def test_a_file_planted_in_the_runtime_is_not_copied_in(self):
+        """The second bypass: adding a file to a copied directory, altering nothing existing."""
+        planted = pathlib.Path("/usr/share/vim/planted-by-test.txt")
+        planted.write_text("alpha\ncharlie\n")
+        try:
+            produced, _ = replay(
+                self.starting_text,
+                tokenize(f":%d<CR>:r {planted}<CR>:1d<CR>:wq<CR>"),
+                GRADING_VIMRC,
+            )
+        finally:
+            planted.unlink(missing_ok=True)
+        self.assertNotEqual(sha256_checksum(produced), sha256_checksum("alpha\ncharlie\n"))
+
+    def test_an_altered_runtime_file_refuses_to_grade(self):
+        """A modified support file fails its recorded checksum rather than being trusted."""
+        target = pathlib.Path("/usr/share/vim/vim90/filetype.vim")
+        if not target.is_file():
+            self.skipTest("this image does not ship the file the check is demonstrated on")
+        original = target.read_bytes()
+        target.write_bytes(b"alpha\ncharlie\n")
+        try:
+            isolated, detail = isolation_holds(GRADING_VIMRC)
+        finally:
+            target.write_bytes(original)
+        self.assertFalse(isolated)
+        self.assertIn("checksum", detail)
+
 
 @unittest.skipIf(CAN_ISOLATE, "this asserts the behaviour where chroot is unavailable")
 class IsolationUnavailableTest(unittest.TestCase):

@@ -1,6 +1,7 @@
 === regenerate full dataset ===
 Generated 313 task(s) in /tmp/vg-final/full
 task_dirs=313
+dataset_tree e78c8ad18d95981983c8382a7b2c1a1d87629a4962677d597a46bc11fb611206
 === parity split ===
 Generated 27 task(s) in /tmp/vg-final/parity
 === identity leak check ===
@@ -12,9 +13,9 @@ unexpected_agent_visible_names 0
 findings 0
 ASSERTIONS_PASSED 7
 === self-tests on this host (replay tests skip without chroot) ===
-Ran 15 tests in 0.010s
+Ran 17 tests in 0.008s
 
-OK (skipped=5)
+OK (skipped=7)
 === repo validator ===
 ## ❌ Adapter Validation: `vimgolf-gym`
 ✅ 28 passed | ❌ 1 errors | ⚠️ 0 warnings

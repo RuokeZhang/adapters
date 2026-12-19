@@ -63,11 +63,12 @@ against drifted data fails instead of silently producing different tasks.
   only. `tests/test.sh` writes `0` to the reward file before invoking the grader, so a reward
   file left behind by the agent is overwritten rather than read. This is a property of the task
   layout only; it assumes the harness itself is trusted.
-- **The replay is isolated from everything the agent wrote.** It runs in a chroot containing only
-  the editor, its libraries and its runtime, which is what stops a submission from reading the
-  target in instead of producing it. The grader proves the boundary holds before each grading run
-  and refuses to grade without it. See [Notes & Caveats](#notes--caveats) for the exploit this
-  closes, what it does not cover, and the privilege it needs.
+- **The replay is isolated from the agent's files.** It runs in a chroot holding only the editor,
+  its libraries and its runtime, populated from package manifests and checked against the
+  checksums recorded there — which is what stops a submission from reading the target in instead
+  of producing it. The grader proves the boundary holds before each grading run and refuses to
+  grade without it. See [Notes & Caveats](#notes--caveats) for the two exploits this closes, what
+  it does not cover, and the privilege it needs.
 - **Final-state grading.** The only thing read from the agent is the first non-empty line of
   `/workspace/solution.keys`. Retries, scratch files and abandoned attempts are invisible to the
   verifier; an agent that writes a wrong sequence and then overwrites it with a correct one passes.
@@ -127,12 +128,17 @@ Oracle verification, run on the full generated dataset:
 harbor run -c src/vimgolf-gym/vimgolf-gym.yaml   # oracle agent is the default
 ```
 
-Adapter self-tests (need `vim` on PATH; they include a wrong-keystroke negative control, so a
-replay that silently does nothing cannot look like a pass):
+Adapter self-tests. They include a wrong-keystroke negative control, so a replay that silently
+does nothing cannot look like a pass, and three cases for the grading isolation:
 
 ```bash
 cd src/vimgolf-gym && python3 -m unittest test_grading -v
 ```
+
+Seven of the 17 need `vim` and the privileges `chroot` requires, and **skip** elsewhere rather
+than passing vacuously — on a developer machine the run reports `OK (skipped=7)`, which is not
+evidence that the isolation works. Run them the way grading runs, inside a generated task's
+image, to exercise them; `evidence/selftests-in-task-image.log` is such a run.
 
 ## Usage: Create Task Directories
 
@@ -242,27 +248,41 @@ file with a shell command, which costs no keystrokes, and reads it back in 18. R
 short, so no budget excludes it without excluding real solutions too.
 
 The fix is isolation rather than a stricter rule: the replay runs inside a chroot holding only
-the editor, its shared libraries and its runtime, so no file the agent wrote is visible and the
-sequence has to perform the edit. `grade.py` verifies this before grading each task by planting a
-file outside the replay root and checking that the editor cannot read it in; if that check fails,
-grading reports `grading_isolation_unavailable` and scores 0 rather than falling back to an
-unisolated replay. The measurements and the repro are in `evidence/reward-hack-probe.md`.
+the editor, its shared libraries and its runtime, so the sequence has to perform the edit.
+`grade.py` verifies the boundary before grading each task; if the check fails, grading reports
+`grading_isolation_unavailable` and scores 0 rather than falling back to an unisolated replay.
+
+A chroot alone was not enough, and the first version of this fix was itself bypassed in review.
+The root has to contain the editor runtime, because the grading vimrc runs `syntax on` and
+`filetype indent on` and the editor stops at a prompt without it — 1915 files, copied wholesale
+out of the same image the agent can write to. The agent then does not need to *modify* anything:
+adding one file to that directory is enough, and `:r /usr/share/vim/planted.txt` reads it back
+from inside the root, which scored a pass at 42 keystrokes while the report still said
+`isolation: verified`, because the self-check only asked whether files *outside* the root were
+readable. So the root is now populated from the distribution's own package manifests
+(`/var/lib/dpkg/info/*.md5sums`): a file no manifest lists is never copied, a file whose contents
+no longer match its recorded checksum aborts grading, and the self-check additionally refuses to
+proceed if anything is in the root that was not deliberately placed there. Both exploits, the
+measurements and the repros are in `evidence/reward-hack-probe.md`.
 
 **This requires the privileges `chroot` needs** — the task image runs as root and Docker grants
 `CAP_SYS_CHROOT` by default, but a harness that drops it will see every task report
-`grading_isolation_unavailable`. Mount namespaces would be a lighter mechanism and are not used
-because `unshare -m` is not permitted in an unprivileged container.
+`grading_isolation_unavailable`.
 
-**What this isolation does not cover.** The editor binary and its runtime are copied out of the
-task image, which the agent can write to during its run. An agent that edits
-`/usr/share/vim` — or replaces `/usr/bin/vim` outright — can still influence the replay, and no
-in-container verifier can prevent that, since every verifier must execute something from that
-filesystem. Closing it would need the authoritative replay to happen outside the agent's machine.
-`verify_oracle_solutions.py` does not use the chroot: it runs at dataset-build time over the
-pinned corpus, which no agent has touched.
+**What this isolation does not cover.** The manifests, their checksums and the editor binary all
+live in the same image. An agent that rewrites a runtime file *and* its manifest entry, or
+replaces `/usr/bin/vim`, can still influence the replay; the manifest check raises the cost but
+does not remove the hole, because the verifier executes files from a filesystem the agent can
+write to. Closing it properly needs either a read-only artifact the agent cannot modify (a
+separately mounted, host-provided editor image) or the authoritative replay running outside the
+agent's machine. Neither is available to a task that ships as nothing but a task directory, so
+this is stated as a limitation rather than claimed as solved.
+`verify_oracle_solutions.py` is not exposed to it: it runs at dataset-build time over the pinned
+corpus, which no agent has touched.
 
-**Three differences from upstream that a parity fork has to mirror.** All three are in the
-adaptation, not in the grading, so they are the first places to look if scores diverge.
+**Three differences from upstream.** The first two are in the adaptation rather than the grading,
+so they are the first places to look if parity scores diverge; the third changes the grading rule
+itself.
 
 1. *The prompt drops upstream's `detail` field.* Upstream includes each challenge's title and
    description; this adapter includes neither, because for 13 of the 313 kept challenges they
@@ -274,11 +294,12 @@ adaptation, not in the grading, so they are the first places to look if scores d
 3. *The keystroke budget is computed on the normalized target.* Upstream compares the tokenized
    keystroke count against `len(challenge.output.data)`, the raw text; this adapter compares it
    against the normalized target the agent is actually asked to produce. The two lengths differ
-   for 65 of 612 challenges (dos2unix plus a trailing newline), and the difference changes the
-   keep/drop decision for exactly one: `5ba020f91abf2d000951055c`, at 208 keystrokes against a
-   raw budget of 210 and a normalized budget of 200, is excluded here and would be kept upstream.
-   The normalized denominator is the stricter of the two, so the task set is a subset of what
-   upstream's rule admits.
+   for 65 of 612 challenges (dos2unix plus a trailing newline) — 35 of them retained tasks — and
+   normalization is not uniformly stricter: it shortens 46 targets and lengthens 19. For the
+   shipped solutions the difference changes the keep/drop decision for exactly one,
+   `5ba020f91abf2d000951055c`, at 208 keystrokes against a raw budget of 210 and a normalized
+   budget of 200, excluded here and kept upstream; that single case says nothing about how the
+   two limits compare for an agent's submission on the other 35.
 
 **Harbor agents get an affordance upstream's agent does not have.** Upstream's runner is a
 single LLM completion with no tools, while a Harbor terminal agent can open `vim` in the
@@ -324,6 +345,14 @@ packages are roughly 45 MB.
 **A task fails with `over_keystroke_limit`.** The submitted sequence is longer than the target
 text. Check `keystroke_count` against `max_keystrokes` in
 `/logs/verifier/grading_report.json`.
+
+**Every task fails with `grading_isolation_unavailable`.** The `isolation` field in
+`grading_report.json` says which check refused. `chroot or editor missing` or
+`chroot unavailable (exit N)` means the harness drops `CAP_SYS_CHROOT` or does not run the image
+as root. A message naming a file and a checksum means that file differs from what its package
+recorded — the usual cause is `apt-get upgrade` in a derived image, not an attack, but the grader
+cannot tell the two apart and refuses either way. `unexpected file(s) in the replay root` means
+something was added under `/usr/share/vim` or `/usr/lib/locale`.
 
 **A task fails with `wrong_output` but the keystrokes look right.** Replay it directly:
 `python3 -m unittest test_grading -v` exercises the same `replay()` function, and

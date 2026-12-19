@@ -14,8 +14,8 @@ __TARGET_TEXT__
 
 Both files are also on disk: `/workspace/input.txt` is the starting file and
 `/workspace/target.txt` is the target. They are yours to read or experiment with; your answer is
-graded by replaying your keystrokes against a separate pristine copy of the starting file, in an
-environment that contains none of your files.
+graded by replaying your keystrokes against a separate pristine copy of the starting file, in a
+separate environment that does not include your workspace.
 
 Write your answer to `/workspace/solution.keys`. It must be a single line holding the
 keystroke sequence in Vim's keystroke notation, where ordinary characters stand for

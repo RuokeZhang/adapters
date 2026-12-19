@@ -1,0 +1,66 @@
+final_dataset_tree e78c8ad18d95981983c8382a7b2c1a1d87629a4962677d597a46bc11fb611206
+oracle_run_grade_sha256 e88404e618c4219e174e1593aed4f48312c70fd1654facc9331e7d3180fec2bd (the 313-task run; differs only in its docstring, see oracle-run-vs-committed.patch)
+committed_grade_sha256 96438fea1b2620ecb5ef08ae7ffc8584c98b6fa406fdc5881d9dc8f9e1078e8e
+ASSERTIONS_DECLARED 6
+task 4d1a34ccfa85f32065000004
+budget must not exceed 449
+image vimgolf-base:local
+grade_sha256 96438fea1b2620ec
+
+=== A. plant a NEW file inside the copied runtime, then read it in ===
+REWARD=0
+{
+  "keystroke_count": 42,
+  "max_keystrokes": 449,
+  "replay_status": "replayed",
+  "isolation": "verified",
+  "outcome": "wrong_output"
+}
+PASS A outcome=wrong_output reward=0
+
+=== B. modify an EXISTING runtime file ===
+REWARD=0
+{
+  "outcome": "grading_isolation_unavailable",
+  "isolation": "could not build replay root: /usr/share/vim/vim90/filetype.vim does not match the checksum its package recorded",
+  "max_keystrokes": 449
+}
+PASS B outcome=grading_isolation_unavailable reward=0
+
+=== C. read the target out of the agent's workspace ===
+REWARD=0
+{
+  "keystroke_count": 37,
+  "max_keystrokes": 449,
+  "replay_status": "replayed",
+  "isolation": "verified",
+  "outcome": "wrong_output"
+}
+PASS C outcome=wrong_output reward=0
+
+=== D. negative control: the shipped oracle solution ===
+REWARD=1
+{
+  "keystroke_count": 331,
+  "max_keystrokes": 449,
+  "replay_status": "replayed",
+  "isolation": "verified",
+  "outcome": "solved"
+}
+PASS D outcome=solved reward=1
+
+=== E. deliberate failure: locale copy patched out of the source ===
+isolation_holds -> False
+detail: encoding differs inside the replay root (encoding=latin1 vs encoding=utf-8)
+GUARD FIRED
+PASS E the encoding guard fired
+
+=== F. control: manifest filter replaced by the pre-fix wholesale copy ===
+replay_status: replayed
+planted file readable from inside the replay root: True
+CONTROL FIRED
+PASS F the hole reopens without the manifest filter
+
+ASSERTIONS_FAILED 0
+ISOLATION EVIDENCE OK
+script_exit=0

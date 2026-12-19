@@ -1,2506 +1,3132 @@
 [
   {
-    "task_id": "4d1a34ccfa85f32065000004",
+    "trial": "4d1a34ccfa85f32065000004__79ymewo",
+    "task": "4d1a34ccfa85f32065000004",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 331,
-    "max_keystrokes": 449
+    "keystroke_count": 331,
+    "max_keystrokes": 449,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1a5275a860b74472000110",
+    "trial": "4d1a5275a860b74472000110__WCHpEpv",
+    "task": "4d1a5275a860b74472000110",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 80,
-    "max_keystrokes": 2624
+    "keystroke_count": 80,
+    "max_keystrokes": 2624,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1a6bafb8cb34093200008e",
+    "trial": "4d1a6bafb8cb34093200008e__tgQAkdN",
+    "task": "4d1a6bafb8cb34093200008e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 213,
-    "max_keystrokes": 1120
+    "keystroke_count": 213,
+    "max_keystrokes": 1120,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1a6ed2b8cb3409320000c9",
+    "trial": "4d1a6ed2b8cb3409320000c9__hWSW7VH",
+    "task": "4d1a6ed2b8cb3409320000c9",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 126,
-    "max_keystrokes": 745
+    "keystroke_count": 126,
+    "max_keystrokes": 745,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1b1b97c58eaa2a8a0002fc",
+    "trial": "4d1b1b97c58eaa2a8a0002fc__8SFXoMn",
+    "task": "4d1b1b97c58eaa2a8a0002fc",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 87,
-    "max_keystrokes": 105
+    "keystroke_count": 87,
+    "max_keystrokes": 105,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1b4ac3c58eaa2a8a0005c2",
+    "trial": "4d1b4ac3c58eaa2a8a0005c2__XbTdXqZ",
+    "task": "4d1b4ac3c58eaa2a8a0005c2",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 71,
-    "max_keystrokes": 243
+    "keystroke_count": 71,
+    "max_keystrokes": 243,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1b76d9c58eaa2a8a000866",
+    "trial": "4d1b76d9c58eaa2a8a000866__WCS3zs9",
+    "task": "4d1b76d9c58eaa2a8a000866",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 21,
-    "max_keystrokes": 4474
+    "keystroke_count": 21,
+    "max_keystrokes": 4474,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1b795a81502541ad00000f",
+    "trial": "4d1b795a81502541ad00000f__tA7TwzA",
+    "task": "4d1b795a81502541ad00000f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 78,
-    "max_keystrokes": 180
+    "keystroke_count": 78,
+    "max_keystrokes": 180,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1b9703c8bb5704eb000081",
+    "trial": "4d1b9703c8bb5704eb000081__yTVsKNi",
+    "task": "4d1b9703c8bb5704eb000081",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 36,
-    "max_keystrokes": 57
+    "keystroke_count": 36,
+    "max_keystrokes": 57,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1ba304c8bb5704eb00012d",
+    "trial": "4d1ba304c8bb5704eb00012d__LszdGfQ",
+    "task": "4d1ba304c8bb5704eb00012d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 140,
-    "max_keystrokes": 217
+    "keystroke_count": 140,
+    "max_keystrokes": 217,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1bdde3b2c3e0646800007f",
+    "trial": "4d1bdde3b2c3e0646800007f__eMFwJGP",
+    "task": "4d1bdde3b2c3e0646800007f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 84,
-    "max_keystrokes": 392
+    "keystroke_count": 84,
+    "max_keystrokes": 392,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1cdb0635b40650b8000527",
+    "trial": "4d1cdb0635b40650b8000527__HfErfUm",
+    "task": "4d1cdb0635b40650b8000527",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 75,
-    "max_keystrokes": 228
+    "keystroke_count": 75,
+    "max_keystrokes": 228,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1d0d5e35b40650b8000711",
+    "trial": "4d1d0d5e35b40650b8000711__4TZCjxL",
+    "task": "4d1d0d5e35b40650b8000711",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 392,
-    "max_keystrokes": 9728
+    "keystroke_count": 392,
+    "max_keystrokes": 9728,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1df910de2f897c2a0003c0",
+    "trial": "4d1df910de2f897c2a0003c0__EppyXxD",
+    "task": "4d1df910de2f897c2a0003c0",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 397,
-    "max_keystrokes": 755
+    "keystroke_count": 397,
+    "max_keystrokes": 755,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d1eaf7225ba287b2a00018b",
+    "trial": "4d1eaf7225ba287b2a00018b__f4e837K",
+    "task": "4d1eaf7225ba287b2a00018b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 75,
-    "max_keystrokes": 201
+    "keystroke_count": 75,
+    "max_keystrokes": 201,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d2061daf1a3f252f4000087",
+    "trial": "4d2061daf1a3f252f4000087__KxrDDgH",
+    "task": "4d2061daf1a3f252f4000087",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 53,
-    "max_keystrokes": 176
+    "keystroke_count": 53,
+    "max_keystrokes": 176,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d22038df74d0b11490000fb",
+    "trial": "4d22038df74d0b11490000fb__moMp7z9",
+    "task": "4d22038df74d0b11490000fb",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 181,
-    "max_keystrokes": 425
+    "keystroke_count": 181,
+    "max_keystrokes": 425,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d2478e20947c63e2600009c",
+    "trial": "4d2478e20947c63e2600009c__neiUfn4",
+    "task": "4d2478e20947c63e2600009c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 85,
-    "max_keystrokes": 221
+    "keystroke_count": 85,
+    "max_keystrokes": 221,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d28637c4bcd032f1c00003d",
+    "trial": "4d28637c4bcd032f1c00003d__bChrXKb",
+    "task": "4d28637c4bcd032f1c00003d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 50,
-    "max_keystrokes": 194
+    "keystroke_count": 50,
+    "max_keystrokes": 194,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d34af20e747f561b3000081",
+    "trial": "4d34af20e747f561b3000081__wJWN3uP",
+    "task": "4d34af20e747f561b3000081",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 170,
-    "max_keystrokes": 220
+    "keystroke_count": 170,
+    "max_keystrokes": 220,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4d4ab047795d626036000034",
+    "trial": "4d4ab047795d626036000034__yhp6aaJ",
+    "task": "4d4ab047795d626036000034",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 91,
-    "max_keystrokes": 150
+    "keystroke_count": 91,
+    "max_keystrokes": 150,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4dcd7b572c8e510001000005",
+    "trial": "4dcd7b572c8e510001000005__ZxqL3oN",
+    "task": "4dcd7b572c8e510001000005",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 47,
-    "max_keystrokes": 70
+    "keystroke_count": 47,
+    "max_keystrokes": 70,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4ddbd92898957e0001000016",
+    "trial": "4ddbd92898957e0001000016__9fNoy2E",
+    "task": "4ddbd92898957e0001000016",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 142,
-    "max_keystrokes": 438
+    "keystroke_count": 142,
+    "max_keystrokes": 438,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4e379f2fdfb67a000100002e",
+    "trial": "4e379f2fdfb67a000100002e__MZT24hb",
+    "task": "4e379f2fdfb67a000100002e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 227,
-    "max_keystrokes": 325
+    "keystroke_count": 227,
+    "max_keystrokes": 325,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4e5ec5851836e0000100003e",
+    "trial": "4e5ec5851836e0000100003e__RZxq39a",
+    "task": "4e5ec5851836e0000100003e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 1030,
-    "max_keystrokes": 1032
+    "keystroke_count": 1030,
+    "max_keystrokes": 1032,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4e7dedb4f447090001000002",
+    "trial": "4e7dedb4f447090001000002__gNiD5h3",
+    "task": "4e7dedb4f447090001000002",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 855,
-    "max_keystrokes": 861
+    "keystroke_count": 855,
+    "max_keystrokes": 861,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4e9edef5cef4c50001000007",
+    "trial": "4e9edef5cef4c50001000007__L5wPhrU",
+    "task": "4e9edef5cef4c50001000007",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 246,
-    "max_keystrokes": 305
+    "keystroke_count": 246,
+    "max_keystrokes": 305,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4ea9bc988b36f70001000008",
+    "trial": "4ea9bc988b36f70001000008__CGSsokD",
+    "task": "4ea9bc988b36f70001000008",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 80,
-    "max_keystrokes": 257
+    "keystroke_count": 80,
+    "max_keystrokes": 257,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4ef209ef78702b0001000019",
+    "trial": "4ef209ef78702b0001000019__SMk98Us",
+    "task": "4ef209ef78702b0001000019",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 93,
-    "max_keystrokes": 590
+    "keystroke_count": 93,
+    "max_keystrokes": 590,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4f026d9b50582b000100002e",
+    "trial": "4f026d9b50582b000100002e__Qpck3MS",
+    "task": "4f026d9b50582b000100002e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 55,
-    "max_keystrokes": 1072
+    "keystroke_count": 55,
+    "max_keystrokes": 1072,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4f081a4ef037090001000074",
+    "trial": "4f081a4ef037090001000074__4dzcTo2",
+    "task": "4f081a4ef037090001000074",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 392,
-    "max_keystrokes": 951
+    "keystroke_count": 392,
+    "max_keystrokes": 951,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4f438739f5a8d70001000019",
+    "trial": "4f438739f5a8d70001000019__EnEFeGW",
+    "task": "4f438739f5a8d70001000019",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 75,
-    "max_keystrokes": 746
+    "keystroke_count": 75,
+    "max_keystrokes": 746,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fa085222037000001000045",
+    "trial": "4fa085222037000001000045__hAjuRbm",
+    "task": "4fa085222037000001000045",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 77,
-    "max_keystrokes": 271
+    "keystroke_count": 77,
+    "max_keystrokes": 271,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fa0d2fa2037000001000057",
+    "trial": "4fa0d2fa2037000001000057__9QVL46Q",
+    "task": "4fa0d2fa2037000001000057",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 87,
-    "max_keystrokes": 149
+    "keystroke_count": 87,
+    "max_keystrokes": 149,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fbf8e303be58b0001000024",
+    "trial": "4fbf8e303be58b0001000024__AQYqb8N",
+    "task": "4fbf8e303be58b0001000024",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 128,
-    "max_keystrokes": 1023
+    "keystroke_count": 128,
+    "max_keystrokes": 1023,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fc9d767d3a0d4000100000e",
+    "trial": "4fc9d767d3a0d4000100000e__pRriCGB",
+    "task": "4fc9d767d3a0d4000100000e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 38,
-    "max_keystrokes": 73
+    "keystroke_count": 38,
+    "max_keystrokes": 73,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fca29ddd3a0d40001000038",
+    "trial": "4fca29ddd3a0d40001000038__bGCvofD",
+    "task": "4fca29ddd3a0d40001000038",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 15,
-    "max_keystrokes": 69
+    "keystroke_count": 15,
+    "max_keystrokes": 69,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fca76aad3a0d4000100007e",
+    "trial": "4fca76aad3a0d4000100007e__sW5SgfV",
+    "task": "4fca76aad3a0d4000100007e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 200,
-    "max_keystrokes": 1081
+    "keystroke_count": 200,
+    "max_keystrokes": 1081,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fcd8dc2ff37f20001000020",
+    "trial": "4fcd8dc2ff37f20001000020__7rR6fpc",
+    "task": "4fcd8dc2ff37f20001000020",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 84,
-    "max_keystrokes": 256
+    "keystroke_count": 84,
+    "max_keystrokes": 256,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fdb12a383de630001000005",
+    "trial": "4fdb12a383de630001000005__uEt3dRN",
+    "task": "4fdb12a383de630001000005",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 89,
-    "max_keystrokes": 378
+    "keystroke_count": 89,
+    "max_keystrokes": 378,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "4fe62f8a8b2f800001000043",
+    "trial": "4fe62f8a8b2f800001000043__WaTUmQ4",
+    "task": "4fe62f8a8b2f800001000043",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 88,
-    "max_keystrokes": 257
+    "keystroke_count": 88,
+    "max_keystrokes": 257,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50127eba201f450002000024",
+    "trial": "50127eba201f450002000024__mtBjefe",
+    "task": "50127eba201f450002000024",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 89,
-    "max_keystrokes": 283
+    "keystroke_count": 89,
+    "max_keystrokes": 283,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50128129201f450002000027",
+    "trial": "50128129201f450002000027__av5oftH",
+    "task": "50128129201f450002000027",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 117,
-    "max_keystrokes": 1195
+    "keystroke_count": 117,
+    "max_keystrokes": 1195,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "502f2e628f37220002000031",
+    "trial": "502f2e628f37220002000031__iVG6zLM",
+    "task": "502f2e628f37220002000031",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 568,
-    "max_keystrokes": 2106
+    "keystroke_count": 568,
+    "max_keystrokes": 2106,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5035e5b3838d9e000200006d",
+    "trial": "5035e5b3838d9e000200006d__z5BJryY",
+    "task": "5035e5b3838d9e000200006d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 99,
-    "max_keystrokes": 158
+    "keystroke_count": 99,
+    "max_keystrokes": 158,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50406e76badccf000200003b",
+    "trial": "50406e76badccf000200003b__bxGGChc",
+    "task": "50406e76badccf000200003b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 133,
-    "max_keystrokes": 4453
+    "keystroke_count": 133,
+    "max_keystrokes": 4453,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "504e43017890650002000019",
+    "trial": "504e43017890650002000019__ZYxJD4U",
+    "task": "504e43017890650002000019",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 65,
-    "max_keystrokes": 810
+    "keystroke_count": 65,
+    "max_keystrokes": 810,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50502d985cfbf50002000022",
+    "trial": "50502d985cfbf50002000022__uRgPwF8",
+    "task": "50502d985cfbf50002000022",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 62,
-    "max_keystrokes": 267
+    "keystroke_count": 62,
+    "max_keystrokes": 267,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5052dd5c2a8bfe000200001c",
+    "trial": "5052dd5c2a8bfe000200001c__7J7XyFP",
+    "task": "5052dd5c2a8bfe000200001c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 47,
-    "max_keystrokes": 63
+    "keystroke_count": 47,
+    "max_keystrokes": 63,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5054b935fa0b390002000020",
+    "trial": "5054b935fa0b390002000020__QDVjdYW",
+    "task": "5054b935fa0b390002000020",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 91,
-    "max_keystrokes": 328
+    "keystroke_count": 91,
+    "max_keystrokes": 328,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5054ba0cfa0b390002000023",
+    "trial": "5054ba0cfa0b390002000023__MUMShGV",
+    "task": "5054ba0cfa0b390002000023",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 34,
-    "max_keystrokes": 2409
+    "keystroke_count": 34,
+    "max_keystrokes": 2409,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5054bb26fa0b39000200002b",
+    "trial": "5054bb26fa0b39000200002b__qosn94C",
+    "task": "5054bb26fa0b39000200002b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 34,
-    "max_keystrokes": 380
+    "keystroke_count": 34,
+    "max_keystrokes": 380,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "505cb13a52512d000200002b",
+    "trial": "505cb13a52512d000200002b__Znonhfx",
+    "task": "505cb13a52512d000200002b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 96,
-    "max_keystrokes": 325
+    "keystroke_count": 96,
+    "max_keystrokes": 325,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5078889ceedfc90002000047",
+    "trial": "5078889ceedfc90002000047__968rrS5",
+    "task": "5078889ceedfc90002000047",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 67,
-    "max_keystrokes": 67
+    "keystroke_count": 67,
+    "max_keystrokes": 67,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "508fe9f57acca60002000037",
+    "trial": "508fe9f57acca60002000037__LqehgLv",
+    "task": "508fe9f57acca60002000037",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 69,
-    "max_keystrokes": 76
+    "keystroke_count": 69,
+    "max_keystrokes": 76,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50a1b172c654360002000033",
+    "trial": "50a1b172c654360002000033__TdMNPLR",
+    "task": "50a1b172c654360002000033",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 104,
-    "max_keystrokes": 977
+    "keystroke_count": 104,
+    "max_keystrokes": 977,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50a2bdd4f0ea8a0002000055",
+    "trial": "50a2bdd4f0ea8a0002000055__z4kF3H7",
+    "task": "50a2bdd4f0ea8a0002000055",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 111,
-    "max_keystrokes": 2838
+    "keystroke_count": 111,
+    "max_keystrokes": 2838,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50a9cedcf54bf60002000028",
+    "trial": "50a9cedcf54bf60002000028__C9AWRQm",
+    "task": "50a9cedcf54bf60002000028",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 19,
-    "max_keystrokes": 752
+    "keystroke_count": 19,
+    "max_keystrokes": 752,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50ab5251aeb26e0002000033",
+    "trial": "50ab5251aeb26e0002000033__SLypw9R",
+    "task": "50ab5251aeb26e0002000033",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 59,
-    "max_keystrokes": 599
+    "keystroke_count": 59,
+    "max_keystrokes": 599,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50ad2cb165b8db0002000029",
+    "trial": "50ad2cb165b8db0002000029__4Tpm2Cn",
+    "task": "50ad2cb165b8db0002000029",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 37,
-    "max_keystrokes": 1108
+    "keystroke_count": 37,
+    "max_keystrokes": 1108,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50b1517e9aad890002000004",
+    "trial": "50b1517e9aad890002000004__YVLHw87",
+    "task": "50b1517e9aad890002000004",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 50,
-    "max_keystrokes": 190
+    "keystroke_count": 50,
+    "max_keystrokes": 190,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50b375efd028d90002000050",
+    "trial": "50b375efd028d90002000050__SRT9o8N",
+    "task": "50b375efd028d90002000050",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 71,
-    "max_keystrokes": 162
+    "keystroke_count": 71,
+    "max_keystrokes": 162,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50b746da523acc0002000018",
+    "trial": "50b746da523acc0002000018__eVubj2g",
+    "task": "50b746da523acc0002000018",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 51,
-    "max_keystrokes": 73
+    "keystroke_count": 51,
+    "max_keystrokes": 73,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50bda7a73645b3000200004b",
+    "trial": "50bda7a73645b3000200004b__98LJwmd",
+    "task": "50bda7a73645b3000200004b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 121,
-    "max_keystrokes": 471
+    "keystroke_count": 121,
+    "max_keystrokes": 471,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50be61aea748a30002000047",
+    "trial": "50be61aea748a30002000047__MkpzYLQ",
+    "task": "50be61aea748a30002000047",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 27,
-    "max_keystrokes": 3302
+    "keystroke_count": 27,
+    "max_keystrokes": 3302,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50c2c246b0544c000200003f",
+    "trial": "50c2c246b0544c000200003f__LSbtB27",
+    "task": "50c2c246b0544c000200003f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 484,
-    "max_keystrokes": 891
+    "keystroke_count": 484,
+    "max_keystrokes": 891,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50d0c33daa503f000200000f",
+    "trial": "50d0c33daa503f000200000f__nSrHbtC",
+    "task": "50d0c33daa503f000200000f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 21,
-    "max_keystrokes": 27
+    "keystroke_count": 21,
+    "max_keystrokes": 27,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50d42c56dffb94000200000c",
+    "trial": "50d42c56dffb94000200000c__roHFG35",
+    "task": "50d42c56dffb94000200000c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 47,
-    "max_keystrokes": 244
+    "keystroke_count": 47,
+    "max_keystrokes": 244,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50d62c51162fd30002000052",
+    "trial": "50d62c51162fd30002000052__w2fTaDP",
+    "task": "50d62c51162fd30002000052",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 43,
-    "max_keystrokes": 123
+    "keystroke_count": 43,
+    "max_keystrokes": 123,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50d76e775539af000200006f",
+    "trial": "50d76e775539af000200006f__GNkqk9Z",
+    "task": "50d76e775539af000200006f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 97,
-    "max_keystrokes": 521
+    "keystroke_count": 97,
+    "max_keystrokes": 521,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50e32889d5e627000200000d",
+    "trial": "50e32889d5e627000200000d__4uh6WSc",
+    "task": "50e32889d5e627000200000d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 105,
-    "max_keystrokes": 137
+    "keystroke_count": 105,
+    "max_keystrokes": 137,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50ea3ca82bf6290002000040",
+    "trial": "50ea3ca82bf6290002000040__bUBTAkE",
+    "task": "50ea3ca82bf6290002000040",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 288,
-    "max_keystrokes": 3475
+    "keystroke_count": 288,
+    "max_keystrokes": 3475,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50ef5caf767623000200004b",
+    "trial": "50ef5caf767623000200004b__DKcX3xD",
+    "task": "50ef5caf767623000200004b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 92,
-    "max_keystrokes": 302
+    "keystroke_count": 92,
+    "max_keystrokes": 302,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50f1b2e316e0bb0002000051",
+    "trial": "50f1b2e316e0bb0002000051__peCTi5G",
+    "task": "50f1b2e316e0bb0002000051",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 101,
-    "max_keystrokes": 552
+    "keystroke_count": 101,
+    "max_keystrokes": 552,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "50f3c2d55c891f0002000002",
+    "trial": "50f3c2d55c891f0002000002__pqxDzUU",
+    "task": "50f3c2d55c891f0002000002",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 158,
-    "max_keystrokes": 167
+    "keystroke_count": 158,
+    "max_keystrokes": 167,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5107179a44d65e0002000048",
+    "trial": "5107179a44d65e0002000048__rqasoUU",
+    "task": "5107179a44d65e0002000048",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 152,
-    "max_keystrokes": 160
+    "keystroke_count": 152,
+    "max_keystrokes": 160,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "510a052c6db41b0002000028",
+    "trial": "510a052c6db41b0002000028__7TjyzPb",
+    "task": "510a052c6db41b0002000028",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 144,
-    "max_keystrokes": 1457
+    "keystroke_count": 144,
+    "max_keystrokes": 1457,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51103ad8041832000200003f",
+    "trial": "51103ad8041832000200003f__CoiHWXp",
+    "task": "51103ad8041832000200003f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 402,
-    "max_keystrokes": 1393
+    "keystroke_count": 402,
+    "max_keystrokes": 1393,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5123331bb2bc340002000003",
+    "trial": "5123331bb2bc340002000003__mZqp6M4",
+    "task": "5123331bb2bc340002000003",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 66,
-    "max_keystrokes": 8010
+    "keystroke_count": 66,
+    "max_keystrokes": 8010,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "513b1dcd2d1ae10002000010",
+    "trial": "513b1dcd2d1ae10002000010__e2rHU2n",
+    "task": "513b1dcd2d1ae10002000010",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 73,
-    "max_keystrokes": 443
+    "keystroke_count": 73,
+    "max_keystrokes": 443,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "518360f3fa5db2000200001a",
+    "trial": "518360f3fa5db2000200001a__hUfSt3A",
+    "task": "518360f3fa5db2000200001a",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 27,
-    "max_keystrokes": 717
+    "keystroke_count": 27,
+    "max_keystrokes": 717,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51a115429bada1000200001b",
+    "trial": "51a115429bada1000200001b__u3ntEWw",
+    "task": "51a115429bada1000200001b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 88,
-    "max_keystrokes": 633
+    "keystroke_count": 88,
+    "max_keystrokes": 633,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51b4e3b920faf70002000001",
+    "trial": "51b4e3b920faf70002000001__wXEkixy",
+    "task": "51b4e3b920faf70002000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 130,
-    "max_keystrokes": 364
+    "keystroke_count": 130,
+    "max_keystrokes": 364,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51bd468414b59a0002000012",
+    "trial": "51bd468414b59a0002000012__iLGTSYu",
+    "task": "51bd468414b59a0002000012",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 68,
-    "max_keystrokes": 240
+    "keystroke_count": 68,
+    "max_keystrokes": 240,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51cd1be19f3290000200000e",
+    "trial": "51cd1be19f3290000200000e__BM6mpZi",
+    "task": "51cd1be19f3290000200000e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 73,
-    "max_keystrokes": 114
+    "keystroke_count": 73,
+    "max_keystrokes": 114,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51cf1fae5e439e0002000001",
+    "trial": "51cf1fae5e439e0002000001__WXNprC7",
+    "task": "51cf1fae5e439e0002000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 88,
-    "max_keystrokes": 98
+    "keystroke_count": 88,
+    "max_keystrokes": 98,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51dfe1d12b2f6d0002000046",
+    "trial": "51dfe1d12b2f6d0002000046__i5BonA8",
+    "task": "51dfe1d12b2f6d0002000046",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 57,
-    "max_keystrokes": 102
+    "keystroke_count": 57,
+    "max_keystrokes": 102,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51e023f92b2f6d0002000066",
+    "trial": "51e023f92b2f6d0002000066__S3DWAaR",
+    "task": "51e023f92b2f6d0002000066",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 43,
-    "max_keystrokes": 156
+    "keystroke_count": 43,
+    "max_keystrokes": 156,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "51e3f82a0754780002000078",
+    "trial": "51e3f82a0754780002000078__aiExFA2",
+    "task": "51e3f82a0754780002000078",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 29,
-    "max_keystrokes": 670
+    "keystroke_count": 29,
+    "max_keystrokes": 670,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "521df209452feb000200012d",
+    "trial": "521df209452feb000200012d__AgELJej",
+    "task": "521df209452feb000200012d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 80,
-    "max_keystrokes": 618
+    "keystroke_count": 80,
+    "max_keystrokes": 618,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "52232097e52582000200002c",
+    "trial": "52232097e52582000200002c__MHAxUTr",
+    "task": "52232097e52582000200002c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 21,
-    "max_keystrokes": 296
+    "keystroke_count": 21,
+    "max_keystrokes": 296,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5223a618e52582000200005c",
+    "trial": "5223a618e52582000200005c__WXXtZ67",
+    "task": "5223a618e52582000200005c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 144,
-    "max_keystrokes": 223
+    "keystroke_count": 144,
+    "max_keystrokes": 223,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "52552abfb089a00002000007",
+    "trial": "52552abfb089a00002000007__odEHFLU",
+    "task": "52552abfb089a00002000007",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 127,
-    "max_keystrokes": 281
+    "keystroke_count": 127,
+    "max_keystrokes": 281,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "525ee6a5de92470002000039",
+    "trial": "525ee6a5de92470002000039__R94o3GP",
+    "task": "525ee6a5de92470002000039",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 91,
-    "max_keystrokes": 95
+    "keystroke_count": 91,
+    "max_keystrokes": 95,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5287aac7bba8eb0002000002",
+    "trial": "5287aac7bba8eb0002000002__VohUbht",
+    "task": "5287aac7bba8eb0002000002",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 82,
-    "max_keystrokes": 120
+    "keystroke_count": 82,
+    "max_keystrokes": 120,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5293b3574f09ff0002000033",
+    "trial": "5293b3574f09ff0002000033__KQdjjWp",
+    "task": "5293b3574f09ff0002000033",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 73,
-    "max_keystrokes": 667
+    "keystroke_count": 73,
+    "max_keystrokes": 667,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "52bc9404cbab90000200001c",
+    "trial": "52bc9404cbab90000200001c__odkD8o6",
+    "task": "52bc9404cbab90000200001c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 59,
-    "max_keystrokes": 95
+    "keystroke_count": 59,
+    "max_keystrokes": 95,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5301e83c0cb38c0002000008",
+    "trial": "5301e83c0cb38c0002000008__nciA29F",
+    "task": "5301e83c0cb38c0002000008",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 79,
-    "max_keystrokes": 323
+    "keystroke_count": 79,
+    "max_keystrokes": 323,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "530d2148f78def0002660c96",
+    "trial": "530d2148f78def0002660c96__wEK4tLS",
+    "task": "530d2148f78def0002660c96",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 262,
-    "max_keystrokes": 555
+    "keystroke_count": 262,
+    "max_keystrokes": 555,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5314fc4e6e902e00027b74d1",
+    "trial": "5314fc4e6e902e00027b74d1__C54Ko83",
+    "task": "5314fc4e6e902e00027b74d1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 88,
-    "max_keystrokes": 488
+    "keystroke_count": 88,
+    "max_keystrokes": 488,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "53159f5d33b3f800023aa880",
+    "trial": "53159f5d33b3f800023aa880__9ZkZmwC",
+    "task": "53159f5d33b3f800023aa880",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 258,
-    "max_keystrokes": 530
+    "keystroke_count": 258,
+    "max_keystrokes": 530,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5325695c6092800002072d06",
+    "trial": "5325695c6092800002072d06__qo9acLq",
+    "task": "5325695c6092800002072d06",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 95,
-    "max_keystrokes": 212
+    "keystroke_count": 95,
+    "max_keystrokes": 212,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "53369b712a09c1000223fb57",
+    "trial": "53369b712a09c1000223fb57__6Zp7cRP",
+    "task": "53369b712a09c1000223fb57",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 123,
-    "max_keystrokes": 594
+    "keystroke_count": 123,
+    "max_keystrokes": 594,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "536cfa23fcccd100025678bd",
+    "trial": "536cfa23fcccd100025678bd__Fh8eMgP",
+    "task": "536cfa23fcccd100025678bd",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 30,
-    "max_keystrokes": 37
+    "keystroke_count": 30,
+    "max_keystrokes": 37,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "537a553282aa3e000222048a",
+    "trial": "537a553282aa3e000222048a__it5NEp2",
+    "task": "537a553282aa3e000222048a",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 227,
-    "max_keystrokes": 363
+    "keystroke_count": 227,
+    "max_keystrokes": 363,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "539c50b188b4e20002053e38",
+    "trial": "539c50b188b4e20002053e38__qj7VH5K",
+    "task": "539c50b188b4e20002053e38",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 15,
-    "max_keystrokes": 44
+    "keystroke_count": 15,
+    "max_keystrokes": 44,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "53d93fc3768e280002124f23",
+    "trial": "53d93fc3768e280002124f23__nQZRykH",
+    "task": "53d93fc3768e280002124f23",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 23,
-    "max_keystrokes": 101
+    "keystroke_count": 23,
+    "max_keystrokes": 101,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "53f388dfb2a65900028494ae",
+    "trial": "53f388dfb2a65900028494ae__xTYG3ZE",
+    "task": "53f388dfb2a65900028494ae",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 63,
-    "max_keystrokes": 139
+    "keystroke_count": 63,
+    "max_keystrokes": 139,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "53fdb108658ede0002599a8f",
+    "trial": "53fdb108658ede0002599a8f__GMzfQ42",
+    "task": "53fdb108658ede0002599a8f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 73,
-    "max_keystrokes": 150
+    "keystroke_count": 73,
+    "max_keystrokes": 150,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54180e031079d30002383ee5",
+    "trial": "54180e031079d30002383ee5__3bL4PZu",
+    "task": "54180e031079d30002383ee5",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 67,
-    "max_keystrokes": 80
+    "keystroke_count": 67,
+    "max_keystrokes": 80,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5447b459380e8b0002000db3",
+    "trial": "5447b459380e8b0002000db3__qGf6JVm",
+    "task": "5447b459380e8b0002000db3",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 40,
-    "max_keystrokes": 44
+    "keystroke_count": 40,
+    "max_keystrokes": 44,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54514fd7238fe900021e7c42",
+    "trial": "54514fd7238fe900021e7c42__2hYW5tZ",
+    "task": "54514fd7238fe900021e7c42",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 67,
-    "max_keystrokes": 92
+    "keystroke_count": 67,
+    "max_keystrokes": 92,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54595b13128576000257a3c1",
+    "trial": "54595b13128576000257a3c1__C2JRQK5",
+    "task": "54595b13128576000257a3c1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 72,
-    "max_keystrokes": 136
+    "keystroke_count": 72,
+    "max_keystrokes": 136,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54698da795f6da00020d85ed",
+    "trial": "54698da795f6da00020d85ed__jUzce78",
+    "task": "54698da795f6da00020d85ed",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 46,
-    "max_keystrokes": 65
+    "keystroke_count": 46,
+    "max_keystrokes": 65,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "546a627195f6da000265742d",
+    "trial": "546a627195f6da000265742d__neGHhuX",
+    "task": "546a627195f6da000265742d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 31,
-    "max_keystrokes": 146
+    "keystroke_count": 31,
+    "max_keystrokes": 146,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5474ef0bcf59b600024c64de",
+    "trial": "5474ef0bcf59b600024c64de__BRauJJQ",
+    "task": "5474ef0bcf59b600024c64de",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 103,
-    "max_keystrokes": 375
+    "keystroke_count": 103,
+    "max_keystrokes": 375,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5486c522908f4600023c53fa",
+    "trial": "5486c522908f4600023c53fa__ZUFH6qj",
+    "task": "5486c522908f4600023c53fa",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 83,
-    "max_keystrokes": 2701
+    "keystroke_count": 83,
+    "max_keystrokes": 2701,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "548879e3844403000250b6aa",
+    "trial": "548879e3844403000250b6aa__ttUX85z",
+    "task": "548879e3844403000250b6aa",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 42,
-    "max_keystrokes": 259
+    "keystroke_count": 42,
+    "max_keystrokes": 259,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "548c6254c3fe990002bb28f7",
+    "trial": "548c6254c3fe990002bb28f7__jTtMJYv",
+    "task": "548c6254c3fe990002bb28f7",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 75,
-    "max_keystrokes": 522
+    "keystroke_count": 75,
+    "max_keystrokes": 522,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5491377167afde00024ba4cf",
+    "trial": "5491377167afde00024ba4cf__aoMont2",
+    "task": "5491377167afde00024ba4cf",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 113,
-    "max_keystrokes": 470
+    "keystroke_count": 113,
+    "max_keystrokes": 470,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "549fc5c05874e9000220eb54",
+    "trial": "549fc5c05874e9000220eb54__n2aVc4z",
+    "task": "549fc5c05874e9000220eb54",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 71,
-    "max_keystrokes": 216
+    "keystroke_count": 71,
+    "max_keystrokes": 216,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54a480bb5db1600002939b54",
+    "trial": "54a480bb5db1600002939b54__gBFgMfm",
+    "task": "54a480bb5db1600002939b54",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 49,
-    "max_keystrokes": 281
+    "keystroke_count": 49,
+    "max_keystrokes": 281,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54a5b367b5be62000263f9ef",
+    "trial": "54a5b367b5be62000263f9ef__vernsDx",
+    "task": "54a5b367b5be62000263f9ef",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 24,
-    "max_keystrokes": 200
+    "keystroke_count": 24,
+    "max_keystrokes": 200,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54a94976f4048c00026d8ed6",
+    "trial": "54a94976f4048c00026d8ed6__xbLFqKm",
+    "task": "54a94976f4048c00026d8ed6",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 51,
-    "max_keystrokes": 182
+    "keystroke_count": 51,
+    "max_keystrokes": 182,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54aa4898e87aa400023e3a19",
+    "trial": "54aa4898e87aa400023e3a19__7QLnWKo",
+    "task": "54aa4898e87aa400023e3a19",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 38,
-    "max_keystrokes": 398
+    "keystroke_count": 38,
+    "max_keystrokes": 398,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54cb9296b2df9e000307809a",
+    "trial": "54cb9296b2df9e000307809a__vN6cFzd",
+    "task": "54cb9296b2df9e000307809a",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 42,
-    "max_keystrokes": 80
+    "keystroke_count": 42,
+    "max_keystrokes": 80,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54e2169fb89efb2ab10012e6",
+    "trial": "54e2169fb89efb2ab10012e6__wV9jLws",
+    "task": "54e2169fb89efb2ab10012e6",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 36,
-    "max_keystrokes": 90
+    "keystroke_count": 36,
+    "max_keystrokes": 90,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54f6e85d8dca0315e1010de1",
+    "trial": "54f6e85d8dca0315e1010de1__BjyxG3A",
+    "task": "54f6e85d8dca0315e1010de1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 89,
-    "max_keystrokes": 132
+    "keystroke_count": 89,
+    "max_keystrokes": 132,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54f8cc2718a13f0a630041e5",
+    "trial": "54f8cc2718a13f0a630041e5__RJQLERo",
+    "task": "54f8cc2718a13f0a630041e5",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 64,
-    "max_keystrokes": 334
+    "keystroke_count": 64,
+    "max_keystrokes": 334,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "54fb143d91984a0e75007579",
+    "trial": "54fb143d91984a0e75007579__39GUUmQ",
+    "task": "54fb143d91984a0e75007579",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 118,
-    "max_keystrokes": 136
+    "keystroke_count": 118,
+    "max_keystrokes": 136,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5501297312685a3ca601d3d8",
+    "trial": "5501297312685a3ca601d3d8__oaqZ5Sx",
+    "task": "5501297312685a3ca601d3d8",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 85,
-    "max_keystrokes": 161
+    "keystroke_count": 85,
+    "max_keystrokes": 161,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55054f0ac64edd79b00265ac",
+    "trial": "55054f0ac64edd79b00265ac__6xGbUAG",
+    "task": "55054f0ac64edd79b00265ac",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 104,
-    "max_keystrokes": 120
+    "keystroke_count": 104,
+    "max_keystrokes": 120,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5508d1ded05c5e2a710d7e93",
+    "trial": "5508d1ded05c5e2a710d7e93__vrYymTy",
+    "task": "5508d1ded05c5e2a710d7e93",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 45,
-    "max_keystrokes": 55
+    "keystroke_count": 45,
+    "max_keystrokes": 55,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5518cd2bfb03aa1d9402a6a3",
+    "trial": "5518cd2bfb03aa1d9402a6a3__jHQj5V3",
+    "task": "5518cd2bfb03aa1d9402a6a3",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 125,
-    "max_keystrokes": 161
+    "keystroke_count": 125,
+    "max_keystrokes": 161,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55213dc25709ea0851015904",
+    "trial": "55213dc25709ea0851015904__DD22b5D",
+    "task": "55213dc25709ea0851015904",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 28,
-    "max_keystrokes": 381
+    "keystroke_count": 28,
+    "max_keystrokes": 381,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5521ef575709ea270a00ce69",
+    "trial": "5521ef575709ea270a00ce69__aWsYtq6",
+    "task": "5521ef575709ea270a00ce69",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 51,
-    "max_keystrokes": 2895
+    "keystroke_count": 51,
+    "max_keystrokes": 2895,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5526aef5814f89118e00f23c",
+    "trial": "5526aef5814f89118e00f23c__4DGi5jk",
+    "task": "5526aef5814f89118e00f23c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 55,
-    "max_keystrokes": 139
+    "keystroke_count": 55,
+    "max_keystrokes": 139,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55358965015b7c2d46000001",
+    "trial": "55358965015b7c2d46000001__vwbDxrk",
+    "task": "55358965015b7c2d46000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 184,
-    "max_keystrokes": 279
+    "keystroke_count": 184,
+    "max_keystrokes": 279,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55389fb1d6367c11201571d1",
+    "trial": "55389fb1d6367c11201571d1__oZmyJNy",
+    "task": "55389fb1d6367c11201571d1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 36,
-    "max_keystrokes": 326
+    "keystroke_count": 36,
+    "max_keystrokes": 326,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "553b97364ba96c319d0296eb",
+    "trial": "553b97364ba96c319d0296eb__uYxoGW6",
+    "task": "553b97364ba96c319d0296eb",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 53,
-    "max_keystrokes": 76
+    "keystroke_count": 53,
+    "max_keystrokes": 76,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "556d7209f6d1a10ee6000001",
+    "trial": "556d7209f6d1a10ee6000001__NvGCHfX",
+    "task": "556d7209f6d1a10ee6000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 32,
-    "max_keystrokes": 210
+    "keystroke_count": 32,
+    "max_keystrokes": 210,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55771cc4750ef86573003b83",
+    "trial": "55771cc4750ef86573003b83__n497pGn",
+    "task": "55771cc4750ef86573003b83",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 85,
-    "max_keystrokes": 205
+    "keystroke_count": 85,
+    "max_keystrokes": 205,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5598ef76c0132f45c9005238",
+    "trial": "5598ef76c0132f45c9005238__zinb5gH",
+    "task": "5598ef76c0132f45c9005238",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 26,
-    "max_keystrokes": 694
+    "keystroke_count": 26,
+    "max_keystrokes": 694,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55b35f751b16ea1bc100a0e2",
+    "trial": "55b35f751b16ea1bc100a0e2__cXCkiSL",
+    "task": "55b35f751b16ea1bc100a0e2",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 271,
-    "max_keystrokes": 3541
+    "keystroke_count": 271,
+    "max_keystrokes": 3541,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55d7692d134b34420f05ac0b",
+    "trial": "55d7692d134b34420f05ac0b__L8MvvJv",
+    "task": "55d7692d134b34420f05ac0b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 21,
-    "max_keystrokes": 193
+    "keystroke_count": 21,
+    "max_keystrokes": 193,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55e814a35f5608403d000001",
+    "trial": "55e814a35f5608403d000001__Y2gcE4n",
+    "task": "55e814a35f5608403d000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 154,
-    "max_keystrokes": 268
+    "keystroke_count": 154,
+    "max_keystrokes": 268,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55f9720b4a665c2acf0008c8",
+    "trial": "55f9720b4a665c2acf0008c8__BELahFg",
+    "task": "55f9720b4a665c2acf0008c8",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 107,
-    "max_keystrokes": 172
+    "keystroke_count": 107,
+    "max_keystrokes": 172,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55faae943e9b67549b000001",
+    "trial": "55faae943e9b67549b000001__Nb8bvqE",
+    "task": "55faae943e9b67549b000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 92,
-    "max_keystrokes": 345
+    "keystroke_count": 92,
+    "max_keystrokes": 345,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "55ff7ea45a2b52043e06dee2",
+    "trial": "55ff7ea45a2b52043e06dee2__V5UVphV",
+    "task": "55ff7ea45a2b52043e06dee2",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 49,
-    "max_keystrokes": 1750
+    "keystroke_count": 49,
+    "max_keystrokes": 1750,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "563368fc3a2bb61edd0128f5",
+    "trial": "563368fc3a2bb61edd0128f5__a4U89iP",
+    "task": "563368fc3a2bb61edd0128f5",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 191,
-    "max_keystrokes": 237
+    "keystroke_count": 191,
+    "max_keystrokes": 237,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56421fb1603ec626ec000003",
+    "trial": "56421fb1603ec626ec000003__G96iqwF",
+    "task": "56421fb1603ec626ec000003",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 41,
-    "max_keystrokes": 73
+    "keystroke_count": 41,
+    "max_keystrokes": 73,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56462467f20fe74c93000001",
+    "trial": "56462467f20fe74c93000001__Wqay2P5",
+    "task": "56462467f20fe74c93000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 68,
-    "max_keystrokes": 281
+    "keystroke_count": 68,
+    "max_keystrokes": 281,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5666943bac55c907fd02066f",
+    "trial": "5666943bac55c907fd02066f__LTegnm3",
+    "task": "5666943bac55c907fd02066f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 68,
-    "max_keystrokes": 144
+    "keystroke_count": 68,
+    "max_keystrokes": 144,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56680033ac11043d6306aa07",
+    "trial": "56680033ac11043d6306aa07__i2fRJGV",
+    "task": "56680033ac11043d6306aa07",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 74,
-    "max_keystrokes": 201
+    "keystroke_count": 74,
+    "max_keystrokes": 201,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56704157109fb85a6d017d08",
+    "trial": "56704157109fb85a6d017d08__kBDhCyR",
+    "task": "56704157109fb85a6d017d08",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 53,
-    "max_keystrokes": 419
+    "keystroke_count": 53,
+    "max_keystrokes": 419,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5675405ac5936f0ba3000002",
+    "trial": "5675405ac5936f0ba3000002__Ecv2Cfu",
+    "task": "5675405ac5936f0ba3000002",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 125,
-    "max_keystrokes": 1376
+    "keystroke_count": 125,
+    "max_keystrokes": 1376,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56add9a16518ef02c001af3d",
+    "trial": "56add9a16518ef02c001af3d__pp6ZNXj",
+    "task": "56add9a16518ef02c001af3d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 82,
-    "max_keystrokes": 275
+    "keystroke_count": 82,
+    "max_keystrokes": 275,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56d30b70a365ed316105641b",
+    "trial": "56d30b70a365ed316105641b__bV2rEfs",
+    "task": "56d30b70a365ed316105641b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 10,
-    "max_keystrokes": 96
+    "keystroke_count": 10,
+    "max_keystrokes": 96,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56e4fe988cf590220106e9bb",
+    "trial": "56e4fe988cf590220106e9bb__jAJAXcE",
+    "task": "56e4fe988cf590220106e9bb",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 14,
-    "max_keystrokes": 50
+    "keystroke_count": 14,
+    "max_keystrokes": 50,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56e59ff88cf5905fe501ce5b",
+    "trial": "56e59ff88cf5905fe501ce5b__YM5izuW",
+    "task": "56e59ff88cf5905fe501ce5b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 18,
-    "max_keystrokes": 3160
+    "keystroke_count": 18,
+    "max_keystrokes": 3160,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56eb0843251cf25ae40963de",
+    "trial": "56eb0843251cf25ae40963de__NSqngVF",
+    "task": "56eb0843251cf25ae40963de",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 35,
-    "max_keystrokes": 662
+    "keystroke_count": 35,
+    "max_keystrokes": 662,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56ef78d9f604b51ec4007b8d",
+    "trial": "56ef78d9f604b51ec4007b8d__DTKhwvP",
+    "task": "56ef78d9f604b51ec4007b8d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 61,
-    "max_keystrokes": 64
+    "keystroke_count": 61,
+    "max_keystrokes": 64,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56f8745e27bf6e0006010ec1",
+    "trial": "56f8745e27bf6e0006010ec1__pLdQEQu",
+    "task": "56f8745e27bf6e0006010ec1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 116,
-    "max_keystrokes": 1511
+    "keystroke_count": 116,
+    "max_keystrokes": 1511,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "56fcc3204a7725120c00c91c",
+    "trial": "56fcc3204a7725120c00c91c__U57vJTC",
+    "task": "56fcc3204a7725120c00c91c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 143,
-    "max_keystrokes": 489
+    "keystroke_count": 143,
+    "max_keystrokes": 489,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "571808767dd9d30009000001",
+    "trial": "571808767dd9d30009000001__bqYvyaw",
+    "task": "571808767dd9d30009000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 77,
-    "max_keystrokes": 85
+    "keystroke_count": 77,
+    "max_keystrokes": 85,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "576c778ea4896a561b01b4f2",
+    "trial": "576c778ea4896a561b01b4f2__bJZ43VN",
+    "task": "576c778ea4896a561b01b4f2",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 114,
-    "max_keystrokes": 344
+    "keystroke_count": 114,
+    "max_keystrokes": 344,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "57786c012ec4a10d2e000001",
+    "trial": "57786c012ec4a10d2e000001__4NpojGJ",
+    "task": "57786c012ec4a10d2e000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 49,
-    "max_keystrokes": 1600
+    "keystroke_count": 49,
+    "max_keystrokes": 1600,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "57959f8a083a7e0c45000001",
+    "trial": "57959f8a083a7e0c45000001__5xCa9Az",
+    "task": "57959f8a083a7e0c45000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 78,
-    "max_keystrokes": 88
+    "keystroke_count": 78,
+    "max_keystrokes": 88,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5796493277f1fc12b1002044",
+    "trial": "5796493277f1fc12b1002044__9HcRFSW",
+    "task": "5796493277f1fc12b1002044",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 89,
-    "max_keystrokes": 101
+    "keystroke_count": 89,
+    "max_keystrokes": 101,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "57a021b0d938573add00bcd0",
+    "trial": "57a021b0d938573add00bcd0__Wh4ZJDR",
+    "task": "57a021b0d938573add00bcd0",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 63,
-    "max_keystrokes": 1944
+    "keystroke_count": 63,
+    "max_keystrokes": 1944,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "57a87f444f1a8e3c4000ff8c",
+    "trial": "57a87f444f1a8e3c4000ff8c__uVfAykS",
+    "task": "57a87f444f1a8e3c4000ff8c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 130,
-    "max_keystrokes": 443
+    "keystroke_count": 130,
+    "max_keystrokes": 443,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "57ab8b6f621d160fcd000001",
+    "trial": "57ab8b6f621d160fcd000001__8fq3Fyv",
+    "task": "57ab8b6f621d160fcd000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 156,
-    "max_keystrokes": 365
+    "keystroke_count": 156,
+    "max_keystrokes": 365,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "57fbb753ab6108077204f440",
+    "trial": "57fbb753ab6108077204f440__TwPgkaK",
+    "task": "57fbb753ab6108077204f440",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 41,
-    "max_keystrokes": 134
+    "keystroke_count": 41,
+    "max_keystrokes": 134,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "584dd156842bd00769000001",
+    "trial": "584dd156842bd00769000001__mPnBewR",
+    "task": "584dd156842bd00769000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 62,
-    "max_keystrokes": 910
+    "keystroke_count": 62,
+    "max_keystrokes": 910,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5853f052854f48716101cc70",
+    "trial": "5853f052854f48716101cc70__Nnsmv3T",
+    "task": "5853f052854f48716101cc70",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 26,
-    "max_keystrokes": 111
+    "keystroke_count": 26,
+    "max_keystrokes": 111,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "58753af0f5ef5c0006000006",
+    "trial": "58753af0f5ef5c0006000006__pfigjP9",
+    "task": "58753af0f5ef5c0006000006",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 75,
-    "max_keystrokes": 235
+    "keystroke_count": 75,
+    "max_keystrokes": 235,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "587cab5a0740c90006000006",
+    "trial": "587cab5a0740c90006000006__jay7NiR",
+    "task": "587cab5a0740c90006000006",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 18,
-    "max_keystrokes": 35
+    "keystroke_count": 18,
+    "max_keystrokes": 35,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "587e0a9d5944680006000007",
+    "trial": "587e0a9d5944680006000007__d9ZqAq4",
+    "task": "587e0a9d5944680006000007",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 20,
-    "max_keystrokes": 37
+    "keystroke_count": 20,
+    "max_keystrokes": 37,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "58860440c57fb30006000004",
+    "trial": "58860440c57fb30006000004__VUHcQb2",
+    "task": "58860440c57fb30006000004",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 52,
-    "max_keystrokes": 197
+    "keystroke_count": 52,
+    "max_keystrokes": 197,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "58c88ae7229d3b000600001f",
+    "trial": "58c88ae7229d3b000600001f__7BHZYmn",
+    "task": "58c88ae7229d3b000600001f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 73,
-    "max_keystrokes": 91
+    "keystroke_count": 73,
+    "max_keystrokes": 91,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "58e30bf5a570cf043d000002",
+    "trial": "58e30bf5a570cf043d000002__xGxfLoc",
+    "task": "58e30bf5a570cf043d000002",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 57,
-    "max_keystrokes": 148
+    "keystroke_count": 57,
+    "max_keystrokes": 148,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "591074530b52f5000c000005",
+    "trial": "591074530b52f5000c000005__byYJ5gu",
+    "task": "591074530b52f5000c000005",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 26,
-    "max_keystrokes": 91
+    "keystroke_count": 26,
+    "max_keystrokes": 91,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "591903ff3060ed0b32000007",
+    "trial": "591903ff3060ed0b32000007__JHKoStH",
+    "task": "591903ff3060ed0b32000007",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 55,
-    "max_keystrokes": 334
+    "keystroke_count": 55,
+    "max_keystrokes": 334,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "59265921e633730ce0000016",
+    "trial": "59265921e633730ce0000016__mN4yqL4",
+    "task": "59265921e633730ce0000016",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 35,
-    "max_keystrokes": 167
+    "keystroke_count": 35,
+    "max_keystrokes": 167,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "59381bd3652ee10dec000005",
+    "trial": "59381bd3652ee10dec000005__tbngrnG",
+    "task": "59381bd3652ee10dec000005",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 67,
-    "max_keystrokes": 105
+    "keystroke_count": 67,
+    "max_keystrokes": 105,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "59384eb3652ee111a0000001",
+    "trial": "59384eb3652ee111a0000001__7h6n43J",
+    "task": "59384eb3652ee111a0000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 81,
-    "max_keystrokes": 98
+    "keystroke_count": 81,
+    "max_keystrokes": 98,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "594ae5d6776ef706ab000009",
+    "trial": "594ae5d6776ef706ab000009__oNcjvYm",
+    "task": "594ae5d6776ef706ab000009",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 25,
-    "max_keystrokes": 114
+    "keystroke_count": 25,
+    "max_keystrokes": 114,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "594db7f41ba5d60135000005",
+    "trial": "594db7f41ba5d60135000005__CAkqz69",
+    "task": "594db7f41ba5d60135000005",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 86,
-    "max_keystrokes": 263
+    "keystroke_count": 86,
+    "max_keystrokes": 263,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "59553bd164628d0009000038",
+    "trial": "59553bd164628d0009000038__ijg57mi",
+    "task": "59553bd164628d0009000038",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 115,
-    "max_keystrokes": 1232
+    "keystroke_count": 115,
+    "max_keystrokes": 1232,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5957c3356f7e17045b00002c",
+    "trial": "5957c3356f7e17045b00002c__gWbiGy6",
+    "task": "5957c3356f7e17045b00002c",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 106,
-    "max_keystrokes": 164
+    "keystroke_count": 106,
+    "max_keystrokes": 164,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "595a5dd1b9304b000c000011",
+    "trial": "595a5dd1b9304b000c000011__pR8q6zu",
+    "task": "595a5dd1b9304b000c000011",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 66,
-    "max_keystrokes": 727
+    "keystroke_count": 66,
+    "max_keystrokes": 727,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "595cf3b0e9c7a8083500001b",
+    "trial": "595cf3b0e9c7a8083500001b__oQUCe6i",
+    "task": "595cf3b0e9c7a8083500001b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 64,
-    "max_keystrokes": 432
+    "keystroke_count": 64,
+    "max_keystrokes": 432,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "59a2167bd6550c0006000005",
+    "trial": "59a2167bd6550c0006000005__aiW3SKT",
+    "task": "59a2167bd6550c0006000005",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 85,
-    "max_keystrokes": 418
+    "keystroke_count": 85,
+    "max_keystrokes": 418,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "59e19a18396b000053000013",
+    "trial": "59e19a18396b000053000013__SXuCJUV",
+    "task": "59e19a18396b000053000013",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 87,
-    "max_keystrokes": 157
+    "keystroke_count": 87,
+    "max_keystrokes": 157,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5a0f4f6591974a039c000007",
+    "trial": "5a0f4f6591974a039c000007__gMBVtob",
+    "task": "5a0f4f6591974a039c000007",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 201,
-    "max_keystrokes": 287
+    "keystroke_count": 201,
+    "max_keystrokes": 287,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5a19a46019128f000900001e",
+    "trial": "5a19a46019128f000900001e__isDXpvv",
+    "task": "5a19a46019128f000900001e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 38,
-    "max_keystrokes": 538
+    "keystroke_count": 38,
+    "max_keystrokes": 538,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5a218cccc0ed6d04af000004",
+    "trial": "5a218cccc0ed6d04af000004__txQtBRL",
+    "task": "5a218cccc0ed6d04af000004",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 31,
-    "max_keystrokes": 81
+    "keystroke_count": 31,
+    "max_keystrokes": 81,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5a2808ee8e67cc0006000002",
+    "trial": "5a2808ee8e67cc0006000002__tzHVZDo",
+    "task": "5a2808ee8e67cc0006000002",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 26,
-    "max_keystrokes": 817
+    "keystroke_count": 26,
+    "max_keystrokes": 817,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5a33022f2de3f1021300000d",
+    "trial": "5a33022f2de3f1021300000d__PJMZAqh",
+    "task": "5a33022f2de3f1021300000d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 100,
-    "max_keystrokes": 160
+    "keystroke_count": 100,
+    "max_keystrokes": 160,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5a390183530db00e38000001",
+    "trial": "5a390183530db00e38000001__ZaTi5yh",
+    "task": "5a390183530db00e38000001",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 91,
-    "max_keystrokes": 298
+    "keystroke_count": 91,
+    "max_keystrokes": 298,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5a4c89ccf061980006000003",
+    "trial": "5a4c89ccf061980006000003__UMJnHRo",
+    "task": "5a4c89ccf061980006000003",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 36,
-    "max_keystrokes": 2468
+    "keystroke_count": 36,
+    "max_keystrokes": 2468,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5aa68c3b81f0830009000005",
+    "trial": "5aa68c3b81f0830009000005__7egB4mD",
+    "task": "5aa68c3b81f0830009000005",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 169,
-    "max_keystrokes": 488
+    "keystroke_count": 169,
+    "max_keystrokes": 488,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5b07e46e497a8a000c00000f",
+    "trial": "5b07e46e497a8a000c00000f__6FMB5aj",
+    "task": "5b07e46e497a8a000c00000f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 58,
-    "max_keystrokes": 963
+    "keystroke_count": 58,
+    "max_keystrokes": 963,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5b0ba8a4dd701305aeb59201",
+    "trial": "5b0ba8a4dd701305aeb59201__ZXxsX9s",
+    "task": "5b0ba8a4dd701305aeb59201",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 100,
-    "max_keystrokes": 1941
+    "keystroke_count": 100,
+    "max_keystrokes": 1941,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5b6e21c9a893790006232531",
+    "trial": "5b6e21c9a893790006232531__YYCxeYH",
+    "task": "5b6e21c9a893790006232531",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 63,
-    "max_keystrokes": 256
+    "keystroke_count": 63,
+    "max_keystrokes": 256,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5b6f0fcba89379000c2328a4",
+    "trial": "5b6f0fcba89379000c2328a4__sKVDZk8",
+    "task": "5b6f0fcba89379000c2328a4",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 154,
-    "max_keystrokes": 298
+    "keystroke_count": 154,
+    "max_keystrokes": 298,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5b71fa9105b5ca000ce4a7a1",
+    "trial": "5b71fa9105b5ca000ce4a7a1__GvG59AF",
+    "task": "5b71fa9105b5ca000ce4a7a1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 90,
-    "max_keystrokes": 121
+    "keystroke_count": 90,
+    "max_keystrokes": 121,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5b7d2a7a55b986000cd6e00f",
+    "trial": "5b7d2a7a55b986000cd6e00f__B7Caceb",
+    "task": "5b7d2a7a55b986000cd6e00f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 90,
-    "max_keystrokes": 637
+    "keystroke_count": 90,
+    "max_keystrokes": 637,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ba4962fbbac05000bc2ddec",
+    "trial": "5ba4962fbbac05000bc2ddec__n9YgpcV",
+    "task": "5ba4962fbbac05000bc2ddec",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 63,
-    "max_keystrokes": 110
+    "keystroke_count": 63,
+    "max_keystrokes": 110,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5bf26adb9a198b0009ce0a87",
+    "trial": "5bf26adb9a198b0009ce0a87__D8ESPtn",
+    "task": "5bf26adb9a198b0009ce0a87",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 53,
-    "max_keystrokes": 146
+    "keystroke_count": 53,
+    "max_keystrokes": 146,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5bff6e560d5dc0000ca3485b",
+    "trial": "5bff6e560d5dc0000ca3485b__uYTKHhD",
+    "task": "5bff6e560d5dc0000ca3485b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 74,
-    "max_keystrokes": 180
+    "keystroke_count": 74,
+    "max_keystrokes": 180,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c1db460c5949f000990a2f1",
+    "trial": "5c1db460c5949f000990a2f1__oiedr5p",
+    "task": "5c1db460c5949f000990a2f1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 189,
-    "max_keystrokes": 312
+    "keystroke_count": 189,
+    "max_keystrokes": 312,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c221a61dd9c0e0006c8e15f",
+    "trial": "5c221a61dd9c0e0006c8e15f__ViGQtxU",
+    "task": "5c221a61dd9c0e0006c8e15f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 93,
-    "max_keystrokes": 398
+    "keystroke_count": 93,
+    "max_keystrokes": 398,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c26181de8c649000cfcac17",
+    "trial": "5c26181de8c649000cfcac17__cKhcQmF",
+    "task": "5c26181de8c649000cfcac17",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 26,
-    "max_keystrokes": 87
+    "keystroke_count": 26,
+    "max_keystrokes": 87,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c2fdc20327666000cd05aac",
+    "trial": "5c2fdc20327666000cd05aac__78KK7H6",
+    "task": "5c2fdc20327666000cd05aac",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 84,
-    "max_keystrokes": 86
+    "keystroke_count": 84,
+    "max_keystrokes": 86,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c52df3ff6983b0006c69e80",
+    "trial": "5c52df3ff6983b0006c69e80__XiSSvS8",
+    "task": "5c52df3ff6983b0006c69e80",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 78,
-    "max_keystrokes": 321
+    "keystroke_count": 78,
+    "max_keystrokes": 321,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c6eaefc69134b000675f4eb",
+    "trial": "5c6eaefc69134b000675f4eb__BrmHKYx",
+    "task": "5c6eaefc69134b000675f4eb",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 11,
-    "max_keystrokes": 1320
+    "keystroke_count": 11,
+    "max_keystrokes": 1320,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c75b4246c2f8300092b8d97",
+    "trial": "5c75b4246c2f8300092b8d97__5ZUC33D",
+    "task": "5c75b4246c2f8300092b8d97",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 68,
-    "max_keystrokes": 376
+    "keystroke_count": 68,
+    "max_keystrokes": 376,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c82a157c82f3900064c82d7",
+    "trial": "5c82a157c82f3900064c82d7__HpeCBzL",
+    "task": "5c82a157c82f3900064c82d7",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 52,
-    "max_keystrokes": 240
+    "keystroke_count": 52,
+    "max_keystrokes": 240,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c95672f291e16000684a2d8",
+    "trial": "5c95672f291e16000684a2d8__xkGAtPQ",
+    "task": "5c95672f291e16000684a2d8",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 44,
-    "max_keystrokes": 52
+    "keystroke_count": 44,
+    "max_keystrokes": 52,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c9f68afe73f870006154904",
+    "trial": "5c9f68afe73f870006154904__xo7y2dA",
+    "task": "5c9f68afe73f870006154904",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 55,
-    "max_keystrokes": 348
+    "keystroke_count": 55,
+    "max_keystrokes": 348,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5c9f6f52e73f87000c1548f8",
+    "trial": "5c9f6f52e73f87000c1548f8__FeRuPYi",
+    "task": "5c9f6f52e73f87000c1548f8",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 72,
-    "max_keystrokes": 187
+    "keystroke_count": 72,
+    "max_keystrokes": 187,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ca2bc786b547e000c77fd52",
+    "trial": "5ca2bc786b547e000c77fd52__tXQU35p",
+    "task": "5ca2bc786b547e000c77fd52",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 45,
-    "max_keystrokes": 503
+    "keystroke_count": 45,
+    "max_keystrokes": 503,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5cace3ba888961000986ec8d",
+    "trial": "5cace3ba888961000986ec8d__7csZdns",
+    "task": "5cace3ba888961000986ec8d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 479,
-    "max_keystrokes": 518
+    "keystroke_count": 479,
+    "max_keystrokes": 518,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5caf08f4a1c3e10009f19429",
+    "trial": "5caf08f4a1c3e10009f19429__32dkaTs",
+    "task": "5caf08f4a1c3e10009f19429",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 183,
-    "max_keystrokes": 1985
+    "keystroke_count": 183,
+    "max_keystrokes": 1985,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5cf62aa56c09760009d6b2f3",
+    "trial": "5cf62aa56c09760009d6b2f3__8TmvyAu",
+    "task": "5cf62aa56c09760009d6b2f3",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 183,
-    "max_keystrokes": 225
+    "keystroke_count": 183,
+    "max_keystrokes": 225,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5cf8aa1281437e000c4df724",
+    "trial": "5cf8aa1281437e000c4df724__935tTCm",
+    "task": "5cf8aa1281437e000c4df724",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 137,
-    "max_keystrokes": 151
+    "keystroke_count": 137,
+    "max_keystrokes": 151,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5cf9c4c46db575000607ed25",
+    "trial": "5cf9c4c46db575000607ed25__97ByHPB",
+    "task": "5cf9c4c46db575000607ed25",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 20,
-    "max_keystrokes": 85
+    "keystroke_count": 20,
+    "max_keystrokes": 85,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5cfd02e3837727000c3ebe53",
+    "trial": "5cfd02e3837727000c3ebe53__vkzGBY5",
+    "task": "5cfd02e3837727000c3ebe53",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 40,
-    "max_keystrokes": 63
+    "keystroke_count": 40,
+    "max_keystrokes": 63,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d00ed30cb4b5c000627f371",
+    "trial": "5d00ed30cb4b5c000627f371__rRMXwWD",
+    "task": "5d00ed30cb4b5c000627f371",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 19,
-    "max_keystrokes": 124
+    "keystroke_count": 19,
+    "max_keystrokes": 124,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d01c60354ee2200067df987",
+    "trial": "5d01c60354ee2200067df987__hw8hrfY",
+    "task": "5d01c60354ee2200067df987",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 37,
-    "max_keystrokes": 194
+    "keystroke_count": 37,
+    "max_keystrokes": 194,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d1a0c57da55f00009f75842",
+    "trial": "5d1a0c57da55f00009f75842__xsijPtD",
+    "task": "5d1a0c57da55f00009f75842",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 23,
-    "max_keystrokes": 2018
+    "keystroke_count": 23,
+    "max_keystrokes": 2018,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d2eb22d2fdc4f0009d79444",
+    "trial": "5d2eb22d2fdc4f0009d79444__DgfDJyj",
+    "task": "5d2eb22d2fdc4f0009d79444",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 44,
-    "max_keystrokes": 86
+    "keystroke_count": 44,
+    "max_keystrokes": 86,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d4384d8654b7b00065af0de",
+    "trial": "5d4384d8654b7b00065af0de__syavFG7",
+    "task": "5d4384d8654b7b00065af0de",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 36,
-    "max_keystrokes": 63
+    "keystroke_count": 36,
+    "max_keystrokes": 63,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d4cb5ed5f97770009e52f52",
+    "trial": "5d4cb5ed5f97770009e52f52__D5VXAtc",
+    "task": "5d4cb5ed5f97770009e52f52",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 52,
-    "max_keystrokes": 136
+    "keystroke_count": 52,
+    "max_keystrokes": 136,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d59205be4bef300096bc66b",
+    "trial": "5d59205be4bef300096bc66b__kCdsKh6",
+    "task": "5d59205be4bef300096bc66b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 109,
-    "max_keystrokes": 331
+    "keystroke_count": 109,
+    "max_keystrokes": 331,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d5c4f742eb5c3000624f668",
+    "trial": "5d5c4f742eb5c3000624f668__4NPxFgJ",
+    "task": "5d5c4f742eb5c3000624f668",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 157,
-    "max_keystrokes": 274
+    "keystroke_count": 157,
+    "max_keystrokes": 274,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d6aa7f288ff50000c123d49",
+    "trial": "5d6aa7f288ff50000c123d49__N2AxfcR",
+    "task": "5d6aa7f288ff50000c123d49",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 63,
-    "max_keystrokes": 108
+    "keystroke_count": 63,
+    "max_keystrokes": 108,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d6b72521c6d070006bded72",
+    "trial": "5d6b72521c6d070006bded72__yQRHnFa",
+    "task": "5d6b72521c6d070006bded72",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 66,
-    "max_keystrokes": 151
+    "keystroke_count": 66,
+    "max_keystrokes": 151,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d74185598328b0009ba471e",
+    "trial": "5d74185598328b0009ba471e__mVmNh4s",
+    "task": "5d74185598328b0009ba471e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 9,
-    "max_keystrokes": 14
+    "keystroke_count": 9,
+    "max_keystrokes": 14,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d7418b198328b0006ba4750",
+    "trial": "5d7418b198328b0006ba4750__RaMVDrv",
+    "task": "5d7418b198328b0006ba4750",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 5,
-    "max_keystrokes": 6
+    "keystroke_count": 5,
+    "max_keystrokes": 6,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d7418d098328b000bba4741",
+    "trial": "5d7418d098328b000bba4741__tECCSrC",
+    "task": "5d7418d098328b000bba4741",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 22,
-    "max_keystrokes": 42
+    "keystroke_count": 22,
+    "max_keystrokes": 42,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d7418f898328b0009ba4721",
+    "trial": "5d7418f898328b0009ba4721__BXL6eJJ",
+    "task": "5d7418f898328b0009ba4721",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 10,
-    "max_keystrokes": 41
+    "keystroke_count": 10,
+    "max_keystrokes": 41,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d74192998328b000bba4743",
+    "trial": "5d74192998328b000bba4743__TbhFNrX",
+    "task": "5d74192998328b000bba4743",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 6,
-    "max_keystrokes": 14
+    "keystroke_count": 6,
+    "max_keystrokes": 14,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d745e0e9a72d6000c5eb78d",
+    "trial": "5d745e0e9a72d6000c5eb78d__Dery63Y",
+    "task": "5d745e0e9a72d6000c5eb78d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 123,
-    "max_keystrokes": 619
+    "keystroke_count": 123,
+    "max_keystrokes": 619,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d745e309a72d6000c5eb78e",
+    "trial": "5d745e309a72d6000c5eb78e__ZJ7UPQW",
+    "task": "5d745e309a72d6000c5eb78e",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 46,
-    "max_keystrokes": 516
+    "keystroke_count": 46,
+    "max_keystrokes": 516,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d745e539a72d600095eb7ad",
+    "trial": "5d745e539a72d600095eb7ad__KpmH5n2",
+    "task": "5d745e539a72d600095eb7ad",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 78,
-    "max_keystrokes": 921
+    "keystroke_count": 78,
+    "max_keystrokes": 921,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d745e799a72d600095eb7af",
+    "trial": "5d745e799a72d600095eb7af__x2khgXr",
+    "task": "5d745e799a72d600095eb7af",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 77,
-    "max_keystrokes": 647
+    "keystroke_count": 77,
+    "max_keystrokes": 647,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d745ea09a72d600095eb7b0",
+    "trial": "5d745ea09a72d600095eb7b0__5WqccPE",
+    "task": "5d745ea09a72d600095eb7b0",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 66,
-    "max_keystrokes": 645
+    "keystroke_count": 66,
+    "max_keystrokes": 645,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d745ebe9a72d6000c5eb793",
+    "trial": "5d745ebe9a72d6000c5eb793__vXyzMYH",
+    "task": "5d745ebe9a72d6000c5eb793",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 73,
-    "max_keystrokes": 1184
+    "keystroke_count": 73,
+    "max_keystrokes": 1184,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d745f6f9a72d600065eb79f",
+    "trial": "5d745f6f9a72d600065eb79f__WXqxL2Y",
+    "task": "5d745f6f9a72d600065eb79f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 59,
-    "max_keystrokes": 449
+    "keystroke_count": 59,
+    "max_keystrokes": 449,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5d78aa6071f751000cfc0bfc",
+    "trial": "5d78aa6071f751000cfc0bfc__e5N6PGh",
+    "task": "5d78aa6071f751000cfc0bfc",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 183,
-    "max_keystrokes": 239
+    "keystroke_count": 183,
+    "max_keystrokes": 239,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5da1fae264d6990006137c21",
+    "trial": "5da1fae264d6990006137c21__Z3zzasH",
+    "task": "5da1fae264d6990006137c21",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 53,
-    "max_keystrokes": 2423
+    "keystroke_count": 53,
+    "max_keystrokes": 2423,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5dd7ed687a0c210006a6820f",
+    "trial": "5dd7ed687a0c210006a6820f__7EQLxyW",
+    "task": "5dd7ed687a0c210006a6820f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 42,
-    "max_keystrokes": 162
+    "keystroke_count": 42,
+    "max_keystrokes": 162,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5e342153e78957000c248a55",
+    "trial": "5e342153e78957000c248a55__hCNi5NW",
+    "task": "5e342153e78957000c248a55",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 76,
-    "max_keystrokes": 219
+    "keystroke_count": 76,
+    "max_keystrokes": 219,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5e3c99466ea90a00096b2efb",
+    "trial": "5e3c99466ea90a00096b2efb__7TikDhh",
+    "task": "5e3c99466ea90a00096b2efb",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 47,
-    "max_keystrokes": 215
+    "keystroke_count": 47,
+    "max_keystrokes": 215,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5e3ca51e6ea90a00096b3007",
+    "trial": "5e3ca51e6ea90a00096b3007__MnbEtTa",
+    "task": "5e3ca51e6ea90a00096b3007",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 115,
-    "max_keystrokes": 135
+    "keystroke_count": 115,
+    "max_keystrokes": 135,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5e61b4796c11b6000c1b4069",
+    "trial": "5e61b4796c11b6000c1b4069__Csgemgn",
+    "task": "5e61b4796c11b6000c1b4069",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 81,
-    "max_keystrokes": 179
+    "keystroke_count": 81,
+    "max_keystrokes": 179,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5e8c9b281f927300062d9802",
+    "trial": "5e8c9b281f927300062d9802__4GqRRX4",
+    "task": "5e8c9b281f927300062d9802",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 55,
-    "max_keystrokes": 55
+    "keystroke_count": 55,
+    "max_keystrokes": 55,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5e9c7dbf3ed8dd00067708e3",
+    "trial": "5e9c7dbf3ed8dd00067708e3__3vTgV2L",
+    "task": "5e9c7dbf3ed8dd00067708e3",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 64,
-    "max_keystrokes": 700
+    "keystroke_count": 64,
+    "max_keystrokes": 700,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ea82da50a8bcc00091923e4",
+    "trial": "5ea82da50a8bcc00091923e4__paW9NNf",
+    "task": "5ea82da50a8bcc00091923e4",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 56,
-    "max_keystrokes": 646
+    "keystroke_count": 56,
+    "max_keystrokes": 646,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ebe8a63d8085e000c2f5bd5",
+    "trial": "5ebe8a63d8085e000c2f5bd5__jmRiPKp",
+    "task": "5ebe8a63d8085e000c2f5bd5",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 90,
-    "max_keystrokes": 702
+    "keystroke_count": 90,
+    "max_keystrokes": 702,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ed1805d1e2d61000670078f",
+    "trial": "5ed1805d1e2d61000670078f__uBeDNw3",
+    "task": "5ed1805d1e2d61000670078f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 119,
-    "max_keystrokes": 200
+    "keystroke_count": 119,
+    "max_keystrokes": 200,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ed25358070f0e0006193c04",
+    "trial": "5ed25358070f0e0006193c04__H2C7N5W",
+    "task": "5ed25358070f0e0006193c04",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 160,
-    "max_keystrokes": 357
+    "keystroke_count": 160,
+    "max_keystrokes": 357,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ed621c31a86b700094a80ec",
+    "trial": "5ed621c31a86b700094a80ec__PZBPwTu",
+    "task": "5ed621c31a86b700094a80ec",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 156,
-    "max_keystrokes": 587
+    "keystroke_count": 156,
+    "max_keystrokes": 587,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ed8b30ea3ee880009111013",
+    "trial": "5ed8b30ea3ee880009111013__74XDTJv",
+    "task": "5ed8b30ea3ee880009111013",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 80,
-    "max_keystrokes": 161
+    "keystroke_count": 80,
+    "max_keystrokes": 161,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5ee9ae243a035f000c6141d7",
+    "trial": "5ee9ae243a035f000c6141d7__3mmK6hf",
+    "task": "5ee9ae243a035f000c6141d7",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 56,
-    "max_keystrokes": 335
+    "keystroke_count": 56,
+    "max_keystrokes": 335,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5f0f5fbe280fbf000c233304",
+    "trial": "5f0f5fbe280fbf000c233304__BJGUGzU",
+    "task": "5f0f5fbe280fbf000c233304",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 47,
-    "max_keystrokes": 151
+    "keystroke_count": 47,
+    "max_keystrokes": 151,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5f1e93e8becb80000992ba98",
+    "trial": "5f1e93e8becb80000992ba98__4Bau5ft",
+    "task": "5f1e93e8becb80000992ba98",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 80,
-    "max_keystrokes": 3914
+    "keystroke_count": 80,
+    "max_keystrokes": 3914,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5f2479f81e886100063106fe",
+    "trial": "5f2479f81e886100063106fe__QkSkNYG",
+    "task": "5f2479f81e886100063106fe",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 75,
-    "max_keystrokes": 203
+    "keystroke_count": 75,
+    "max_keystrokes": 203,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5f4d8ba936f38a000c89afa6",
+    "trial": "5f4d8ba936f38a000c89afa6__dZhUnSn",
+    "task": "5f4d8ba936f38a000c89afa6",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 58,
-    "max_keystrokes": 480
+    "keystroke_count": 58,
+    "max_keystrokes": 480,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5f8fd2f33dc797000ce6d784",
+    "trial": "5f8fd2f33dc797000ce6d784__YVHwPVc",
+    "task": "5f8fd2f33dc797000ce6d784",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 91,
-    "max_keystrokes": 267
+    "keystroke_count": 91,
+    "max_keystrokes": 267,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5f98332996f92c000c0095e1",
+    "trial": "5f98332996f92c000c0095e1__KqHp8o9",
+    "task": "5f98332996f92c000c0095e1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 253,
-    "max_keystrokes": 303
+    "keystroke_count": 253,
+    "max_keystrokes": 303,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5fad35a736518b000960caef",
+    "trial": "5fad35a736518b000960caef__zvYB46v",
+    "task": "5fad35a736518b000960caef",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 52,
-    "max_keystrokes": 72
+    "keystroke_count": 52,
+    "max_keystrokes": 72,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5fbfabbbfdf6c50009749916",
+    "trial": "5fbfabbbfdf6c50009749916__d7mvCeo",
+    "task": "5fbfabbbfdf6c50009749916",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 119,
-    "max_keystrokes": 270
+    "keystroke_count": 119,
+    "max_keystrokes": 270,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5fc320b30575c20009ac2527",
+    "trial": "5fc320b30575c20009ac2527__GvnhNzY",
+    "task": "5fc320b30575c20009ac2527",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 331,
-    "max_keystrokes": 4038
+    "keystroke_count": 331,
+    "max_keystrokes": 4038,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "5fcaaf0e2529cd000c9304ce",
+    "trial": "5fcaaf0e2529cd000c9304ce__Vz7NR5g",
+    "task": "5fcaaf0e2529cd000c9304ce",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 49,
-    "max_keystrokes": 702
+    "keystroke_count": 49,
+    "max_keystrokes": 702,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "6010dc493e0f8d0009eddcf9",
+    "trial": "6010dc493e0f8d0009eddcf9__MNVxbuv",
+    "task": "6010dc493e0f8d0009eddcf9",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 245,
-    "max_keystrokes": 1037
+    "keystroke_count": 245,
+    "max_keystrokes": 1037,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "60340000c06738000924d803",
+    "trial": "60340000c06738000924d803__cL3D4dQ",
+    "task": "60340000c06738000924d803",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 73,
-    "max_keystrokes": 180
+    "keystroke_count": 73,
+    "max_keystrokes": 180,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "603ba26a01b4d00009c10a49",
+    "trial": "603ba26a01b4d00009c10a49__mpdUHCN",
+    "task": "603ba26a01b4d00009c10a49",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 303,
-    "max_keystrokes": 635
+    "keystroke_count": 303,
+    "max_keystrokes": 635,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0060b0a374000000000206",
+    "trial": "9v0060b0a374000000000206__rpKzugy",
+    "task": "9v0060b0a374000000000206",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 79,
-    "max_keystrokes": 214
+    "keystroke_count": 79,
+    "max_keystrokes": 214,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0060fb2aa900000000020b",
+    "trial": "9v0060fb2aa900000000020b__3f4yFaE",
+    "task": "9v0060fb2aa900000000020b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 177,
-    "max_keystrokes": 453
+    "keystroke_count": 177,
+    "max_keystrokes": 453,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v00612c165c000000000211",
+    "trial": "9v00612c165c000000000211__Zan9Z9x",
+    "task": "9v00612c165c000000000211",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 37,
-    "max_keystrokes": 159
+    "keystroke_count": 37,
+    "max_keystrokes": 159,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v006289c03700000000021f",
+    "trial": "9v006289c03700000000021f__BfjgJBG",
+    "task": "9v006289c03700000000021f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 506,
-    "max_keystrokes": 924
+    "keystroke_count": 506,
+    "max_keystrokes": 924,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v00628a9b2f000000000220",
+    "trial": "9v00628a9b2f000000000220__dcdmwzd",
+    "task": "9v00628a9b2f000000000220",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 199,
-    "max_keystrokes": 481
+    "keystroke_count": 199,
+    "max_keystrokes": 481,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0062b2cb5d000000000222",
+    "trial": "9v0062b2cb5d000000000222__kzwkU5m",
+    "task": "9v0062b2cb5d000000000222",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 332,
-    "max_keystrokes": 484
+    "keystroke_count": 332,
+    "max_keystrokes": 484,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0064a68333000000000254",
+    "trial": "9v0064a68333000000000254__DRVGQok",
+    "task": "9v0064a68333000000000254",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 240,
-    "max_keystrokes": 357
+    "keystroke_count": 240,
+    "max_keystrokes": 357,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0064f9f6ea000000000257",
+    "trial": "9v0064f9f6ea000000000257__5qcvmDv",
+    "task": "9v0064f9f6ea000000000257",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 108,
-    "max_keystrokes": 1574
+    "keystroke_count": 108,
+    "max_keystrokes": 1574,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v006519507c00000000025a",
+    "trial": "9v006519507c00000000025a__6Q5zyo9",
+    "task": "9v006519507c00000000025a",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 123,
-    "max_keystrokes": 251
+    "keystroke_count": 123,
+    "max_keystrokes": 251,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v006596bb0c00000000025f",
+    "trial": "9v006596bb0c00000000025f__xTGijWs",
+    "task": "9v006596bb0c00000000025f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 197,
-    "max_keystrokes": 347
+    "keystroke_count": 197,
+    "max_keystrokes": 347,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0065c7bf44000000000261",
+    "trial": "9v0065c7bf44000000000261__mAJcB8g",
+    "task": "9v0065c7bf44000000000261",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 213,
-    "max_keystrokes": 232
+    "keystroke_count": 213,
+    "max_keystrokes": 232,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0065ca53dd000000000264",
+    "trial": "9v0065ca53dd000000000264__VvJVi8z",
+    "task": "9v0065ca53dd000000000264",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 102,
-    "max_keystrokes": 532
+    "keystroke_count": 102,
+    "max_keystrokes": 532,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v006637d03a00000000026f",
+    "trial": "9v006637d03a00000000026f__WZXwGTC",
+    "task": "9v006637d03a00000000026f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 418,
-    "max_keystrokes": 713
+    "keystroke_count": 418,
+    "max_keystrokes": 713,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v00663ab20e000000000270",
+    "trial": "9v00663ab20e000000000270__TxP2Bo7",
+    "task": "9v00663ab20e000000000270",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 122,
-    "max_keystrokes": 4966
+    "keystroke_count": 122,
+    "max_keystrokes": 4966,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v006652ccab000000000276",
+    "trial": "9v006652ccab000000000276__km8NLDb",
+    "task": "9v006652ccab000000000276",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 64,
-    "max_keystrokes": 3224
+    "keystroke_count": 64,
+    "max_keystrokes": 3224,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v00665943dc000000000278",
+    "trial": "9v00665943dc000000000278__b54Hrnm",
+    "task": "9v00665943dc000000000278",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 98,
-    "max_keystrokes": 639
+    "keystroke_count": 98,
+    "max_keystrokes": 639,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v00665bf61b000000000279",
+    "trial": "9v00665bf61b000000000279__pLjMx7e",
+    "task": "9v00665bf61b000000000279",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 124,
-    "max_keystrokes": 309
+    "keystroke_count": 124,
+    "max_keystrokes": 309,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v00668c77cf0000000002a0",
+    "trial": "9v00668c77cf0000000002a0__acQYyYi",
+    "task": "9v00668c77cf0000000002a0",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 142,
-    "max_keystrokes": 429
+    "keystroke_count": 142,
+    "max_keystrokes": 429,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0066c85bd8000000000324",
+    "trial": "9v0066c85bd8000000000324__XWqywKA",
+    "task": "9v0066c85bd8000000000324",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 74,
-    "max_keystrokes": 140
+    "keystroke_count": 74,
+    "max_keystrokes": 140,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0066d8266e000000000367",
+    "trial": "9v0066d8266e000000000367__7s9J5X5",
+    "task": "9v0066d8266e000000000367",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 68,
-    "max_keystrokes": 87
+    "keystroke_count": 68,
+    "max_keystrokes": 87,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0066d89856000000000388",
+    "trial": "9v0066d89856000000000388__oXvVYUp",
+    "task": "9v0066d89856000000000388",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 30,
-    "max_keystrokes": 1284
+    "keystroke_count": 30,
+    "max_keystrokes": 1284,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0066f44ec20000000003ea",
+    "trial": "9v0066f44ec20000000003ea__mxwyA2J",
+    "task": "9v0066f44ec20000000003ea",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 96,
-    "max_keystrokes": 478
+    "keystroke_count": 96,
+    "max_keystrokes": 478,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0066f4e39400000000040b",
+    "trial": "9v0066f4e39400000000040b__GAwjSHt",
+    "task": "9v0066f4e39400000000040b",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 64,
-    "max_keystrokes": 571
+    "keystroke_count": 64,
+    "max_keystrokes": 571,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0066fd18cf00000000044d",
+    "trial": "9v0066fd18cf00000000044d__HFo2twQ",
+    "task": "9v0066fd18cf00000000044d",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 89,
-    "max_keystrokes": 1454
+    "keystroke_count": 89,
+    "max_keystrokes": 1454,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0066fde7b000000000046f",
+    "trial": "9v0066fde7b000000000046f__7FxipZL",
+    "task": "9v0066fde7b000000000046f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 91,
-    "max_keystrokes": 1101
+    "keystroke_count": 91,
+    "max_keystrokes": 1101,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v00670015fe0000000004b1",
+    "trial": "9v00670015fe0000000004b1__PVaHQsm",
+    "task": "9v00670015fe0000000004b1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 467,
-    "max_keystrokes": 1080
+    "keystroke_count": 467,
+    "max_keystrokes": 1080,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0067006cf50000000004d1",
+    "trial": "9v0067006cf50000000004d1__yf69GwE",
+    "task": "9v0067006cf50000000004d1",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 122,
-    "max_keystrokes": 1432
+    "keystroke_count": 122,
+    "max_keystrokes": 1432,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0067056336000000000514",
+    "trial": "9v0067056336000000000514__sGQ3CnR",
+    "task": "9v0067056336000000000514",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 395,
-    "max_keystrokes": 467
+    "keystroke_count": 395,
+    "max_keystrokes": 467,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v006715b7d2000000000535",
+    "trial": "9v006715b7d2000000000535__9Z8on2a",
+    "task": "9v006715b7d2000000000535",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 52,
-    "max_keystrokes": 222
+    "keystroke_count": 52,
+    "max_keystrokes": 222,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v006722bece000000000576",
+    "trial": "9v006722bece000000000576__5N578tx",
+    "task": "9v006722bece000000000576",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 301,
-    "max_keystrokes": 313
+    "keystroke_count": 301,
+    "max_keystrokes": 313,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v006733c56b0000000005d9",
+    "trial": "9v006733c56b0000000005d9__W3ehKFx",
+    "task": "9v006733c56b0000000005d9",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 415,
-    "max_keystrokes": 2016
+    "keystroke_count": 415,
+    "max_keystrokes": 2016,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v0067a47b9200000000069f",
+    "trial": "9v0067a47b9200000000069f__eCQcSMT",
+    "task": "9v0067a47b9200000000069f",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 242,
-    "max_keystrokes": 423
+    "keystroke_count": 242,
+    "max_keystrokes": 423,
+    "replay_status": "replayed"
   },
   {
-    "task_id": "9v00686695ea000000000723",
+    "trial": "9v00686695ea000000000723__CZpfcxA",
+    "task": "9v00686695ea000000000723",
     "reward": 1.0,
     "outcome": "solved",
     "isolation": "verified",
-    "keystrokes": 104,
-    "max_keystrokes": 273
+    "keystroke_count": 104,
+    "max_keystrokes": 273,
+    "replay_status": "replayed"
   }
 ]

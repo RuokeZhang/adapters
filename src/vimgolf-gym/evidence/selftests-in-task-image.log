@@ -1,4 +1,11 @@
+image vimgolf-base:local
+test_grading_sha256 4fad7833d9ad024e2eb1b913060a05ab9d8a6ae20c7bccb8c327ba2b32a0f6d2
+grade_sha256 96438fea1b2620ecb5ef08ae7ffc8584c98b6fa406fdc5881d9dc8f9e1078e8e
 test_self_check_reports_unavailable_rather_than_grading_unisolated (test_grading.IsolationUnavailableTest.test_self_check_reports_unavailable_rather_than_grading_unisolated) ... skipped 'this asserts the behaviour where chroot is unavailable'
+test_a_file_planted_in_the_runtime_is_not_copied_in (test_grading.ReplayTest.test_a_file_planted_in_the_runtime_is_not_copied_in)
+The second bypass: adding a file to a copied directory, altering nothing existing. ... ok
+test_an_altered_runtime_file_refuses_to_grade (test_grading.ReplayTest.test_an_altered_runtime_file_refuses_to_grade)
+A modified support file fails its recorded checksum rather than being trusted. ... ok
 test_correct_keystrokes_reproduce_the_target (test_grading.ReplayTest.test_correct_keystrokes_reproduce_the_target) ... ok
 test_isolation_self_check_passes_where_chroot_works (test_grading.ReplayTest.test_isolation_self_check_passes_where_chroot_works) ... ok
 test_keystrokes_that_never_save_leave_the_file_untouched (test_grading.ReplayTest.test_keystrokes_that_never_save_leave_the_file_untouched) ... ok
@@ -17,6 +24,7 @@ test_special_keys_are_single_keystrokes (test_grading.TokenizeTest.test_special_
 test_unknown_angle_bracket_text_is_not_collapsed (test_grading.TokenizeTest.test_unknown_angle_bracket_text_is_not_collapsed) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 10.907s
+Ran 17 tests in 18.254s
 
 OK (skipped=1)
+unittest_exit=0

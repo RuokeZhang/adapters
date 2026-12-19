@@ -12,8 +12,13 @@ The replay runs inside a chroot that holds only the editor, its shared libraries
 runtime. Without that, the submission can read the answer instead of producing it: the target
 text is on disk in the agent's workspace, and the agent can copy it anywhere, so
 `:%d<CR>:r <path><CR>:1d<CR>:wq<CR>` scores a pass in under 20 keystrokes on almost every task.
-The keystroke budget does not help, because reading a file is short. Nothing the agent wrote is
-visible inside the chroot, so the sequence has to do the edit.
+The keystroke budget does not help, because reading a file is short. The root is populated only
+from package manifests and checked against the checksums they record, so a file the agent added
+or altered does not get in, and the sequence has to do the edit.
+
+What that does not cover: the manifests and the editor binary are themselves in an image the
+agent can write to before verification. Closing that would need an artifact the agent cannot
+write, or a verifier running outside its reach. See the README.
 """
 
 import hashlib
@@ -34,10 +39,61 @@ REWARD_PATH = pathlib.Path("/logs/verifier/reward.txt")
 REPORT_PATH = pathlib.Path("/logs/verifier/grading_report.json")
 SUBMISSION_PATH = pathlib.Path("/workspace/solution.keys")
 REPLAY_TIMEOUT_SEC = 10
+TRUSTED_PREFIXES = ("usr/share/vim/", "usr/lib/locale/")
 
 
 def sha256_checksum(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+class ReplayRootError(Exception):
+    """The replay environment could not be built in a state that can be trusted to grade."""
+
+
+def packaged_files():
+    """Support files the distribution recorded, under the prefixes the replay needs.
+
+    Two directories have to be inside the replay root: the editor runtime, because the grading
+    vimrc runs `syntax on` and `filetype indent on` and the editor stops at a prompt without it,
+    and the locale data, because otherwise `encoding` falls back off utf-8. Copying either
+    directory wholesale is what makes them dangerous. The agent can write to the image before
+    verification, so it does not need to alter any existing file — adding one is enough, and it
+    can then be read back from inside the root, which answers the task without editing.
+
+    Only files a package manifest lists are copied, and only when their contents still match the
+    checksum recorded there. An added file is in no manifest, and an altered one fails its
+    checksum.
+    """
+    expected = {}
+    for manifest in sorted(pathlib.Path("/var/lib/dpkg/info").glob("*.md5sums")):
+        for line in manifest.read_text(errors="replace").splitlines():
+            digest, _, relative = line.partition("  ")
+            if relative.startswith(TRUSTED_PREFIXES) and digest:
+                expected["/" + relative] = digest
+    if not expected:
+        raise ReplayRootError(
+            "no package manifest covers the editor runtime, so its contents cannot be checked"
+        )
+    return expected
+
+
+def copy_verified(root, expected):
+    """Copy each manifest-listed file that this image ships, refusing any that fails its checksum."""
+    copied = []
+    for path, digest in sorted(expected.items()):
+        source = pathlib.Path(path)
+        if not source.is_file():
+            continue  # manifests list files this image does not ship
+        if hashlib.md5(source.read_bytes()).hexdigest() != digest:
+            raise ReplayRootError(f"{path} does not match the checksum its package recorded")
+        destination = root / path.lstrip("/")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(source, destination)
+        except OSError:
+            shutil.copy(source, destination)
+        copied.append("/" + str(destination.relative_to(root)))
+    return copied
 
 
 def shared_libraries(binary):
@@ -50,35 +106,37 @@ def shared_libraries(binary):
 
 
 def build_replay_root(root, editor, vimrc_path):
-    """Populate an empty root with just enough to run the editor, and nothing else."""
+    """Populate an empty root with just enough to run the editor, and nothing else.
+
+    Returns every path placed inside it, so the caller can confirm nothing else is there.
+    """
     (root / "work").mkdir(parents=True)
+    placed = ["/work/grading.vimrc", "/work/input.txt", "/dev/null"]
     for path in [editor] + shared_libraries(editor):
         destination = root / path.lstrip("/")
         destination.parent.mkdir(parents=True, exist_ok=True)
         # Dereference: the dynamic loader is a symlink into /usr/lib on Debian.
         shutil.copy(os.path.realpath(path), destination)
+        placed.append("/" + str(destination.relative_to(root)))
 
-    runtime = pathlib.Path("/usr/share/vim")
-    if not runtime.is_dir():
-        raise FileNotFoundError(f"editor runtime not found at {runtime}")
-    # Hard links keep this cheap; the runtime is ~40 MB and the editor hangs without it.
-    if subprocess.run(
-        ["cp", "-al", str(runtime), str(root / "usr/share/vim")], capture_output=True
-    ).returncode != 0:
-        shutil.copytree(runtime, root / "usr/share/vim", symlinks=True)
-
-    # Locale data, or the editor's `encoding` falls back and multibyte output changes: several
-    # solutions insert characters like U+266F through digraphs and would silently mismatch.
-    locale_dir = pathlib.Path("/usr/lib/locale")
-    if locale_dir.is_dir():
-        if subprocess.run(
-            ["cp", "-al", str(locale_dir), str(root / "usr/lib/locale")], capture_output=True
-        ).returncode != 0:
-            shutil.copytree(locale_dir, root / "usr/lib/locale", symlinks=True)
+    placed.extend(copy_verified(root, packaged_files()))
+    if not (root / "usr/share/vim").is_dir():
+        raise ReplayRootError("no editor runtime was copied into the replay root")
 
     (root / "dev").mkdir(exist_ok=True)
     subprocess.run(["mknod", str(root / "dev/null"), "c", "1", "3"], capture_output=True)
     shutil.copy(vimrc_path, root / "work" / "grading.vimrc")
+    return set(placed)
+
+
+def unexpected_files(root, placed):
+    """Anything in the replay root that was not deliberately put there."""
+    present = {
+        "/" + str(path.relative_to(root))
+        for path in root.rglob("*")
+        if path.is_file() or path.is_symlink()
+    }
+    return sorted(present - placed)
 
 
 def replay(input_text, keystroke_tokens, vimrc_path=None):
@@ -135,9 +193,16 @@ def isolation_holds(vimrc_path=None):
         sentinel.write_text(token + "\n")
         root = pathlib.Path(workdir) / "root"
         try:
-            build_replay_root(root, os.path.realpath(editor), vimrc_path)
-        except (OSError, FileNotFoundError) as error:
+            placed = build_replay_root(root, os.path.realpath(editor), vimrc_path)
+        except (OSError, ReplayRootError) as error:
             return False, f"could not build replay root: {error}"
+
+        # Reading a planted file is the same bypass as reading the workspace, so the root must
+        # hold only what was put there deliberately. Checking outside-readability alone misses it.
+        extras = unexpected_files(root, placed | {"/work/probe.txt"})
+        if extras:
+            return False, f"{len(extras)} unexpected file(s) in the replay root, first {extras[0]}"
+
         probe = root / "work" / "probe.txt"
         probe.write_text("")
         command = [
