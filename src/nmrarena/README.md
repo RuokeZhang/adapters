@@ -143,6 +143,8 @@ estimates, and their mean is what compares to the paper.
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
 | nmrarena-original@47e6431 | x-ai/grok-4.3-20260430 | Top-1 (%) | 3 | 105 (100%) | 8.8889 ± 0.8399 | 7.9365 ± 0.8399 |
 | nmrarena-original@47e6431 | x-ai/grok-4.3-20260430 | Top-10 (%) | 3 | 105 (100%) | 11.4286 ± 0.0000 | 11.4286 ± 0.5499 |
+| codex@0.179.0 | x-ai/grok-4.3-20260430 | Top-1 (%) | 1 | 105 (100%) | N/A | 5.7143 |
+| codex@0.179.0 | x-ai/grok-4.3-20260430 | Top-10 (%) | 1 | 105 (100%) | N/A | 7.6190 |
 
 Per-run Top-1 was 8, 9 and 11 of 105 on the original side and 10, 7 and 8 on Harbor; the ranges
 (7.62–10.48 and 6.67–9.52) overlap. Within each run, the molecules solved on one side only were 1, 3 and 4
@@ -158,6 +160,18 @@ Cost: $4.45.
 Parity ran on tasks generated at commit `fcb4365`. After review, the verifier container was also set to start
 offline and `tests/test.sh` now removes old reward and report files before scoring; the agent's instruction and
 the scoring are unchanged. The oracle scores 105/105 (reward 1, no errors) on the tasks from both versions.
+
+**Standard agent.** The codex rows are a Harbor-only check that the tasks work with a standard CLI agent:
+Harbor's `codex` agent 0.179.0 with the same model through OpenRouter, one run over all 105 tasks generated
+at `0cb1e4a`, 4 trials at a time. It solved 6 of 105 at Top-1 and 8 at Top-10. Codex used the shell in 103
+of the 105 trials. Three trials scored 0 without an answer being judged: on alcohols-q2 the agent printed
+its answer instead of writing `/app/response.md`; on heterocycles-q1 it said it had written the file but
+had not; on azides-q1 Docker failed to build the verifier image ("parent snapshot … does not exist") and
+the trial raised. These count as 0 here; Harbor's own job mean leaves the raised trial out (6 of 104).
+The run used a separate Linux machine with Docker 29.1.3. A first attempt on the local machine failed:
+on all 5 sanity trials the agent's setup timed out after 360 s while apt-get installed its system
+packages, before the npm install of codex and before any model call.
+A 5-task sanity run (0 of 5, every trial wrote an answer) came first. Cost: $3.78, sanity included.
 
 Original side, from `src/nmrarena`, once per run with a new runs path each time (repeating a path resumes
 that run):
@@ -190,6 +204,16 @@ uv run --extra parity harbor run -p ../../datasets/nmrarena \
 
 The mean reward of the Harbor job, times 100, is the run's Top-1.
 
+Standard agent (codex), Harbor side only:
+
+```bash
+uv run --extra parity harbor run -p ../../datasets/nmrarena -a codex --ak version=0.179.0 \
+  -m openai/<model-id> --base-url "$OPENAI_BASE_URL" --api-key-name OPENAI_API_KEY -n 4
+```
+
+`--base-url` must serve the OpenAI Responses API. A trial that raises is left out of Harbor's job mean;
+the codex rows above count it as 0.
+
 Fidelity checks already done without new model calls:
 
 - **Scorer against the published results.** Rescoring the original's three raw LLM logs
@@ -206,8 +230,8 @@ Links:
 - [Original benchmark](https://github.com/odanchem/NMRArena/tree/47e6431b3d486e278d91638651b5770fb624e2d5)
   (the original side needs no fork; `nmrarena.original` runs the notebook code)
 - [Adapter PR](https://github.com/harbor-index/adapters/pull/84)
-- Dataset PR: pending
-- Parity PR: pending
+- [Dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/398)
+- [Parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/394)
 
 ## Notes & Caveats
 
@@ -248,7 +272,7 @@ Links:
 
 - Docker, and Harbor 0.28.0 or newer (`uv tool install harbor`).
 - `uv sync` in `src/nmrarena` installs the generator's dependency (RDKit 2026.9.3);
-  `uv sync --extra parity` adds Harbor 0.28.0 and the OpenAI client for the parity agent and the
+  `uv sync --extra parity` adds Harbor 0.28.0 or newer (`uv.lock` keeps 0.28.0, the version parity ran on) and the OpenAI client for the parity agent and the
   original-side runner.
 - `git` and access to GitHub for the first generation, or `--upstream-dir`.
 - For parity: an OpenAI-compatible chat-completions endpoint and its key.

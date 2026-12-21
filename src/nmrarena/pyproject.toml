@@ -15,7 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 # What nmrarena.parity_agent and nmrarena.original need: Harbor, and the client the original's model call uses.
 parity = [
-    "harbor==0.28.0",
+    "harbor>=0.28.0",
     "openai==3.65.0",
 ]
 

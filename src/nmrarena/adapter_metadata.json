@@ -33,7 +33,7 @@
           "None"
         ],
         "parity_costs": "$4.45",
-        "notes": "Parity on all 105 molecules, 3 runs per side, Top-1 ranges overlap; see parity_experiment.json."
+        "notes": "Parity on all 105 molecules, 3 runs per side, Top-1 ranges overlap. A standard-agent check with codex@0.179.0 (same model, Harbor side only, one run, $3.78) scored 6/105 Top-1; see parity_experiment.json."
       }
     ]
   }
