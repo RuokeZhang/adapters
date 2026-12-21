@@ -155,6 +155,10 @@ came first, then the rounds alternated: original 1, Harbor 1, original 2, and so
 both sides. All 630 calls asked for `x-ai/grok-4.3-20260430` and came back served as `x-ai/grok-4.3`.
 Cost: $4.45.
 
+Parity ran on tasks generated at commit `fcb4365`. After review, the verifier container was also set to start
+offline and `tests/test.sh` now removes old reward and report files before scoring; the agent's instruction and
+the scoring are unchanged. The oracle scores 105/105 (reward 1, no errors) on the tasks from both versions.
+
 Original side, from `src/nmrarena`, once per run with a new runs path each time (repeating a path resumes
 that run):
 
@@ -169,8 +173,8 @@ It prints Top-1 and Top-10 over the molecules it scored and writes them, with pe
 step on a few tasks.
 
 **Failed calls.** A call that ends in an API error or an empty reply is not scored as a miss on either
-side. The notebook's sweep reruns such calls; `nmrarena.original` lists them under `unfinished` and runs
-them again when the same command is repeated, and the parity agent raises, so Harbor records a failed
+side. The notebook's sweep reruns such calls; `nmrarena.original` lists them under `unfinished`, writes no
+Top-1 or Top-10 until none are left, and runs them again when the same command is repeated, and the parity agent raises, so Harbor records a failed
 trial to rerun. A run is complete when no call is unfinished on either side.
 
 Harbor side:

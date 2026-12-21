@@ -104,7 +104,7 @@ class NMRArenaAdapter:
                 return
             shutil.rmtree(task_dir)
         self.written.append(molecule.task_id)
-        shutil.copytree(TEMPLATE_DIR, task_dir)
+        shutil.copytree(TEMPLATE_DIR, task_dir, ignore=shutil.ignore_patterns("__pycache__"))
         record = molecule.record
         llm_track = self.upstream.llm_track
 
@@ -169,6 +169,8 @@ class NMRArenaAdapter:
         )
 
     def run(self) -> list[str]:
+        if self.limit is not None and self.limit < 1:
+            raise ValueError(f"--limit must be at least 1, got {self.limit}")
         self.output_dir.mkdir(parents=True, exist_ok=True)
         molecules = self._selected()
         task_ids = [molecule.task_id for molecule in molecules]

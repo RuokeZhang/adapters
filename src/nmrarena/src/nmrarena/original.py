@@ -68,12 +68,14 @@ def score(original: upstream.Upstream, runs_path: Path, task_ids: list[str] | No
             "top10": int(rank is not None and rank <= 10),
         }
     scored = len(per_task)
+    # A partial run gets no percentage, so it cannot be mistaken for a complete one.
+    complete = scored > 0 and not unfinished
     return {
         "selected": len(selected),
         "scored": scored,
         "unfinished": sorted(unfinished),
-        "top1": 100.0 * sum(task["top1"] for task in per_task.values()) / scored if scored else None,
-        "top10": 100.0 * sum(task["top10"] for task in per_task.values()) / scored if scored else None,
+        "top1": 100.0 * sum(task["top1"] for task in per_task.values()) / scored if complete else None,
+        "top10": 100.0 * sum(task["top10"] for task in per_task.values()) / scored if complete else None,
         "per_task": per_task,
     }
 
@@ -113,7 +115,7 @@ def main() -> None:
     score_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     if result["unfinished"]:
         print(f"{len(result['unfinished'])} calls unfinished; run the same command again to resume them.")
-    if result["scored"]:
+    if result["top1"] is not None:
         print(f"Top-1 {result['top1']:.2f}%  Top-10 {result['top10']:.2f}%  over {result['scored']}/{result['selected']} molecules")
 
 

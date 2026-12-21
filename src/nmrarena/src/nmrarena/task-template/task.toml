@@ -36,6 +36,7 @@ timeout_sec = 300.0
 
 # Built from tests/Dockerfile: RDKit, the original parsing and matching code, and this molecule's reference.
 [verifier.environment]
+network_mode = "no-network"
 build_timeout_sec = 900.0
 cpus = 1
 memory_mb = 2048

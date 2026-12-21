@@ -2,6 +2,7 @@
 set -uo pipefail
 
 mkdir -p /logs/verifier
+rm -f /logs/verifier/reward.txt /logs/verifier/reward.json /logs/verifier/report.json
 python /tests/score.py \
   --response {response_path} \
   --reward-file /logs/verifier/reward.txt \
