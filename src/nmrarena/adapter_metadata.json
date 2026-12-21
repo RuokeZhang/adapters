@@ -27,13 +27,13 @@
           "nmrarena-original@47e6431"
         ],
         "parity_matching_agents": [
-          "None"
+          "nmrarena-original@47e6431+x-ai/grok-4.3-20260430"
         ],
         "parity_unmatching_agents": [
           "None"
         ],
-        "parity_costs": null,
-        "notes": "Parity pending: plan to be agreed with the Harbor-Index team."
+        "parity_costs": "$4.45",
+        "notes": "Parity on all 105 molecules, 3 runs per side, Top-1 ranges overlap; see parity_experiment.json."
       }
     ]
   }

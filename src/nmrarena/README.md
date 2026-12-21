@@ -130,12 +130,10 @@ Flags:
 
 ## Comparison with Original Benchmark (Parity)
 
-Parity has not been run yet; the plan is being agreed with the Harbor-Index team.
-
 The original harness sends each molecule to a model in one chat-completions call, so the original side
 is that call made by the notebook's own code (`nmrarena.original`), and the Harbor side is the parity
-agent above, which makes the same call. Proposed plan: one model, all 105 molecules, three runs per side,
-Top-1 as the metric.
+agent above, which makes the same call. Parity used one model, all 105 molecules, three runs per side,
+with Top-1 as the metric.
 
 One run is one sweep on both sides: one call per molecule, scored as the Top-1 of that single call. The
 paper's table averages three sweeps per molecule, so the three runs per side here are three single-sweep
@@ -143,14 +141,27 @@ estimates, and their mean is what compares to the paper.
 
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
-| nmrarena-original@47e6431 | pending | Top-1 (%) | 3 | 105 (100%) | pending | pending |
+| nmrarena-original@47e6431 | x-ai/grok-4.3-20260430 | Top-1 (%) | 3 | 105 (100%) | 8.8889 ± 0.8399 | 7.9365 ± 0.8399 |
+| nmrarena-original@47e6431 | x-ai/grok-4.3-20260430 | Top-10 (%) | 3 | 105 (100%) | 11.4286 ± 0.0000 | 11.4286 ± 0.5499 |
 
-Original side, from `src/nmrarena`, once per run:
+Per-run Top-1 was 8, 9 and 11 of 105 on the original side and 10, 7 and 8 on Harbor; the ranges
+(7.62–10.48 and 6.67–9.52) overlap. Within each run, the molecules solved on one side only were 1, 3 and 4
+original-only and 3, 1 and 1 Harbor-only. The paper reports 11.7 ± 1.5 Top-1 for Grok 4.3 (`x-ai/grok-4.3`;
+mean ± SD over its three runs, not SEM); both sides here score below that.
+
+Run details: OpenRouter, the notebook's request settings (temperature 1.0, max_tokens 24576), 4 calls at a
+time on each side (`--max-workers 4` and `-n 4`), Harbor 0.28.0. A 5-molecule sanity run on both sides
+came first, then the rounds alternated: original 1, Harbor 1, original 2, and so on. Every call was scored on
+both sides. All 630 calls asked for `x-ai/grok-4.3-20260430` and came back served as `x-ai/grok-4.3`.
+Cost: $4.45.
+
+Original side, from `src/nmrarena`, once per run with a new runs path each time (repeating a path resumes
+that run):
 
 ```bash
 uv sync --extra parity
 uv run --extra parity python -m nmrarena.original --model <model-id> \
-  --base-url "$OPENAI_BASE_URL" --runs-path parity/original_run1.jsonl
+  --base-url "$OPENAI_BASE_URL" --max-workers 4 --runs-path parity/original_run1.jsonl
 ```
 
 It prints Top-1 and Top-10 over the molecules it scored and writes them, with per-task outcomes, to
@@ -170,7 +181,7 @@ uv sync --extra parity
 uv run nmrarena --output-dir ../../datasets/nmrarena
 uv run --extra parity harbor run -p ../../datasets/nmrarena \
   -a nmrarena.parity_agent:OriginalLLMTrackAgent -m openai/<model-id> \
-  --base-url "$OPENAI_BASE_URL" --api-key-name OPENAI_API_KEY -n 10
+  --base-url "$OPENAI_BASE_URL" --api-key-name OPENAI_API_KEY -n 4
 ```
 
 The mean reward of the Harbor job, times 100, is the run's Top-1.
@@ -190,7 +201,7 @@ Links:
 
 - [Original benchmark](https://github.com/odanchem/NMRArena/tree/47e6431b3d486e278d91638651b5770fb624e2d5)
   (the original side needs no fork; `nmrarena.original` runs the notebook code)
-- Adapter PR: pending
+- [Adapter PR](https://github.com/harbor-index/adapters/pull/84)
 - Dataset PR: pending
 - Parity PR: pending
 
@@ -226,7 +237,8 @@ Links:
 - **Network.** With an installed agent, Harbor keeps the agent's model endpoint open during the agent
   phase and the agent's shell can reach it. Give the agent a key that serves only the model under test.
 - **Harbor version.** The tasks use a separate verifier image and a per-phase network policy; they were
-  built and run with Harbor 0.28.0.
+  built and run with Harbor 0.28.0. Parity also ran on 0.28.0; the latest release on PyPI on
+  2026-12-21 is 0.30.0.
 
 ## Installation / Prerequisites
 
