@@ -1,0 +1,17 @@
+{
+  "note": "Oracle responses for the 12 questions whose gold answer does not pass upstream's own matching when submitted as is. Every other question's oracle response is its gold answer.",
+  "overrides": {
+    "puzzle-11": {"response": "[[t]]", "reason": "gold lists two acceptable suffixes, 't,tal'; the matcher expects one"},
+    "puzzle-12": {"response": "[[dict]]", "reason": "gold lists two acceptable answers, 'dict,diction'; the matcher expects one"},
+    "puzzle-18": {"response": "[[pre]]", "reason": "gold lists two acceptable answers, 'pre,re'; the matcher expects one"},
+    "puzzle-31": {"response": "[[appel]]", "reason": "the question asks for one word; gold lists several valid words"},
+    "puzzle-32": {"response": "[[pale]]", "reason": "the question asks for one word; gold lists several valid words"},
+    "puzzle-33": {"response": "[[scape]]", "reason": "the question asks for one word; gold lists several valid words"},
+    "puzzle-35": {"response": "[[friend]]", "reason": "the question asks for one word; gold lists several valid words"},
+    "puzzle-36": {"response": "[[dive]]", "reason": "the question asks for one word; gold lists several valid words"},
+    "puzzle-37": {"response": "[[blate]]", "reason": "the question asks for one word; gold lists several valid words"},
+    "puzzle-84": {"response": "[[0+4+4*6=28]]", "reason": "gold '2+2+3*4=28' evaluates to 16 under normal order of operations, which the rule requires; this fills the same '?+?+?*?=28' pattern correctly"},
+    "puzzle-93": {"response": "[[(7*5-9)-2]]", "reason": "gold lists three expressions on separate lines; this is the first of them"},
+    "puzzle-94": {"response": "[[5*2+(7+7)]]", "reason": "gold lists two expressions on separate lines; this is the first of them"}
+  }
+}

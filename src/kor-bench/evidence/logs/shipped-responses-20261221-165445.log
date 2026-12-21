@@ -1,0 +1,27 @@
+ASSERTIONS_DECLARED 6
+grade_sha256 f7b7c28999e8d38dfae1127a31eb2300fda8a379d500c4c44acb9906081b4161
+files 37
+graded 9250
+non_string_responses 0
+changed 15
+changed rule4 True->False 12
+changed rule9 True->False 3
+models_with_a_change 10
+max_changed_per_model 3
+changed_by_eval_replacement_alone 0
+   ('Mistral-7B-Instruct-v0.3', '33', '4', True, False, '[[scape capes paces]]', 'Aces')
+   ('Mistral-Large-Instruct-2407', '34', '4', True, False, '[[lovers]]', 'Lover')
+   ('Qwen2-72B-Instruct', '33', '4', True, False, '[[scape capes paces]]', 'apes')
+   ('Qwen2-72B-Instruct', '35', '4', True, False, '[[friend refind redfin]]', 'riend')
+   ('Qwen2-7B-Instruct', '39', '4', True, False, '[[canoe]]', '靓海')
+   ('Qwen2-7B-Instruct', '90', '9', True, False, '[[6*8*3+9-7*4=125]]', '5*5*5+10-2*5=125')
+   ('Qwen2.5-0.5B-Instruct', '40', '4', True, False, '[[could]]', 'c律 ú惊喜 ')
+   ('Qwen2.5-14B-Instruct', '32', '4', True, False, '[[ pale peal palp pape plap pela plea]]', 'ple')
+   ('Qwen2.5-32B-Instruct', '34', '4', True, False, '[[lovers]]', 'overs')
+   ('Qwen2.5-72B-Instruct', '33', '4', True, False, '[[scape capes paces]]', 'pace')
+   ('Qwen2.5-7B-Instruct', '33', '4', True, False, '[[scape capes paces]]', 'cape')
+   ('Qwen2.5-7B-Instruct', '35', '4', True, False, '[[friend refind redfin]]', 'findдер')
+   ('Qwen2.5-7B-Instruct', '40', '4', True, False, '[[could]]', 'ould')
+   ('gpt-4-turbo', '84', '9', True, False, '[[2+2+3*4=28]]', '12+12+2*2=28')
+   ('gpt-4-turbo', '90', '9', True, False, '[[6*8*3+9-7*4=125]]', '5*5*5+10-5*2=125')
+ASSERTIONS_FAILED 0

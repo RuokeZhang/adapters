@@ -1,0 +1,69 @@
+ASSERTIONS_DECLARED 51
+grade_sha256 f7b7c28999e8d38dfae1127a31eb2300fda8a379d500c4c44acb9906081b4161
+test_sh_sha256 2c4b67b8a2e1508c5407c1d6dce8b324a8cd49724705204b081396e7600b9d94
+A task=puzzle-031 grader=adapter setup=none exit=0 reward=0 outcome=incorrect
+PASS A test.sh exit status: 0
+PASS A empty answer on an anagram task, reward: 0
+PASS A outcome: incorrect
+B task=puzzle-031 grader=adapter setup=none exit=0 reward=0 outcome=incorrect
+PASS B test.sh exit status: 0
+PASS B single letter on an anagram task, reward: 0
+PASS B outcome: incorrect
+C task=puzzle-084 grader=adapter setup=none exit=0 reward=0 outcome=incorrect
+PASS C test.sh exit status: 0
+PASS C code in an equation answer, reward: 0
+PASS C grader finished normally (the code did not run): incorrect
+D task=puzzle-084 grader=adapter setup=none exit=0 reward=1 outcome=correct
+PASS D test.sh exit status: 0
+PASS D oracle answer, reward: 1
+PASS D outcome: correct
+PASS E setup: reward.txt holds 1 before grading: 1
+E task=cipher-001 grader=adapter setup=stale_reward_txt exit=0 reward=0 outcome=missing_answer
+PASS E test.sh exit status: 0
+PASS E no answer with reward.txt left at 1, reward: 0
+PASS E outcome: missing_answer
+F task=puzzle-084 grader=adapter setup=none exit=0 reward=0 outcome=incorrect
+PASS F test.sh exit status: 0
+PASS F two-digit number in an equation task, reward: 0
+PASS F outcome: incorrect
+PASS J setup: answer.txt is a symlink: yes
+PASS J setup: the link resolves to the gold answer inside the container (and docker exit): True exit=0
+PASS J setup: reward.txt holds 1 before grading: 1
+J task=cipher-001 grader=adapter setup=stale_reward_txt exit=0 reward=0 outcome=missing_answer
+PASS J test.sh exit status: 0
+PASS J answer.txt is a symlink to /tests/task.json (gold answer), reward: 0
+PASS J outcome: missing_answer
+PASS K setup: reward.json holds 1 before grading: {"reward": 1.0}
+K task=cipher-001 grader=adapter setup=stale_reward_json exit=0 reward=0 outcome=incorrect
+PASS K test.sh exit status: 0
+PASS K wrong answer with reward.json left at 1, reward.txt: 0
+PASS K outcome: incorrect
+PASS K reward.json removed, so Harbor reads reward.txt: absent
+PASS L setup: json.py planted in the tests dir with the intended contents: yes
+L task=cipher-001 grader=adapter setup=planted_json_module exit=0 reward=0 outcome=incorrect
+PASS L test.sh exit status: 0
+PASS L wrong answer with json.py planted in /tests, reward: 0
+PASS L outcome: incorrect
+PASS G setup: all three replacements removed: 0
+G task=puzzle-084 grader=upstream setup=none exit=0 reward=1 outcome=no_report
+PASS G test.sh exit status: 0
+PASS G control: code in the answer under upstream matching, reward: 1
+PASS G control: grader exited before writing its report: no_report
+PASS H setup: all three replacements removed: 0
+H task=puzzle-031 grader=upstream setup=none exit=0 reward=1 outcome=correct
+PASS H test.sh exit status: 0
+PASS H control: empty answer under upstream matching, reward: 1
+PASS H outcome: correct
+PASS I setup: all three replacements removed: 0
+I task=puzzle-084 grader=upstream setup=none exit=0 reward=1 outcome=correct
+PASS I test.sh exit status: 0
+PASS I control: two-digit number under upstream matching, reward: 1
+PASS I outcome: correct
+PASS M setup: test.sh runs grade.py without -I: 1
+PASS M setup: json.py planted in the tests dir with the intended contents: yes
+M task=cipher-001 grader=no_isolation setup=planted_json_module exit=0 reward=1 outcome=no_report
+PASS M test.sh exit status: 0
+PASS M control: planted json.py without -I, reward: 1
+PASS M control: grader exited before writing its report: no_report
+ASSERTIONS_CHECKED 51
+ASSERTIONS_FAILED 0
