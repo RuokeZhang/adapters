@@ -1,0 +1,9 @@
+harbor 0.30.0
+oracle trials by verifier_environment_mode:
+   1250 "verifier_environment_mode": "separate"
+nop trials by verifier_environment_mode:
+    125 "verifier_environment_mode": "separate"
+nop grading_report outcomes:
+    125 "outcome": "missing_answer"
+nop trials with exception_info:
+0

@@ -2,4 +2,4 @@ __PROMPT__
 
 ---
 
-Write your answer to `/workspace/answer.txt`, in the format the question asks for.
+Write only your final answer to `/workspace/answer.txt`, in double brackets as the question asks.

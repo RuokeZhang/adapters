@@ -12,7 +12,7 @@ exec 9> chain.lock
 flock -n 9 || abort "another chain is running"
 STAMP=$(date +%Y%m%d-%H%M%S)
 
-echo "PREREGISTERED tasks=1250 parity_tasks=125 oracle_reward_1=1250 job_checks=17_failed_0 probe_assertions=51_failed_0 selftests=20_run_0_failed negative_control=verify_job_fails_exactly_6_named_checks_on_parity_dataset"
+echo "PREREGISTERED tasks=1250 parity_tasks=125 oracle_reward_1=1250 job_checks=17_failed_0 probe_assertions=66_failed_0 selftests=22_run_0_failed negative_control=verify_job_fails_exactly_6_named_checks_on_parity_dataset"
 GRADE_SHA=$(sha256sum $ADAPTER/src/kor_bench/task-template/tests/grade.py | cut -c1-64) || abort "hashing grade.py failed"
 echo "source_grade_sha256 $GRADE_SHA"
 echo "source_test_sh_sha256 $(sha256sum $ADAPTER/src/kor_bench/task-template/tests/test.sh | cut -c1-64)"
@@ -51,20 +51,20 @@ docker build -q -t kor-bench-task:local datasets/kor-bench/cipher-001/environmen
   echo "docker_unittest_exit=$?"
 } > logs/selftests-$STAMP.log 2>&1
 grep -E "^Ran |^OK|^FAILED|docker_unittest_exit" logs/selftests-$STAMP.log
-grep -q "^docker_unittest_exit=0$" logs/selftests-$STAMP.log && grep -q "^Ran 20 tests" logs/selftests-$STAMP.log \
+grep -q "^docker_unittest_exit=0$" logs/selftests-$STAMP.log && grep -q "^Ran 22 tests" logs/selftests-$STAMP.log \
     && grep -q "^OK$" logs/selftests-$STAMP.log || abort "self-tests failed or count changed"
 
 echo "=== 3/6 reward-hack probes against the real test.sh ==="
 bash $ADAPTER/evidence/scripts/reward-hack-probes.sh datasets/kor-bench kor-bench-task:local > logs/reward-hack-probes-$STAMP.log 2>&1
 status=$?; grep -E "^(ASSERTIONS|PASS|FAIL|ABORT|grade_sha256|test_sh_sha256)" logs/reward-hack-probes-$STAMP.log
 [ $status -eq 0 ] || abort "probes exit=$status"
-grep -q "^ASSERTIONS_CHECKED 51$" logs/reward-hack-probes-$STAMP.log && grep -q "^ASSERTIONS_FAILED 0$" logs/reward-hack-probes-$STAMP.log \
-    || abort "probe summary is not 51 checked, 0 failed"
+grep -q "^ASSERTIONS_CHECKED 66$" logs/reward-hack-probes-$STAMP.log && grep -q "^ASSERTIONS_FAILED 0$" logs/reward-hack-probes-$STAMP.log \
+    || abort "probe summary is not 66 checked, 0 failed"
 
 echo "=== 4/6 full oracle run ==="
 JOB_NAME=kor-bench-oracle-$STAMP
 [ ! -e "jobs/$JOB_NAME" ] || abort "jobs/$JOB_NAME already exists; Harbor would resume it"
-harbor run -c $ADAPTER/kor-bench.yaml --job-name "$JOB_NAME" > logs/oracle-$STAMP.log 2>&1
+harbor run -c $ADAPTER/run_kor-bench.yaml --job-name "$JOB_NAME" > logs/oracle-$STAMP.log 2>&1
 status=$?; echo "oracle exit=$status"
 [ $status -eq 0 ] || abort "harbor run exit=$status"
 JOB=jobs/$JOB_NAME

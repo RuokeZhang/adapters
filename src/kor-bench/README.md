@@ -53,7 +53,7 @@ datasets/kor-bench/<category>-<idx>/
 ├── environment/Dockerfile      # python:3.13-slim-bookworm with sympy and antlr4 for the matcher
 ├── solution/solve.sh           # writes the oracle answer to /workspace/answer.txt
 └── tests/
-    ├── test.sh                 # clears stale reward files, writes 0, then runs grade.py
+    ├── test.sh                 # clears stale reward files and the report, then runs grade.py
     ├── grade.py
     ├── eval_utils.py           # upstream eval/eval_utils.py, unmodified
     ├── LICENSE-KOR-Bench       # upstream licence (Apache-2.0)
@@ -65,7 +65,7 @@ Task names are `kor-bench/<category>-<idx>`, with `idx` zero-padded to three dig
 ## Run Evaluation / Harness
 
 ```bash
-harbor run -c src/kor-bench/kor-bench.yaml
+harbor run -c src/kor-bench/run_kor-bench.yaml
 ```
 
 The config runs the oracle agent on `datasets/kor-bench`. To run another agent, edit the
@@ -87,7 +87,7 @@ Options:
 - `--source-dir <checkout>` reads a local checkout of the upstream repository instead of
   downloading. The same checksums apply.
 - `--task-ids cipher-001 puzzle-084` generates only those tasks.
-- `--limit N` generates at most N tasks; `--overwrite` replaces existing task directories.
+- `--limit N` generates at most N tasks (N must be positive); `--overwrite` replaces existing task directories.
 
 ## Comparison with Original Benchmark (Parity)
 
@@ -103,7 +103,7 @@ Harbor side, once an agent and model are agreed:
 cd src/kor-bench
 uv run kor-bench --output-dir ../../datasets/kor-bench-parity --split parity
 cd ../..
-harbor run -c src/kor-bench/kor-bench.yaml   # with datasets set to datasets/kor-bench-parity and the agreed agent
+harbor run -c src/kor-bench/run_kor-bench.yaml   # with datasets set to datasets/kor-bench-parity and the agreed agent
 ```
 
 Proposed: with an API chat model, upstream's harness makes one chat completion per question
@@ -116,8 +116,8 @@ team before anything runs.
 
 ### Oracle
 
-The oracle agent scores 1 on all 1250 tasks (mean reward 1.000, 0 exceptions, 30m 59s with
-Harbor 0.30.0, recorded in `evidence/logs/harbor-version-*.log`). Each trial was checked against the dataset it ran on, using the reward Harbor
+The oracle agent scores 1 on all 1250 tasks (mean reward 1.000, 0 exceptions, 1h 2m 39s with
+Harbor 0.30.0, recorded in `evidence/logs/verifier-mode-and-nop-20261222-004644.log`). Each trial was checked against the dataset it ran on, using the reward Harbor
 recorded, the reward file, the grading report and Harbor's checksum of each task, by
 `evidence/scripts/verify-job.py` (17 checks, 0 failed).
 
@@ -149,7 +149,9 @@ not pass upstream's own matcher when submitted as it is, so the oracle writes a 
 3. **Puzzle rule 9 requires single digits.** The rule asks to fill each `?` with a number from 0
    to 9, but upstream checks only the operators and the value, so `[[28+0+0*0=28]]` scores on
    `?+?+?*?=28` without solving it. `grade.py` rejects any run of two or more digits on the
-   left side. It does not otherwise check that each `?` was filled in place.
+   left side, and allows only digits, whitespace, parentheses and `+ - * /` there, so
+   `[[9.5+9.5+3*3=28]]` and `[[(7<<2)+0+0*0=28]]` score 0. It does not otherwise check that each
+   `?` was filled in place.
 4. **Puzzle rule 4 requires one of the listed words.** Upstream accepts any answer whose letters
    appear somewhere in the gold string, so `[[]]` scores on all 10 rule-4 questions and a single
    letter on some. `grade.py` requires the answer's ASCII letters, lowercased, to equal one listed
@@ -165,9 +167,11 @@ text for "canoe"), and 3 under rule 9, each using a two-digit number (`12+12+2*2
    verification, and a symlink from `/workspace/answer.txt` to it would grade as correct on
    most tasks. `grade.py` does not follow a symlink there and scores anything other than a
    regular file as `missing_answer`.
-6. **Stale reward files and planted modules are not used.** `test.sh` deletes any `reward.json`
-   or `reward.txt` in `/logs/verifier` before writing 0 (Harbor reads `reward.json` first;
-   Harbor 0.30.0 also clears them before uploading the tests, so this is a second guard). It
+6. **Stale reward files and planted modules are not used.** `test.sh` deletes any `reward.json`,
+   `reward.txt` or `grading_report.json` in `/logs/verifier` before grading (Harbor reads
+   `reward.json` first; Harbor 0.30.0 also clears the reward files before uploading the tests, so
+   this is a second guard). It writes no reward itself, so if `grade.py` fails, Harbor reports a
+   missing reward file instead of recording 0. It
    runs `grade.py` with `python3 -I`, and `grade.py` executes `eval_utils.py` from its source by
    path, so `/tests` and `/workspace` are not on the grader's import path. The probes test a
    planted `json.py` in `/tests`; other files and locations are not tested.
@@ -200,33 +204,43 @@ fewest steps from COAL to COAT, which is 1, and the gold is 5; in puzzle 101 the
 sums to 24 against a target of 23; puzzle 194 asks to place tents, and the gold contains none.
 Other gold answers have not been checked.
 
-### What the verifier does not protect against
+### Verifier isolation and its limits
 
-The verifier runs inside the task container. Harbor uploads the grader, but `python3` and sympy
-come from the task image. An agent that is root there can replace them, or leave a process
-running into verification, and make a wrong answer score. This adapter does not test or prevent
-that. Harbor has a separate verifier environment meant for this; it is not used here. The tasks do not
-restrict network access (Harbor's default), and the questions and gold answers are public in the
+The verifier runs in its own container (`environment_mode = "separate"` in `task.toml`), built
+from the same `environment/Dockerfile`. `/workspace/answer.txt` is the only artifact the task
+declares (`artifacts`) and the only agent-provided file the grader reads; Harbor also transfers its own
+`/logs/artifacts` directory. An agent that replaces `python3` or sympy in its own container, or leaves a process
+running there, does not reach the grader. This isolation is Harbor's; the probes below run
+`test.sh` directly and do not test it. The verifier container keeps Harbor's default network:
+with `network_mode = "no-network"`, a reviewer's trial on Docker Desktop for Mac failed, because
+Harbor rejects the setting when the Docker kernel lacks a feature it checks for, and the grader
+does not use the network. The agent's container does not restrict
+network access either (Harbor's default), and the questions and gold answers are public in the
 upstream repository, so an agent with internet access could look them up.
 
 ### Evidence
 
 `evidence/scripts/oracle-chain.sh` ran one source tree end to end on one machine and logged each
-step to `evidence/logs/*-20261221-052841*`:
+step to `evidence/logs/*-20261222-004644*`:
 
 - Generation of 1250 tasks and the 125-task parity split, with the hashes of `grade.py`,
   `test.sh` and `eval_utils.py` in every generated task equal to the source files.
-- `test_grading.py` in the task image: 20 tests, OK.
-- `reward-hack-probes.sh` against the real `test.sh`: 51 assertions, 0 failed. Nine cases run the
-  adapter's grader; four controls run upstream's matching, or `test.sh` without `-I`, and show
-  those attacks score 1 there.
+- `test_grading.py` in the task image: 22 tests, OK.
+- `reward-hack-probes.sh` against the real `test.sh`: 66 assertions, 0 failed. Twelve cases run
+  the adapter's grader. Four controls run upstream's matching, or `test.sh` without `-I`, and show
+  those attacks score 1 there. One runs a grader crash through a `test.sh` that writes 0 before
+  grading, and shows it records 0 where the adapter's `test.sh` leaves no reward file.
 - The full oracle job and `verify-job.py` on it: 17 checks, 0 failed
   (`oracle-per-task-*.json` has one row per trial).
 - A negative control: the same job checked against the parity dataset fails exactly the six
   checks it should, and the chain aborts if any other set fails.
 
+After the chain, the nop agent on the parity split scored 0 on all 125 tasks with 0 exceptions,
+every report `missing_answer`. Harbor recorded `verifier_environment_mode` as `separate` for all
+1250 oracle trials and all 125 nop trials (`nop-parity-*.log`, `verifier-mode-and-nop-*.log`).
+
 `shipped_vs_grader.py` produced the numbers on upstream's shipped responses
-(`shipped-responses-20261221-165445.log`). Two runs show the guards fail: an earlier chain whose
+(`shipped-responses-20261222-084626.log`, with the current `grade.py`). Two runs show the guards fail: an earlier chain whose
 probe-count guard fired (`oracle-chain-guard-fired-20261220.out`), and the comparison with one
 puzzle question duplicated (`shipped-responses-deliberate-dup-gold-20261221-165621.log`). The
 older `shipped-responses-*` logs are from earlier versions of `grade.py` or of the comparison
@@ -241,8 +255,10 @@ script, as their hashes and assertion counts show. The validator output is in
   which pins `sympy==1.13.3` and `antlr4-python3-runtime==4.11.0`:
 
 ```bash
-cd src/kor-bench && python3 -m unittest test_grading -v
+cd src/kor-bench && uv run python -m unittest test_grading -v
 ```
+
+The `dev` dependency group pins the same sympy and antlr4 versions as the task image.
 
 ## Troubleshooting
 
@@ -251,6 +267,8 @@ cd src/kor-bench && python3 -m unittest test_grading -v
 - **`oracle overrides name questions not in the data`**: an entry in
   `src/kor_bench/oracle_overrides.json` names a question the data does not have; check its
   category and idx.
+- **`RewardFileNotFoundError`**: `grade.py` failed before writing a reward; its error is in the
+  trial's verifier output.
 - **Every task scores 0 with `missing_answer`**: the agent did not write
   `/workspace/answer.txt`, wrote it as a symlink or anything else that is not a regular file,
   or the grader could not open it.

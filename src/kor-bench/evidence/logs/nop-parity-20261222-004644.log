@@ -1,0 +1,20 @@
+  125/125 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:45 0:00:00
+kor-bench-parity • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│    125 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │   125 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 6m 46s
+Results written to jobs/kor-bench-nop-20261222-004644/result.json
+Inspect results by running `harbor view jobs`
+Share results by running `harbor upload jobs/kor-bench-nop-20261222-004644`
+

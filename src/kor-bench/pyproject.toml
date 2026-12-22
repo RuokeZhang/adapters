@@ -6,6 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["pyyaml>=6.0"]
 
+[dependency-groups]
+dev = ["pytest", "sympy==1.13.3", "antlr4-python3-runtime==4.11.0"]
+
 [project.scripts]
 kor-bench = "kor_bench.main:main"
 

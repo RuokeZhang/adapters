@@ -1,0 +1,37 @@
+image kor-bench-task:local sha256:52dc3155fda1db4a124414747a12363444e3348e5ec23a0eedf32ef0b08f0763
+test_grading_sha256 7aff83766f3199d138c0d44dea32622cd7371038ac686aaab68742e3bcd6bad9
+test_a_listed_word_is_correct (test_grading.AnagramRuleTest.test_a_listed_word_is_correct) ... ok
+test_an_empty_answer_is_not_correct (test_grading.AnagramRuleTest.test_an_empty_answer_is_not_correct) ... ok
+test_part_of_a_listed_word_is_not_correct (test_grading.AnagramRuleTest.test_part_of_a_listed_word_is_not_correct) ... ok
+test_upstream_matching_accepted_the_empty_answer (test_grading.AnagramRuleTest.test_upstream_matching_accepted_the_empty_answer) ... ok
+test_a_decimal_number_is_not_correct (test_grading.EquationRuleTest.test_a_decimal_number_is_not_correct) ... ok
+test_a_number_with_more_than_one_digit_is_not_correct (test_grading.EquationRuleTest.test_a_number_with_more_than_one_digit_is_not_correct) ... ok
+test_a_shift_operator_is_not_correct (test_grading.EquationRuleTest.test_a_shift_operator_is_not_correct) ... ok
+test_arithmetic_eval_refuses_code (test_grading.EquationRuleTest.test_arithmetic_eval_refuses_code) ... ok
+test_code_in_the_answer_is_not_run (test_grading.EquationRuleTest.test_code_in_the_answer_is_not_run) ... ok
+test_correct_arithmetic_is_correct (test_grading.EquationRuleTest.test_correct_arithmetic_is_correct) ... ok
+test_upstream_matching_accepted_a_number_with_more_than_one_digit (test_grading.EquationRuleTest.test_upstream_matching_accepted_a_number_with_more_than_one_digit) ... ok
+test_upstream_matching_would_run_the_code (test_grading.EquationRuleTest.test_upstream_matching_would_run_the_code) ... <string>:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp5dis_lq9/ran' mode='w' encoding='UTF-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_wrong_arithmetic_is_not_correct (test_grading.EquationRuleTest.test_wrong_arithmetic_is_not_correct) ... ok
+test_a_correct_answer_scores_one (test_grading.MainTest.test_a_correct_answer_scores_one) ... ok
+test_a_directory_scores_zero (test_grading.MainTest.test_a_directory_scores_zero) ... ok
+test_a_link_to_the_gold_answer_scores_zero (test_grading.MainTest.test_a_link_to_the_gold_answer_scores_zero) ... ok
+test_a_missing_answer_scores_zero (test_grading.MainTest.test_a_missing_answer_scores_zero) ... ok
+test_a_wrong_answer_scores_zero (test_grading.MainTest.test_a_wrong_answer_scores_zero) ... ok
+test_line_endings_are_read_as_upstream_reads_text (test_grading.MainTest.test_line_endings_are_read_as_upstream_reads_text) ... ok
+test_the_task_json_text_would_grade_as_correct (test_grading.MainTest.test_the_task_json_text_would_grade_as_correct) ... ok
+test_a_wrong_value_is_not_correct (test_grading.TwentyFourRuleTest.test_a_wrong_value_is_not_correct) ... ok
+test_arithmetic_with_modulo_grades_as_upstream_does (test_grading.TwentyFourRuleTest.test_arithmetic_with_modulo_grades_as_upstream_does) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.021s
+
+OK
+{"category": "cipher", "idx": "1", "rule_id": "1", "outcome": "correct"}
+{"category": "cipher", "idx": "1", "rule_id": "1", "outcome": "missing_answer"}
+{"category": "cipher", "idx": "1", "rule_id": "1", "outcome": "missing_answer"}
+{"category": "cipher", "idx": "1", "rule_id": "1", "outcome": "missing_answer"}
+{"category": "cipher", "idx": "1", "rule_id": "1", "outcome": "incorrect"}
+docker_unittest_exit=0

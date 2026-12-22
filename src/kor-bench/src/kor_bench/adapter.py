@@ -29,6 +29,8 @@ class KorBenchAdapter:
         self.task_ids = set(task_ids) if task_ids else None
         self.split = split
 
+        if limit is not None and limit <= 0:
+            raise ValueError(f"limit must be positive, got {limit}")
         if split not in ("full", "parity"):
             raise ValueError(f"split must be 'full' or 'parity', got '{split}'")
 

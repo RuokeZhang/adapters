@@ -81,6 +81,8 @@ def main() -> int:
         help="use a local checkout of the upstream repository instead of downloading",
     )
     args = parser.parse_args()
+    if args.limit is not None and args.limit <= 0:
+        parser.error(f"--limit must be positive, got {args.limit}")
 
     def generate(source_dir: Path) -> int:
         for relative_path, expected_sha256 in PINNED_FILES.items():

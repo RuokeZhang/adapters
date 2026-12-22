@@ -1,4 +1,5 @@
 version = "1.0"
+artifacts = ["/workspace/answer.txt"]
 
 [task]
 name = "__TASK_NAME__"
@@ -26,6 +27,7 @@ tags = ["rule-following", "__CATEGORY__"]
 timeout_sec = 900.0
 
 [verifier]
+environment_mode = "separate"
 timeout_sec = 120.0
 
 [environment]

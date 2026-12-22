@@ -7,7 +7,8 @@ the question (README, "Differences from upstream"):
 - Puzzle rules 9 and 10 pass the response to Python's eval(). Here eval() only runs expressions
   made of digits, whitespace, parentheses, dots and operator symbols, which cannot call anything.
 - Puzzle rule 9 did not check that each "?" was filled with one digit, so "28+0+0*0" passed for a
-  target of 28. Here every number on the left side must be a single digit.
+  target of 28. Here every number on the left side must be a single digit, and the left side may
+  use only digits, whitespace, parentheses and + - * /, so "9.5+9.5+3*3" and "(7<<2)+0+0*0" fail.
 - Puzzle rule 4 accepted any response whose letters appear somewhere in the answer string, so
   "[[]]" or a single letter scored. Here the response must be one of the listed words.
 
@@ -32,6 +33,7 @@ REWARD_PATH = Path("/logs/verifier/reward.txt")
 REPORT_PATH = Path("/logs/verifier/grading_report.json")
 
 PLAIN_ARITHMETIC = re.compile(r"[0-9\s().+\-*/%~&|^<>!=]*")
+RULE_9_LEFT_SIDE = re.compile(r"[0-9\s()+\-*/]*")
 
 
 def load_eval_utils():
@@ -57,6 +59,8 @@ def arithmetic_eval(expression):
 
 def single_digit_equation(response_text, answer, eval_utils):
     left_side = response_text.replace("×", "*").replace("−", "-").split("=")[0]
+    if not RULE_9_LEFT_SIDE.fullmatch(left_side):
+        return False
     if any(len(number) > 1 for number in re.findall(r"\d+", left_side)):
         return False
     return eval_utils.method_9(response_text, answer)

@@ -54,6 +54,12 @@ class EquationRuleTest(unittest.TestCase):
     def test_a_number_with_more_than_one_digit_is_not_correct(self):
         self.assertFalse(grade("[[28+0+0*0=28]]", EQUATION_TASK))
 
+    def test_a_shift_operator_is_not_correct(self):
+        self.assertFalse(grade("[[(7<<2)+0+0*0=28]]", EQUATION_TASK))
+
+    def test_a_decimal_number_is_not_correct(self):
+        self.assertFalse(grade("[[9.5+9.5+3*3=28]]", EQUATION_TASK))
+
     def test_upstream_matching_accepted_a_number_with_more_than_one_digit(self):
         self.assertTrue(fresh_upstream_matcher().method_9("28+0+0*0=28", "2+2+3*4=28"))
 

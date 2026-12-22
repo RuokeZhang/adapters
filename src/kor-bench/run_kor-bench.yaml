@@ -18,6 +18,4 @@ environment:
   type: docker
   delete: true
 
-orchestrator:
-  type: local
-  n_concurrent_trials: 16
+n_concurrent_trials: 16
