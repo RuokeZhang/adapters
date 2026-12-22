@@ -30,37 +30,5 @@
         "harbor_runs": [11.4286, 10.4762, 12.381]
       }
     ]
-  },
-  {
-    "adapter_name": "nmrarena",
-    "agent": "codex@0.179.0",
-    "model": "x-ai/grok-4.3-20260430",
-    "date": "2026-12-21",
-    "adapted_benchmark_size": 105,
-    "parity_benchmark_size": 105,
-    "number_of_runs": 1,
-    "notes": "Standard-agent check, Harbor side only (no original-side counterpart): Harbor's codex agent 0.179.0 with the parity model through OpenRouter, tasks generated at 0cb1e4a, concurrency 4. 6/105 Top-1 and 8/105 Top-10. Three trials scored 0 without a judged answer: alcohols-q2 and heterocycles-q1 wrote no /app/response.md, and azides-q1 raised because Docker failed to build its verifier image; Harbor's job mean, which leaves the raised trial out, is 6/104. A 5-task sanity run came first (0/5, all with answers). Ran on a separate Linux host (Docker 29.1.3); a first sanity attempt on the local machine failed when agent setup timed out after 360 s during apt-get on all 5 trials, before any model call. Cost $3.78 including sanity.",
-    "original_parity_repo": "https://github.com/odanchem/NMRArena/tree/47e6431b3d486e278d91638651b5770fb624e2d5",
-    "adapter_pr": ["https://github.com/harbor-index/adapters/pull/84"],
-    "dataset_pr": ["https://github.com/harbor-framework/harbor-datasets/pull/398"],
-    "parity_pr": ["https://huggingface.co/datasets/harborframework/parity-experiments/discussions/394"],
-    "metrics": [
-      {
-        "benchmark_name": "NMRArena",
-        "metric": "Top-1 (%)",
-        "original": null,
-        "harbor": "5.7143",
-        "original_runs": [],
-        "harbor_runs": [5.7143]
-      },
-      {
-        "benchmark_name": "NMRArena",
-        "metric": "Top-10 (%)",
-        "original": null,
-        "harbor": "7.6190",
-        "original_runs": [],
-        "harbor_runs": [7.619]
-      }
-    ]
   }
 ]

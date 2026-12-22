@@ -143,8 +143,6 @@ estimates, and their mean is what compares to the paper.
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
 | nmrarena-original@47e6431 | x-ai/grok-4.3-20260430 | Top-1 (%) | 3 | 105 (100%) | 8.8889 ± 0.8399 | 7.9365 ± 0.8399 |
 | nmrarena-original@47e6431 | x-ai/grok-4.3-20260430 | Top-10 (%) | 3 | 105 (100%) | 11.4286 ± 0.0000 | 11.4286 ± 0.5499 |
-| codex@0.179.0 | x-ai/grok-4.3-20260430 | Top-1 (%) | 1 | 105 (100%) | N/A | 5.7143 |
-| codex@0.179.0 | x-ai/grok-4.3-20260430 | Top-10 (%) | 1 | 105 (100%) | N/A | 7.6190 |
 
 Per-run Top-1 was 8, 9 and 11 of 105 on the original side and 10, 7 and 8 on Harbor; the ranges
 (7.62–10.48 and 6.67–9.52) overlap. Within each run, the molecules solved on one side only were 1, 3 and 4
@@ -161,9 +159,10 @@ Parity ran on tasks generated at commit `fcb4365`. After review, the verifier co
 offline and `tests/test.sh` now removes old reward and report files before scoring; the agent's instruction and
 the scoring are unchanged. The oracle scores 105/105 (reward 1, no errors) on the tasks from both versions.
 
-**Standard agent.** The codex rows are a Harbor-only check that the tasks work with a standard CLI agent:
-Harbor's `codex` agent 0.179.0 with the same model through OpenRouter, one run over all 105 tasks generated
-at `0cb1e4a`, 4 trials at a time. It solved 6 of 105 at Top-1 and 8 at Top-10. Codex used the shell in 103
+**Standard agent.** A Harbor-only check that the tasks work with a standard CLI agent, kept out of the
+parity table and `parity_experiment.json` because it has no original-side counterpart: Harbor's `codex`
+agent 0.179.0 with the same model through OpenRouter, one run over all 105 tasks generated at `0cb1e4a`,
+4 trials at a time. It solved 6 of 105 at Top-1 (5.7143%) and 8 at Top-10 (7.6190%). Codex used the shell in 103
 of the 105 trials. Three trials scored 0 without an answer being judged: on alcohols-q2 the agent printed
 its answer instead of writing `/app/response.md`; on heterocycles-q1 it said it had written the file but
 had not; on azides-q1 Docker failed to build the verifier image ("parent snapshot … does not exist") and
@@ -212,7 +211,7 @@ uv run --extra parity harbor run -p ../../datasets/nmrarena -a codex --ak versio
 ```
 
 `--base-url` must serve the OpenAI Responses API. A trial that raises is left out of Harbor's job mean;
-the codex rows above count it as 0.
+the standard-agent result above counts it as 0.
 
 Fidelity checks already done without new model calls:
 
