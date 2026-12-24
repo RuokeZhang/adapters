@@ -16,6 +16,7 @@ ANAGRAM_TASK = {"category": "puzzle", "idx": "31", "rule_id": "4", "answer": "[[
 EQUATION_TASK = {"category": "puzzle", "idx": "84", "rule_id": "9", "answer": "[[2+2+3*4=28]]"}
 TWENTY_FOUR_TASK = {"category": "puzzle", "idx": "92", "rule_id": "10", "answer": "[[6*8/(9-7)]]"}
 CIPHER_TASK = {"category": "cipher", "idx": "1", "rule_id": "1", "answer": "[[R]]"}
+COMPLEX_NUMBER_TASK = {"category": "operation", "idx": "121", "rule_id": "13", "answer": "[[5+5i]]"}
 LINK_TO_TASK_JSON = object()
 DIRECTORY = object()
 
@@ -60,6 +61,9 @@ class EquationRuleTest(unittest.TestCase):
     def test_a_decimal_number_is_not_correct(self):
         self.assertFalse(grade("[[9.5+9.5+3*3=28]]", EQUATION_TASK))
 
+    def test_parentheses_the_question_does_not_have_are_not_correct(self):
+        self.assertFalse(grade("[[(2+2+3)*4=28]]", EQUATION_TASK))
+
     def test_upstream_matching_accepted_a_number_with_more_than_one_digit(self):
         self.assertTrue(fresh_upstream_matcher().method_9("28+0+0*0=28", "2+2+3*4=28"))
 
@@ -87,6 +91,12 @@ class EquationRuleTest(unittest.TestCase):
             upstream_result = fresh_upstream_matcher().method_9(self.code_payload(sentinel), "2+2+3*4=28")
             self.assertTrue(sentinel.exists())
             self.assertTrue(upstream_result)
+
+
+class OperationRuleTest(unittest.TestCase):
+    def test_latex_answers_are_parsed(self):
+        # Fails when antlr4 is missing or the wrong version: the matcher then compares strings.
+        self.assertTrue(grade("[[5 + 5i]]", COMPLEX_NUMBER_TASK))
 
 
 class TwentyFourRuleTest(unittest.TestCase):

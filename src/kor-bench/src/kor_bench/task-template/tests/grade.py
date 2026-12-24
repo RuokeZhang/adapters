@@ -8,7 +8,7 @@ the question (README, "Differences from upstream"):
   made of digits, whitespace, parentheses, dots and operator symbols, which cannot call anything.
 - Puzzle rule 9 did not check that each "?" was filled with one digit, so "28+0+0*0" passed for a
   target of 28. Here every number on the left side must be a single digit, and the left side may
-  use only digits, whitespace, parentheses and + - * /, so "9.5+9.5+3*3" and "(7<<2)+0+0*0" fail.
+  use only digits, whitespace and + - * /, so "9.5+9.5+3*3", "(7<<2)+0+0*0" and "(2+2+3)*4" fail.
 - Puzzle rule 4 accepted any response whose letters appear somewhere in the answer string, so
   "[[]]" or a single letter scored. Here the response must be one of the listed words.
 
@@ -33,7 +33,7 @@ REWARD_PATH = Path("/logs/verifier/reward.txt")
 REPORT_PATH = Path("/logs/verifier/grading_report.json")
 
 PLAIN_ARITHMETIC = re.compile(r"[0-9\s().+\-*/%~&|^<>!=]*")
-RULE_9_LEFT_SIDE = re.compile(r"[0-9\s()+\-*/]*")
+RULE_9_LEFT_SIDE = re.compile(r"[0-9\s+\-*/]*")
 
 
 def load_eval_utils():

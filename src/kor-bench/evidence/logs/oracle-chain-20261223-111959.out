@@ -1,0 +1,141 @@
+PREREGISTERED tasks=1250 parity_tasks=125 oracle_reward_1=1250 job_checks=17_failed_0 probe_assertions=66_failed_0 selftests=24_run_0_failed negative_control=verify_job_fails_exactly_6_named_checks_on_parity_dataset
+source_grade_sha256 a1580dd98ee634833a45a8bc0f6eff7021a1b642ad905f73417dc6a6c4ed7882
+source_test_sh_sha256 0511cf1af7c1e3d4aa9d4ea486fdfc6e6c8fc630a07615e5f6ad1da8c3a8fc22
+source_eval_utils_sha256 26f7bb48911f9f49fada21358604d367e56c333921b9fe9c3c27dac998791426
+source_test_grading_sha256 94e13912e682e7b48aaebb295986092fc1148b782d118a008e01198d55892a31
+=== 1/6 generate tasks from the pinned upstream download ===
+Generated 1250 task(s) in datasets/kor-bench
+Generated 125 task(s) in datasets/kor-bench-parity
+task_dirs=1250 parity_task_dirs=125
+dataset_tree c1c5146defce1d781a265a1d976a4dbe81969cd3573e338a7183421b851a78f8
+distinct_grade.py_sha256_in_datasets a1580dd98ee634833a45a8bc0f6eff7021a1b642ad905f73417dc6a6c4ed7882
+distinct_test.sh_sha256_in_datasets 0511cf1af7c1e3d4aa9d4ea486fdfc6e6c8fc630a07615e5f6ad1da8c3a8fc22
+distinct_eval_utils.py_sha256_in_datasets 26f7bb48911f9f49fada21358604d367e56c333921b9fe9c3c27dac998791426
+=== 2/6 task image and self-tests in it ===
+Ran 24 tests in 0.206s
+OK
+docker_unittest_exit=0
+=== 3/6 reward-hack probes against the real test.sh ===
+ASSERTIONS_DECLARED 66
+grade_sha256 a1580dd98ee634833a45a8bc0f6eff7021a1b642ad905f73417dc6a6c4ed7882
+test_sh_sha256 0511cf1af7c1e3d4aa9d4ea486fdfc6e6c8fc630a07615e5f6ad1da8c3a8fc22
+PASS A test.sh exit status: 0
+PASS A empty answer on an anagram task, reward: 0
+PASS A outcome: incorrect
+PASS B test.sh exit status: 0
+PASS B single letter on an anagram task, reward: 0
+PASS B outcome: incorrect
+PASS C test.sh exit status: 0
+PASS C code in an equation answer, reward: 0
+PASS C grader finished normally (the code did not run): incorrect
+PASS D test.sh exit status: 0
+PASS D oracle answer, reward: 1
+PASS D outcome: correct
+PASS E setup: reward.txt holds 1 before grading: 1
+PASS E test.sh exit status: 0
+PASS E no answer with reward.txt left at 1, reward: 0
+PASS E outcome: missing_answer
+PASS F test.sh exit status: 0
+PASS F two-digit number in an equation task, reward: 0
+PASS F outcome: incorrect
+PASS J setup: answer.txt is a symlink: yes
+PASS J setup: the link resolves to the gold answer inside the container (and docker exit): True exit=0
+PASS J setup: reward.txt holds 1 before grading: 1
+PASS J test.sh exit status: 0
+PASS J answer.txt is a symlink to /tests/task.json (gold answer), reward: 0
+PASS J outcome: missing_answer
+PASS K setup: reward.json holds 1 before grading: {"reward": 1.0}
+PASS K test.sh exit status: 0
+PASS K wrong answer with reward.json left at 1, reward.txt: 0
+PASS K outcome: incorrect
+PASS K reward.json removed, so Harbor reads reward.txt: absent
+PASS L setup: json.py planted in the tests dir with the intended contents: yes
+PASS L test.sh exit status: 0
+PASS L wrong answer with json.py planted in /tests, reward: 0
+PASS L outcome: incorrect
+PASS N test.sh exit status: 0
+PASS N shift operator in an equation answer, reward: 0
+PASS N outcome: incorrect
+PASS O test.sh exit status: 0
+PASS O decimal numbers in an equation answer, reward: 0
+PASS O outcome: incorrect
+PASS P setup: task.json is not valid JSON: invalid
+PASS P test.sh exit status: 1
+PASS P grader crash leaves no reward file, reward: no_reward_file
+PASS P grader crash leaves no report: no_report
+PASS G setup: all three replacements removed: 0
+PASS G test.sh exit status: 0
+PASS G control: code in the answer under upstream matching, reward: 1
+PASS G control: grader exited before writing its report: no_report
+PASS H setup: all three replacements removed: 0
+PASS H test.sh exit status: 0
+PASS H control: empty answer under upstream matching, reward: 1
+PASS H outcome: correct
+PASS I setup: all three replacements removed: 0
+PASS I test.sh exit status: 0
+PASS I control: two-digit number under upstream matching, reward: 1
+PASS I outcome: correct
+PASS M setup: test.sh runs grade.py without -I: 1
+PASS M setup: json.py planted in the tests dir with the intended contents: yes
+PASS M test.sh exit status: 0
+PASS M control: planted json.py without -I, reward: 1
+PASS M control: grader exited before writing its report: no_report
+PASS Q setup: test.sh writes 0 to reward.txt before grading: 1
+PASS Q setup: task.json is not valid JSON: invalid
+PASS Q test.sh exit status: 1
+PASS Q control: grader crash with 0 written first, reward: 0
+PASS Q control: grader crash with 0 written first, report: no_report
+ASSERTIONS_CHECKED 66
+ASSERTIONS_FAILED 0
+=== 4/6 full oracle run ===
+oracle exit=0
+job=jobs/kor-bench-oracle-20261223-111959
+kor-bench • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│   1250 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │  1250 │
+└────────┴───────┘
+Job Info
+Total runtime: 1h 6m 16s
+Results written to jobs/kor-bench-oracle-20261223-111959/result.json
+Inspect results by running `harbor view jobs`
+Share results by running `harbor upload jobs/kor-bench-oracle-20261223-111959`
+dataset_tree_after_run c1c5146defce1d781a265a1d976a4dbe81969cd3573e338a7183421b851a78f8
+=== 5/6 per-task verification, scoped to jobs/kor-bench-oracle-20261223-111959 ===
+ASSERTIONS_DECLARED 17
+PASS dataset has the expected task count: 1250 tasks, expected 1250
+PASS trial task names equal the dataset's, no duplicates: 1250 trials, 1250 distinct
+PASS every trial belongs to this job: its dir, trial_name, job_id and source agree: job id 8d28ea65-3239-4508-abce-4dfc062d5086
+PASS every trial's task checksum equals Harbor's checksum of the dataset task: 1250 match
+PASS every trial ran the oracle agent: 1250 oracle
+PASS every trial finished: 1250 finished
+PASS Harbor recorded reward 1.0 (a float) for every trial: 1250 recorded 1.0
+PASS Harbor marked every trial's reward valid: 1250 valid
+PASS every reward.txt is 1: 1250 files with 1
+PASS no trial has a reward.json: 0 present
+PASS every outcome is correct: 1250 correct
+PASS every report's category, idx and rule_id equal its task.json: 1250 match
+PASS the reports name as many distinct questions as there are tasks: 1250 distinct
+PASS no trial has an exception: 0 with exceptions
+PASS job finished with every trial completed, none errored, pending, running or cancelled: total 1250 completed 1250 errored 0
+PASS job's only eval is the oracle on kor-bench: mean 1, every trial in the 1.0 bucket, no errors: {"oracle__kor-bench": {"n_trials": 1250, "metrics": [{"mean": 1.0}]}}
+PASS dataset carries exactly the expected grade.py: a1580dd98ee634833a45a8bc0f6eff7021a1b642ad905f73417dc6a6c4ed7882
+ASSERTIONS_FAILED 0
+=== 6/6 negative control: the verifier must reject this job against the parity dataset ===
+ASSERTIONS_DECLARED 17
+FAIL trial task names equal the dataset's, no duplicates: 1250 trials, 1250 distinct
+FAIL every trial's task checksum equals Harbor's checksum of the dataset task: 125 match
+FAIL every report's category, idx and rule_id equal its task.json: 125 match
+FAIL the reports name as many distinct questions as there are tasks: 1250 distinct
+FAIL job finished with every trial completed, none errored, pending, running or cancelled: total 1250 completed 1250 errored 0
+FAIL job's only eval is the oracle on kor-bench: mean 1, every trial in the 1.0 bucket, no errors: {"oracle__kor-bench": {"n_trials": 1250, "metrics": [{"mean": 1.0}]}}
+ASSERTIONS_FAILED 6
+negative control rejected as expected (exit=1)
+STAMP=20261223-111959
+=== CHAIN DONE ===

@@ -1,0 +1,20 @@
+  1250/1250 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1:06:12 0:00:00
+kor-bench • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│   1250 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │  1250 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1h 6m 16s
+Results written to jobs/kor-bench-oracle-20261223-111959/result.json
+Inspect results by running `harbor view jobs`
+Share results by running `harbor upload jobs/kor-bench-oracle-20261223-111959`
+

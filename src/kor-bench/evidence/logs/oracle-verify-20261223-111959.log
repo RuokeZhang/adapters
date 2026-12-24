@@ -1,0 +1,19 @@
+ASSERTIONS_DECLARED 17
+PASS dataset has the expected task count: 1250 tasks, expected 1250
+PASS trial task names equal the dataset's, no duplicates: 1250 trials, 1250 distinct
+PASS every trial belongs to this job: its dir, trial_name, job_id and source agree: job id 8d28ea65-3239-4508-abce-4dfc062d5086
+PASS every trial's task checksum equals Harbor's checksum of the dataset task: 1250 match
+PASS every trial ran the oracle agent: 1250 oracle
+PASS every trial finished: 1250 finished
+PASS Harbor recorded reward 1.0 (a float) for every trial: 1250 recorded 1.0
+PASS Harbor marked every trial's reward valid: 1250 valid
+PASS every reward.txt is 1: 1250 files with 1
+PASS no trial has a reward.json: 0 present
+PASS every outcome is correct: 1250 correct
+PASS every report's category, idx and rule_id equal its task.json: 1250 match
+PASS the reports name as many distinct questions as there are tasks: 1250 distinct
+PASS no trial has an exception: 0 with exceptions
+PASS job finished with every trial completed, none errored, pending, running or cancelled: total 1250 completed 1250 errored 0
+PASS job's only eval is the oracle on kor-bench: mean 1, every trial in the 1.0 bucket, no errors: {"oracle__kor-bench": {"n_trials": 1250, "metrics": [{"mean": 1.0}]}}
+PASS dataset carries exactly the expected grade.py: a1580dd98ee634833a45a8bc0f6eff7021a1b642ad905f73417dc6a6c4ed7882
+ASSERTIONS_FAILED 0

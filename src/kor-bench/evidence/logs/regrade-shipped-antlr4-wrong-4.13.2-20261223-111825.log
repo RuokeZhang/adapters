@@ -1,0 +1,40 @@
+antlr4_installed True antlr4_version 4.13.2
+latex_parser_working False
+model_category_cells 185 equal_to_published_csv 185
+DeepSeek-V2.5 operation 152/250 published 152/250 overall 562/1250 = 44.96% published 562/1250
+MAP-Neo-7B-Instruct-v0.1 operation 86/250 published 86/250 overall 217/1250 = 17.36% published 217/1250
+Meta-Llama-3-70B-Instruct operation 173/250 published 173/250 overall 582/1250 = 46.56% published 582/1250
+Meta-Llama-3-8B-Instruct operation 104/250 published 104/250 overall 399/1250 = 31.92% published 399/1250
+Meta-Llama-3.1-405B-Instruct operation 193/250 published 193/250 overall 669/1250 = 53.52% published 669/1250
+Meta-Llama-3.1-70B-Instruct operation 179/250 published 179/250 overall 592/1250 = 47.36% published 592/1250
+Meta-Llama-3.1-8B-Instruct operation 124/250 published 124/250 overall 438/1250 = 35.04% published 438/1250
+Mistral-7B-Instruct-v0.3 operation 30/250 published 30/250 overall 299/1250 = 23.92% published 299/1250
+Mistral-Large-Instruct-2407 operation 180/250 published 180/250 overall 627/1250 = 50.16% published 627/1250
+OLMo-7B-0724-Instruct-hf operation 27/250 published 27/250 overall 225/1250 = 18.00% published 225/1250
+Phi-3.5-MoE-instruct operation 172/250 published 172/250 overall 530/1250 = 42.40% published 530/1250
+Phi-3.5-mini-instruct operation 150/250 published 150/250 overall 465/1250 = 37.20% published 465/1250
+Qwen2-0.5B-Instruct operation 2/250 published 2/250 overall 44/1250 = 3.52% published 44/1250
+Qwen2-1.5B-Instruct operation 16/250 published 16/250 overall 178/1250 = 14.24% published 178/1250
+Qwen2-72B-Instruct operation 164/250 published 164/250 overall 557/1250 = 44.56% published 557/1250
+Qwen2-7B-Instruct operation 62/250 published 62/250 overall 374/1250 = 29.92% published 374/1250
+Qwen2.5-0.5B-Instruct operation 9/250 published 9/250 overall 111/1250 = 8.88% published 111/1250
+Qwen2.5-1.5B-Instruct operation 30/250 published 30/250 overall 248/1250 = 19.84% published 248/1250
+Qwen2.5-14B-Instruct operation 175/250 published 175/250 overall 581/1250 = 46.48% published 581/1250
+Qwen2.5-32B-Instruct operation 198/250 published 198/250 overall 649/1250 = 51.92% published 649/1250
+Qwen2.5-72B-Instruct operation 172/250 published 172/250 overall 615/1250 = 49.20% published 615/1250
+Qwen2.5-7B-Instruct operation 116/250 published 116/250 overall 459/1250 = 36.72% published 459/1250
+Yi-1.5-34B-Chat operation 167/250 published 167/250 overall 465/1250 = 37.20% published 465/1250
+Yi-1.5-6B-Chat operation 139/250 published 139/250 overall 377/1250 = 30.16% published 377/1250
+Yi-1.5-9B-Chat operation 130/250 published 130/250 overall 419/1250 = 33.52% published 419/1250
+c4ai-command-r-08-2024 operation 59/250 published 59/250 overall 374/1250 = 29.92% published 374/1250
+c4ai-command-r-plus-08-2024 operation 60/250 published 60/250 overall 394/1250 = 31.52% published 394/1250
+claude-3-5-sonnet-20240620 operation 189/250 published 189/250 overall 705/1250 = 56.40% published 705/1250
+doubao-pro-128k operation 188/250 published 188/250 overall 576/1250 = 46.08% published 576/1250
+gemini-1.5-pro operation 171/250 published 171/250 overall 509/1250 = 40.72% published 509/1250
+gemma-2-27b-it operation 157/250 published 157/250 overall 529/1250 = 42.32% published 529/1250
+gemma-2-2b-it operation 37/250 published 37/250 overall 293/1250 = 23.44% published 293/1250
+gemma-2-9b-it operation 158/250 published 158/250 overall 503/1250 = 40.24% published 503/1250
+gpt-4-turbo operation 194/250 published 194/250 overall 637/1250 = 50.96% published 637/1250
+gpt-4o operation 178/250 published 178/250 overall 688/1250 = 55.04% published 688/1250
+gpt-4o-2024-08-06 operation 178/250 published 178/250 overall 688/1250 = 55.04% published 688/1250
+yi-large operation 173/250 published 173/250 overall 588/1250 = 47.04% published 588/1250

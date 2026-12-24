@@ -1,0 +1,3 @@
+grade_sha256 a1580dd98ee634833a45a8bc0f6eff7021a1b642ad905f73417dc6a6c4ed7882
+answer [[9^{9^{9^9}}]] on operation-121, sympy 1.13.3, antlr4 4.11.0, stopped after 120 s (the verifier timeout)
+exit=124 (124 = killed by timeout) seconds=120

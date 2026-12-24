@@ -12,7 +12,7 @@ exec 9> chain.lock
 flock -n 9 || abort "another chain is running"
 STAMP=$(date +%Y%m%d-%H%M%S)
 
-echo "PREREGISTERED tasks=1250 parity_tasks=125 oracle_reward_1=1250 job_checks=17_failed_0 probe_assertions=66_failed_0 selftests=22_run_0_failed negative_control=verify_job_fails_exactly_6_named_checks_on_parity_dataset"
+echo "PREREGISTERED tasks=1250 parity_tasks=125 oracle_reward_1=1250 job_checks=17_failed_0 probe_assertions=66_failed_0 selftests=24_run_0_failed negative_control=verify_job_fails_exactly_6_named_checks_on_parity_dataset"
 GRADE_SHA=$(sha256sum $ADAPTER/src/kor_bench/task-template/tests/grade.py | cut -c1-64) || abort "hashing grade.py failed"
 echo "source_grade_sha256 $GRADE_SHA"
 echo "source_test_sh_sha256 $(sha256sum $ADAPTER/src/kor_bench/task-template/tests/test.sh | cut -c1-64)"
@@ -51,7 +51,7 @@ docker build -q -t kor-bench-task:local datasets/kor-bench/cipher-001/environmen
   echo "docker_unittest_exit=$?"
 } > logs/selftests-$STAMP.log 2>&1
 grep -E "^Ran |^OK|^FAILED|docker_unittest_exit" logs/selftests-$STAMP.log
-grep -q "^docker_unittest_exit=0$" logs/selftests-$STAMP.log && grep -q "^Ran 22 tests" logs/selftests-$STAMP.log \
+grep -q "^docker_unittest_exit=0$" logs/selftests-$STAMP.log && grep -q "^Ran 24 tests" logs/selftests-$STAMP.log \
     && grep -q "^OK$" logs/selftests-$STAMP.log || abort "self-tests failed or count changed"
 
 echo "=== 3/6 reward-hack probes against the real test.sh ==="

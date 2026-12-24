@@ -108,16 +108,43 @@ harbor run -c src/kor-bench/run_kor-bench.yaml   # with datasets set to datasets
 
 Proposed: with an API chat model, upstream's harness makes one chat completion per question
 (`max_tokens` 2000; it also has base-model and local inference paths), so a
-single-call agent on the Harbor side sending the same prompt, run on the 125-task parity subset,
-with the same model on both sides. Agent, model and run count are to be agreed with the Harbor
-team before anything runs.
+single-call agent on the Harbor side, run on the 125-task parity subset, with the same model on
+both sides. Agent, model and run count are to be agreed with the Harbor team before anything runs.
+The plan for the details:
+
+- **Prompt.** The Harbor-side agent sends only the text above the instruction's last `---`, which
+  is the prompt upstream's `infer/data_loader.py` builds, and writes the model's full reply to
+  `/workspace/answer.txt`. The file-output note is for agents that work in a terminal; a
+  single-call model never needs it, and "Write only your final answer" could make it skip its
+  reasoning. The matcher reads a full reply as upstream's evaluator does, taking the first
+  double-bracketed answer in it.
+- **Task selection.** Upstream's `infer/infer.py` can only limit a run to the first N questions
+  (`--infer_limit`). The original side uses a checkout at `bb8194d` whose
+  `data/<category>/sample.jsonl` files keep only the 125 parity questions (those where
+  `(idx - 1) % 10 == (rule_id - 1) % 10`, the same rule `--split parity` uses), and runs
+  upstream's `infer.py` and `eval/eval.py` unchanged on it.
+- **Failed calls.** Upstream saves an API error as a dict instead of a reply, and `eval/eval.py`
+  stops with a `TypeError` on one. `infer.py` retries those when it is run again on the same
+  output, so the original side reruns it until no reply is an error or a rerun fixes none of the
+  remaining ones. On the Harbor side, trials that fail for infrastructure reasons are rerun by the
+  same rule. Calls or trials that still fail are infrastructure failures, not low scores: they are
+  left out of the scored files and the denominator, reported separately on both sides, and fixed
+  and rerun before the scores are interpreted. A reply the model did return, even an empty one,
+  is scored as upstream scores it, and a Harbor trial whose agent wrote no answer scores 0.
+- **LaTeX parser.** Before scoring, both sides check that the matcher parses LaTeX (see
+  [The LaTeX parser](#the-latex-parser)). On the original side, from the checkout root, with
+  upstream's `requirements.txt` installed:
+
+```bash
+PYTHONPATH=.:eval python -c "from eval_utils import evaluate_response_vs_answer as match; assert match('[[5 + 5i]]', '[[5+5i]]', 'operation', '13', '121'), 'LaTeX parser not working'"
+```
 
 ## Notes & Caveats
 
 ### Oracle
 
-The oracle agent scores 1 on all 1250 tasks (mean reward 1.000, 0 exceptions, 1h 2m 39s with
-Harbor 0.30.0, recorded in `evidence/logs/verifier-mode-and-nop-20261222-004644.log`). Each trial was checked against the dataset it ran on, using the reward Harbor
+The oracle agent scores 1 on all 1250 tasks (mean reward 1.000, 0 exceptions, 1h 6m 16s with
+Harbor 0.30.0, recorded in `evidence/logs/verifier-mode-and-nop-20261223-111959.log`). Each trial was checked against the dataset it ran on, using the reward Harbor
 recorded, the reward file, the grading report and Harbor's checksum of each task, by
 `evidence/scripts/verify-job.py` (17 checks, 0 failed).
 
@@ -145,13 +172,17 @@ not pass upstream's own matcher when submitted as it is, so the oracle writes a 
    so nothing can be called, and such strings evaluate exactly as upstream; it is a character
    filter, not a check of the arithmetic's form. Anything else scores 0 instead of running. The
    size of the computation is not bounded, so an answer such as a huge power can run until the
-   verifier times out.
+   verifier times out. The same holds for formulas the matcher passes to sympy:
+   `[[9^{9^{9^9}}]]` on operation-121 was still running after 120 seconds, the verifier's
+   timeout (`latex-huge-power-20261224-031400.log`, from `evidence/scripts/latex_power.py`).
 3. **Puzzle rule 9 requires single digits.** The rule asks to fill each `?` with a number from 0
    to 9, but upstream checks only the operators and the value, so `[[28+0+0*0=28]]` scores on
    `?+?+?*?=28` without solving it. `grade.py` rejects any run of two or more digits on the
-   left side, and allows only digits, whitespace, parentheses and `+ - * /` there, so
-   `[[9.5+9.5+3*3=28]]` and `[[(7<<2)+0+0*0=28]]` score 0. It does not otherwise check that each
-   `?` was filled in place.
+   left side, and allows only digits, whitespace and `+ - * /` there, so `[[9.5+9.5+3*3=28]]`,
+   `[[(7<<2)+0+0*0=28]]` and `[[(2+2+3)*4=28]]` score 0. No rule-9 question has parentheses, so
+   an answer that adds them is not the filled-in pattern and scores 0 even when they do not
+   change the value, as in `[[0+4+(4*6)=28]]`. It does not otherwise check that each `?` was
+   filled in place.
 4. **Puzzle rule 4 requires one of the listed words.** Upstream accepts any answer whose letters
    appear somewhere in the gold string, so `[[]]` scores on all 10 rule-4 questions and a single
    letter on some. `grade.py` requires the answer's ASCII letters, lowercased, to equal one listed
@@ -196,13 +227,59 @@ answers. They are kept so scores stay comparable with upstream's:
   179 compare only the inequality bounds; operation rules 23 to 25 compare the
   numbers as integers, so signs, leading zeros and matrix shape are not checked.
 
+### The LaTeX parser
+
+Upstream's matcher compares the answers to some operation questions as formulas, by parsing them
+with sympy's LaTeX parser, which needs `antlr4-python3-runtime` 4.11. Its
+`compare_math_expressions` catches every exception and falls back to comparing the strings, so
+without a working parser `[[5 + 5i]]` scores 0 against the gold `[[5+5i]]`, with no error. The
+task image pins `antlr4-python3-runtime==4.11.0` and `sympy==1.13.3`, and `test_grading.py` has
+a test that fails without a working parser: it fails with antlr4 missing and with antlr4 4.13.2
+(`selftests-deliberate-antlr4-*-20261223-110555.log`).
+
+Upstream's published `eval/results_0923_main.csv` seems to have been scored without a working
+parser. `evidence/scripts/regrade_shipped.py` regrades the zero-shot replies upstream ships for
+37 models with upstream's own `evaluate_responses` and the gold answers stored with the replies.
+With antlr4 missing, or with antlr4 4.13.2, the parser does not work and the counts equal the CSV
+in all 185 model and category cells. With antlr4 4.11.0 it works, 149 of 185 cells are equal,
+and GPT-4o scores 58.00% and Claude 3.5 Sonnet 58.96%, the numbers in the paper's abstract,
+against 55.04% and 56.40% in the CSV (`regrade-shipped-*-20261223-111825.log`). Compare scores
+from this adapter with the paper, not with the CSV. Neither is exactly comparable: six gold
+answers stored with the shipped replies differ from the current data (counterfactual 114, 119
+and 199, logic 48 and 50, operation 126), and this adapter uses the current data.
+
 ### Upstream gold answers
 
 Some upstream gold answers are wrong but match themselves, so the oracle scores on them and a
-correct answer, where one exists, scores 0. They are kept unchanged. Three checked by hand: puzzle 59 asks for the
-fewest steps from COAL to COAT, which is 1, and the gold is 5; in puzzle 101 the gold's first row
-sums to 24 against a target of 23; puzzle 194 asks to place tents, and the gold contains none.
-Other gold answers have not been checked.
+correct answer, where one exists, scores 0. They are kept unchanged, so that parity compares the
+same questions on both sides. Whether they stay in the registered dataset is for the Harbor
+maintainers to decide; the contract asks to exclude tasks that cannot be reliably fixed.
+
+Checked by hand: puzzle 59 asks for the fewest steps from COAL to COAT, which is 1, and the gold
+is 5; in puzzle 101 the gold's first row sums to 24 against a target of 23; puzzle 194 asks to
+place tents, and the gold contains none.
+
+A reviewer reported the questions below, and each was rechecked during review against the
+question's own rules with a small solver (not part of this adapter). Two of them cost real
+answers in the replies upstream ships for 37 models:
+
+- **Operation 4**, `19※28※4※(104※13)`: 19※28 = 24, 24※4 = 8, 104※13 = 10 and 8※10 = 24, and no
+  other bracketing gives 5, but the gold is 5. 20 models answered 24 and scored 0; 4 answered 5.
+- **Puzzle 32** asks for a four-letter word from the letters of "apple". The gold lists `pale peal
+  palp pape plap pela plea` but not "leap", which 6 models answered.
+
+Puzzle 163's gold breaks the constraint (3,1)>(3,4); its only valid grid,
+`[[2 1 4 3,1 2 3 4,3 4 1 2,4 3 2 1]]`, scores 0, though no shipped reply gives it.
+
+| Problem | Puzzles |
+|---|---|
+| Gold is incomplete or does not fit the grid | 46, 49, 104 (right numbers, but row 1 also has the row sum), 116, 198, 206, 247 |
+| Gold breaks a stated constraint | 105, 118, 123, 124, 156, 157, 163, 169, 191, 197, 201, 244, 248, 250 |
+| Question has a typo; the gold fits what it evidently means | 119, 127 |
+
+Puzzles 157, 201, 244 and 248 have no valid answer at all. Puzzles 101, 123, 156 and 201 are in
+the parity split. Logic and counterfactual gold answers, and the remaining operation and puzzle
+gold answers, have not been checked.
 
 ### Verifier isolation and its limits
 
@@ -221,11 +298,11 @@ upstream repository, so an agent with internet access could look them up.
 ### Evidence
 
 `evidence/scripts/oracle-chain.sh` ran one source tree end to end on one machine and logged each
-step to `evidence/logs/*-20261222-004644*`:
+step to `evidence/logs/*-20261223-111959*`:
 
 - Generation of 1250 tasks and the 125-task parity split, with the hashes of `grade.py`,
   `test.sh` and `eval_utils.py` in every generated task equal to the source files.
-- `test_grading.py` in the task image: 22 tests, OK.
+- `test_grading.py` in the task image: 24 tests, OK.
 - `reward-hack-probes.sh` against the real `test.sh`: 66 assertions, 0 failed. Twelve cases run
   the adapter's grader. Four controls run upstream's matching, or `test.sh` without `-I`, and show
   those attacks score 1 there. One runs a grader crash through a `test.sh` that writes 0 before
@@ -240,11 +317,12 @@ every report `missing_answer`. Harbor recorded `verifier_environment_mode` as `s
 1250 oracle trials and all 125 nop trials (`nop-parity-*.log`, `verifier-mode-and-nop-*.log`).
 
 `shipped_vs_grader.py` produced the numbers on upstream's shipped responses
-(`shipped-responses-20261222-084626.log`, with the current `grade.py`). Two runs show the guards fail: an earlier chain whose
+(`shipped-responses-20261223-110920.log`, with the current `grade.py`). Two runs show the guards fail: an earlier chain whose
 probe-count guard fired (`oracle-chain-guard-fired-20261220.out`), and the comparison with one
 puzzle question duplicated (`shipped-responses-deliberate-dup-gold-20261221-165621.log`). The
 older `shipped-responses-*` logs are from earlier versions of `grade.py` or of the comparison
-script, as their hashes and assertion counts show. The validator output is in
+script, as their hashes and assertion counts show, and the older oracle chain logs
+(`*-20261221-052841*`, `*-20261222-004644*`) are from earlier versions of `grade.py`. The validator output is in
 `validator-*.log`.
 
 ## Installation / Prerequisites

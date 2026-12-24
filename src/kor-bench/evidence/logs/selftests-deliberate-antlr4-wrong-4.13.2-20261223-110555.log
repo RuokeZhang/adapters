@@ -1,0 +1,21 @@
+grade_sha256 a1580dd98ee634833a45a8bc0f6eff7021a1b642ad905f73417dc6a6c4ed7882
+test_grading_sha256 94e13912e682e7b48aaebb295986092fc1148b782d118a008e01198d55892a31
+=== deliberate: sympy 1.13.3, antlr4 wrong-4.13.2, run outside the project venv
+antlr4_installed True
+............<string>:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/40/y3y5nqk55yn7cb9wd9v3z0pr0000gn/T/tmpsewnwrbs/ran' mode='w' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........F..
+======================================================================
+FAIL: test_latex_answers_are_parsed (test_grading.OperationRuleTest.test_latex_answers_are_parsed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/rv/kb/cleanrun/test_grading.py", line 99, in test_latex_answers_are_parsed
+    self.assertTrue(grade("[[5 + 5i]]", COMPLEX_NUMBER_TASK))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.018s
+
+FAILED (failures=1)
+exit=1
