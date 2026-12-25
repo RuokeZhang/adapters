@@ -1,0 +1,14 @@
+datasets:
+  - path: datasets/spatialviz-bench
+
+# Default: oracle agent for verification
+agents:
+  - name: oracle
+
+# The parity agent needs the OpenRouter base URL and key flags; see "Run Evaluation / Harness" in the README.
+
+environment:
+  type: docker
+  delete: true
+
+n_concurrent_trials: 16
