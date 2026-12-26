@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import evaluate  # noqa: E402
+import evaluate
 
 # evaluate.py's command-line defaults: the tagged reasoning prompt and no tail fallback.
 CHOICE_PROMPT = "choice_reasoning_tagged"
@@ -64,20 +64,18 @@ def main() -> None:
         report = {"status": "missing_answer", "gold": question["Answer"], "reward": reward}
     else:
         reward, scored, record = score(question, args.answer.read_text(encoding="utf-8", errors="replace"))
-        if not scored:
-            # A reply of exactly "Failed!!!" is the original's failed-call marker, which get_answer
-            # leaves out of the score. Writing no reward leaves this trial out as well.
-            report = {"status": "left_out_by_original", "gold": question["Answer"]}
-            args.report_file.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-            return
+        # A reply of exactly "Failed!!!" is the original's failed-call marker, which get_answer leaves
+        # out of the score. Here a failed call ends the parity trial without a reply, so the string can
+        # only be the reply itself; it scores 0 instead of letting a trial drop itself from the score.
         report = {
-            "status": "scored",
+            "status": "scored" if scored else "failed_call_marker",
             "gold": question["Answer"],
             "final_answer": record.get("FinalAnswer"),
             "reward": reward,
         }
-    args.reward_file.write_text(f"{reward}\n", encoding="utf-8")
+    # The reward is written last, so a grader that fails at any earlier step leaves no reward.
     args.report_file.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    args.reward_file.write_text(f"{reward}\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

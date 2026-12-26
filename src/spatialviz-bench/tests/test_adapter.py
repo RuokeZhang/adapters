@@ -65,7 +65,10 @@ def test_instruction_is_the_original_text_and_round_trips(questions):
         assert spec["name"] == "choice_reasoning_tagged"
         assert text == expected_original_text(question.record)
         instruction = render_instruction(text)
-        assert instruction == f"{text}\n\nThe image for this question is at `{IMAGE_PATH}`. Write your complete reply to `{ANSWER_PATH}`.\n"
+        assert (
+            instruction
+            == f"{text}\n\nThe image for this question is at `{IMAGE_PATH}`. Write your complete reply to `{ANSWER_PATH}`.\n"
+        )
         assert split_instruction(instruction) == text
 
 
@@ -94,11 +97,16 @@ def run_grade(tmp_path, record, answer_path):
     reward_file.unlink(missing_ok=True)
     subprocess.run(
         [
-            sys.executable, str(TESTS_TEMPLATE / "grade.py"),
-            "--answer", str(answer_path),
-            "--tests-dir", str(tests_dir),
-            "--reward-file", str(reward_file),
-            "--report-file", str(report_file),
+            sys.executable,
+            str(TESTS_TEMPLATE / "grade.py"),
+            "--answer",
+            str(answer_path),
+            "--tests-dir",
+            str(tests_dir),
+            "--reward-file",
+            str(reward_file),
+            "--report-file",
+            str(report_file),
         ],
         check=True,
     )
@@ -116,12 +124,12 @@ def test_missing_or_unreadable_reply_scores_0(questions, tmp_path):
     assert run_grade(tmp_path, record, invalid_utf8) == ("1\n", "scored")
 
 
-def test_the_original_failed_call_marker_gets_no_reward(questions, tmp_path, grade):
+def test_the_original_failed_call_marker_scores_0(questions, tmp_path, grade):
     record = questions[0].record
     assert grade.score(record, "Failed!!!")[:2] == (0, 0)
     marker = tmp_path / "marker.txt"
     marker.write_text("Failed!!!", encoding="utf-8")
-    assert run_grade(tmp_path, record, marker) == (None, "left_out_by_original")
+    assert run_grade(tmp_path, record, marker) == ("0\n", "failed_call_marker")
 
 
 class FakeGetResponse:
@@ -143,7 +151,9 @@ def no_sleep(seconds):
 
 def test_call_sends_the_original_arguments_once_on_success():
     get_response = FakeGetResponse(["<answer>A</answer>"])
-    response, attempts = call_original(get_response, "key", "https://endpoint/v1", "openai/model", "/x/image.png", "text", no_sleep)
+    response, attempts = call_original(
+        get_response, "key", "https://endpoint/v1", "openai/model", "/x/image.png", "text", no_sleep
+    )
     assert response == "<answer>A</answer>"
     assert attempts == [{"status": "ok"}]
     assert get_response.calls == [("key", "https://endpoint/v1", "openai/model", "/x/image.png", "text")]

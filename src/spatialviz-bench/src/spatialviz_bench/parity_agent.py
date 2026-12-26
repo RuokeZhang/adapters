@@ -40,7 +40,7 @@ def call_original(get_response, api_key, base_url, model, image_path, text, slee
                 sleep(REQUEST_INTERVAL_SEC)
                 return None, attempts
             raise TypeError(f"get_response returned {type(response).__name__}, not a reply")
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001 - run_model_for_item in evaluate.py retries on any exception
             attempts.append({"status": "error", "error": f"{type(error).__name__}: {error}"})
             sleep(REQUEST_INTERVAL_SEC)
     return None, attempts
@@ -99,7 +99,13 @@ class OriginalEvaluateAgent(BaseAgent):
             raise UnknownApiError(f"Could not download {IMAGE_PATH}: {error}") from error
 
         response, attempts = await asyncio.to_thread(
-            call_original, evaluate.get_response, connection.api_key, base_url, connection.model_id, str(image_file), text
+            call_original,
+            evaluate.get_response,
+            connection.api_key,
+            base_url,
+            connection.model_id,
+            str(image_file),
+            text,
         )
         (self.logs_dir / "call.json").write_text(
             json.dumps(

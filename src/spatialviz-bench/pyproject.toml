@@ -32,3 +32,8 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-name = "spatialviz_bench"
+
+[tool.ruff]
+line-length = 120
+# evaluate.py is the original, byte for byte (its sha256 is checked); evidence/ keeps the scripts as they ran.
+extend-exclude = ["src/spatialviz_bench/task-template/tests/evaluate.py", "evidence"]

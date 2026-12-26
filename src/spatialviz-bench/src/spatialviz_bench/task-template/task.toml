@@ -50,6 +50,9 @@ cpus = 1
 memory_mb = 1024
 storage_mb = 2048
 
+# The network while the task container starts and an agent is installed. The [agent] setting above
+# blocks general network access while the agent runs; Harbor still lets an agent installed in the
+# container reach its model's API host.
 [environment]
 network_mode = "public"
 build_timeout_sec = 600.0

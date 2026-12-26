@@ -1,4 +1,5 @@
 import argparse
+import sys
 from pathlib import Path
 
 from spatialviz_bench.adapter import SpatialVizBenchAdapter
@@ -27,7 +28,11 @@ def main() -> None:
     print(f"Wrote {len(adapter.written)} tasks to {args.output_dir}")
     skipped = len(task_ids) - len(adapter.written)
     if skipped:
-        print(f"Kept {skipped} existing task folders; pass --overwrite to replace them")
+        print(
+            f"Warning: kept {skipped} existing task folders unchanged, which may come from an older version of "
+            "this adapter; pass --overwrite to replace them",
+            file=sys.stderr,
+        )
 
 
 if __name__ == "__main__":

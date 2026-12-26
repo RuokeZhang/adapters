@@ -30,10 +30,12 @@ def built_file_sha256(context_dir: Path, path_in_image: str) -> str:
     try:
         output = subprocess.run(
             ["docker", "run", "--rm", "--network", "none", image_id, "sha256sum", path_in_image],
-            check=True, capture_output=True, text=True,
+            check=True,
+            capture_output=True,
+            text=True,
         ).stdout
     finally:
-        subprocess.run(["docker", "rmi", tag], capture_output=True)
+        subprocess.run(["docker", "rmi", tag], capture_output=True, check=False)
     return output.split()[0]
 
 

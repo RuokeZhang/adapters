@@ -100,7 +100,9 @@ class SpatialVizBenchAdapter:
         test_sh.write_text(test_sh.read_text(encoding="utf-8").replace("{answer_path}", ANSWER_PATH), encoding="utf-8")
         question_dir = tests_dir / one_id
         question_dir.mkdir()
-        (question_dir / "question.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (question_dir / "question.json").write_text(
+            json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         (tests_dir / "SOURCE").write_text(
             f"evaluate.py: evaluation/evaluate.py of {source.UPSTREAM_REPO} at commit {source.UPSTREAM_COMMIT}, unmodified.\n"
             f"<task-id>/question.json: one row of {source.DATASET_REPO} at revision {source.DATASET_REVISION}.\n",

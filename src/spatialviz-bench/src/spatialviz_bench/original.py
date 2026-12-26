@@ -73,7 +73,9 @@ def main() -> None:
         total = score(args.results)["total"]
         records = [json.loads(line) for line in args.results.read_text(encoding="utf-8").split("\n") if line.strip()]
         failed = sum(1 for record in records if record.get("Response") == "Failed!!!")
-        print(f"correct {total['correct_num']} / scored {total['total_num']} = {total['acc']}%; failed calls left out: {failed}")
+        print(
+            f"correct {total['correct_num']} / scored {total['total_num']} = {total['acc']}%; failed calls left out: {failed}"
+        )
 
 
 if __name__ == "__main__":

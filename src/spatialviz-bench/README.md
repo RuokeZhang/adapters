@@ -132,9 +132,22 @@ uv run --extra parity harbor run -p ../../datasets/spatialviz-bench \
 (`<think>…</think><answer>X</answer>`). The tests check that this reply scores 1 and each of the other three options
 scores 0 on all 1,180 questions.
 
-On all 1,180 tasks the oracle scored 1 on 1,180 with no exceptions (`evidence/logs/oracle-20261224-112257.log`), and
-the `nop` agent scored 0 on 1,180, every report `missing_answer`, with no exceptions
-(`evidence/logs/nop-20261224-150543.log`, `evidence/logs/nop-report-status-20261225-160511.log`). On a copy of two
+On a dataset generated again after the review changes (`evidence/logs/generate-20261225-174127.log`), the oracle
+scored 1 on all 1,180 tasks and the `nop` agent scored 0 on all 1,180, every report `missing_answer`
+(`evidence/logs/oracle-report-status-20261226-050446.log`, `evidence/logs/nop-report-status-20261226-050446.log`,
+counted by `evidence/scripts/report_status.py`). Both counts include one rerun of failed trials. In the oracle job
+16 trials, all `3viewprojection-level1-cad3view`, ended with "Verifier execution timed out after 120.0 seconds";
+their verifier phases (which also include starting the verifier container) all began between 02:47:30 and 02:48:27
+UTC and ended between 02:57:24 and 02:57:29 UTC. The next 16 tasks of that kind passed, and the 16 timed-out tasks
+scored 1 when run again alone
+(`evidence/logs/oracle-cad3view-l1-times-20261226-051000.log` from `evidence/scripts/trial_times.py`,
+`evidence/logs/oracle-20261226-021239.log`, `evidence/logs/oracle-rerun-20261226-044526.log`, with notes
+`evidence/logs/oracle-rerun-note-*.log`; the cause was not found in the Docker daemon log). In the `nop` job, which
+ran while `scripts/check_built_images.py` was still building and removing images, one task's image build failed with
+a Docker snapshot error, and the task scored 0 when run again (`evidence/logs/nop-failed-build-times-20261226-051000.log`,
+`evidence/logs/nop-20261225-174151.log`, `evidence/logs/nop-rerun-*.log`). Before the review changes the oracle
+scored 1 and `nop` 0 on all 1,180 with no exceptions (`evidence/logs/oracle-20261224-112257.log`,
+`evidence/logs/nop-20261224-150543.log`, `evidence/logs/nop-report-status-20261225-160511.log`). On a copy of two
 tasks with the gold of `2drotation-level1-24-3-3` changed from C to A, the oracle scored 1 on the untouched task and 0
 on the changed one (`evidence/logs/negative-verifier-20261224-112803.log`).
 
@@ -150,8 +163,18 @@ on the changed one (`evidence/logs/negative-verifier-20261224-112803.log`).
   on either side, is not used and is run again. An empty string reply is graded as usual (it scores 0) on both sides.
 - If copying the image out of the task container or the reply into it fails, the parity agent also ends the trial
   without a valid reward; a failed transfer is not a model answer.
-- A reply of exactly `Failed!!!` is the original's failure marker; the verifier writes no reward for it, matching
-  `get_answer` leaving it out.
+- A reply of exactly `Failed!!!` is the original's failure marker, which `get_answer` leaves out of the score. On
+  Harbor a failed call ends the trial without a reply, so the string can only be the reply itself; the verifier
+  scores it 0 (status `failed_call_marker`) so that an agent cannot drop its own trial from the score. This differs
+  from the original only if a model's whole reply is exactly `Failed!!!`, which the original would leave out; the
+  original-side `score` command counts such records with the failed calls. On a copy of one task whose `solve.sh`
+  writes exactly `Failed!!!`, the verifier scored 0 with status `failed_call_marker`
+  (`evidence/logs/negative-failed-marker-20261225-174602.log`; the earlier `...-174336.log` left `solve.sh`
+  unchanged and scored 1, as the note in the later log says).
+- If the grader itself fails (for example `get_answer` raises, or `tests/` does not hold exactly one
+  `question.json`), it writes no reward: the reward file is written last, and `test.sh` has already removed any
+  earlier one. Harbor then records the trial as having no valid reward instead of a 0, so a grader bug shows up as
+  an error rather than as a wrong answer.
 - Running `evaluate.py --run_mode modify` a second time in the same results directory does not only retry failed
   calls: it asks again for every record without a valid A–D answer. The Harbor side asks once per task, so each
   original-side run is a single invocation in a new directory.
@@ -181,7 +204,8 @@ of `2drotation-level1-24-3-3`. Every file that differs between tasks now sits in
 and the files outside those directories are byte-identical across tasks (checked by the tests), so a reused file is
 always the right one. `scripts/check_built_images.py` builds every task's two images in turn and checks that each
 contains its own image and question. On the generated dataset it found 0 mismatches in 2,360 checks
-(`evidence/logs/check-images-20261224-112441.log`); on a copy of one task whose Dockerfile copies another task's
+(`evidence/logs/check-images-20261224-112441.log`), and again 0 in 2,360 after the review changes
+(`evidence/logs/check-images-20261225-174151.log`); on a copy of one task whose Dockerfile copies another task's
 image instead, it reported the mismatch and exited 1 (`evidence/logs/negative-checker-20261224-112742.log`; the
 changed Dockerfile and image hashes are in `evidence/logs/negative-checker-setup-20261225-160511.log`). The
 report from the first oracle run is `evidence/logs/docker-reuse-oracle-20261224-093242-2drotation-level1-23-3-3-report.json`.
@@ -205,8 +229,9 @@ uv run --extra parity pytest -q tests
   retried from the pinned revision.
 - **`No reply the original would score` in a trial.** `agent/call.json` lists the attempts. If the last attempt is
   `error`, the call failed three times and the trial is left out of the score, as the original leaves out
-  `"Failed!!!"` records. If it is `no_reply`, the model returned an empty non-string reply, which leaves the original
-  with no score for the whole run; discard that run on both sides and run it again.
+  `"Failed!!!"` records (the parity agent writes no reply in that case). If it is `no_reply`, the model returned an
+  empty non-string reply, which leaves the original with no score for the whole run; discard that run on both sides
+  and run it again.
 - **A `ValueError` about unpacking in the verifier.** `tests/` must hold exactly one
   `<task-id>/question.json`; regenerate the task.
 
